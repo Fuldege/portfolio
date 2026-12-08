@@ -452,7 +452,7 @@
         <span class="dot-strip" id="ground-dots"></span>
       </div>
       <div class="discovery-badge">
-        <span id="star-label">星盘 0/6</span>
+        <span id="star-label">亮星 0/6</span>
         <span class="dot-strip" id="star-dots"></span>
       </div>
     </div>
@@ -460,7 +460,7 @@
       <button class="touch-btn" id="btn-left" type="button" aria-label="Move Left">◀</button>
       <button class="touch-btn" id="btn-jump" type="button" aria-label="Jump">▲</button>
       <button class="touch-btn" id="btn-right" type="button" aria-label="Move Right">▶</button>
-      <span class="control-hint" id="control-hint">点击山坡奔跑 · 点击天空星辰或地面建筑查看详情 · A/D 移动 · Space 跳跃</span>
+      <span class="control-hint" id="control-hint">点击山坡奔跑 · 点亮星星 · 点击建筑查看项目 · A/D 移动 · Space 跳跃</span>
     </div>
   </div>
 
@@ -870,174 +870,19 @@
     // =========================================================================
     // 5. SKY CONSTELLATION NODES (6 INTERACTIVE ASTROLABE STARS)
     // =========================================================================
-    const CONSTELLATIONS = [
-      {
-        id: 'libra',
-        worldX: 280,
-        yRatio: 0.20,
-        zh: {
-          title: '天秤座 · Libra',
-          subtitle: '市场与量化观察',
-          kicker: 'ASTROLABE I · MARKET & QUANTITATIVE OBSERVATION',
-          tags: ['美股 / 港股 / A股', '艾略特波浪', '斐波那契', 'Stoch RSI'],
-          desc: '跨市场结构分析与技术指标观察维度，关注多周期价格结构、动量背离与风险边界管理。',
-          dimensions: [
-            { label: '覆盖市场', value: '美股、港股与 A 股跨市场流动性与板块轮动观察。' },
-            { label: '分析框架', value: '结合艾略特波浪结构、斐波那契回撤扩展位与 Stoch RSI 动能指标进行周期推演。' }
-          ]
-        },
-        en: {
-          title: 'Libra · 天秤座',
-          subtitle: 'Market & Quantitative Observation',
-          kicker: 'ASTROLABE I · MARKET & QUANTITATIVE OBSERVATION',
-          tags: ['US / HK / A-Share', 'Elliott Wave', 'Fibonacci', 'Stoch RSI'],
-          desc: 'Cross-market structural observation focusing on multi-timeframe wave structures, momentum divergence, and risk boundaries.',
-          dimensions: [
-            { label: 'Markets Covered', value: 'US, Hong Kong, and A-share cross-market liquidity and sector rotation.' },
-            { label: 'Analytical Toolkit', value: 'Elliott Wave counts, Fibonacci retracement/extension levels, and Stoch RSI momentum signals.' }
-          ]
-        }
-      },
-      {
-        id: 'orion',
-        worldX: 880,
-        yRatio: 0.32,
-        zh: {
-          title: '猎户座 · Orion',
-          subtitle: '体能与日常节律',
-          kicker: 'ASTROLABE II · TRAINING & DAILY RHYTHM',
-          tags: ['核心训练', '有氧耐力', '热量与宏量营养平衡'],
-          desc: '高密度学业与实习并行期间的身体节律管理，兼顾规律训练输出与饮食弹性。',
-          dimensions: [
-            { label: '训练结构', value: '每日居家核心力量训练与规律有氧耐力练习，保持稳定体能基线。' },
-            { label: '营养与热量平衡', value: '追踪日常热量与碳水/蛋白质配比，在营养均衡前提下保留甜食弹性。' }
-          ]
-        },
-        en: {
-          title: 'Orion · 猎户座',
-          subtitle: 'Training & Daily Rhythm',
-          kicker: 'ASTROLABE II · TRAINING & DAILY RHYTHM',
-          tags: ['Core Training', 'Cardio Routine', 'Nutrition Balance'],
-          desc: 'Daily physical conditioning and energy management alongside academic and internship workloads.',
-          dimensions: [
-            { label: 'Training Routine', value: 'Daily home core conditioning paired with structured aerobic cardio sessions.' },
-            { label: 'Calorie & Macro Balance', value: 'Tracking daily caloric intake and macronutrient balance while keeping flexible treats.' }
-          ]
-        }
-      },
-      {
-        id: 'carina',
-        worldX: 1480,
-        yRatio: 0.24,
-        zh: {
-          title: '船底座 · Carina',
-          subtitle: '地理足迹与田野',
-          kicker: 'ASTROLABE III · FIELDWORK & EXCHANGE ROUTES',
-          tags: ['瑞典隆德交换', '欧洲多国路线', '泰国与甘肃田野调查'],
-          desc: '跨越不同气候带与城乡尺度的学术交换与实地田野路线档案。',
-          dimensions: [
-            { label: '海外交换与欧洲路线', value: '瑞典隆德大学（Lund University）交换学习及欧洲多国城市空间与交通体系观察。' },
-            { label: '跨区域田野调查', value: '参与泰国及中国甘肃等地实地田野调研、问卷访谈与区域人地关系记录（可在此补充田野路线图）。' }
-          ]
-        },
-        en: {
-          title: 'Carina · 船底座',
-          subtitle: 'Fieldwork & Exchange Routes',
-          kicker: 'ASTROLABE III · FIELDWORK & EXCHANGE ROUTES',
-          tags: ['Lund Exchange', 'European Routes', 'Thailand & Gansu Fieldwork'],
-          desc: 'Academic exchange and field research routes spanning diverse climatic zones and urban-rural scales.',
-          dimensions: [
-            { label: 'Exchange & European Routes', value: 'Exchange semester at Lund University (Sweden) and multi-country European urban field observations.' },
-            { label: 'Cross-Regional Fieldwork', value: 'On-site field surveys and interviews across Thailand and Gansu (placeholder for field route logs).' }
-          ]
-        }
-      },
-      {
-        id: 'lyra',
-        worldX: 2080,
-        yRatio: 0.16,
-        zh: {
-          title: '天琴座 · Lyra',
-          subtitle: '舞台与声音',
-          kicker: 'ASTROLABE IV · STAGE & MOVEMENT',
-          tags: ['K-Pop 舞蹈练习', '校园戏剧排演', '声乐与舞台表达'],
-          desc: '音乐律动、肢体编排与舞台空间表达的个人兴趣档案。',
-          dimensions: [
-            { label: '舞蹈与节奏训练', value: '参与 K-Pop 舞蹈练习与编舞拆解，训练身体控制与音乐卡点。' },
-            { label: '戏剧与声乐舞台', value: '结合普通话剧社排演与校园歌唱赛事经验，探索声音叙事与现场舞台张力。' }
-          ]
-        },
-        en: {
-          title: 'Lyra · 天琴座',
-          subtitle: 'Stage & Movement',
-          kicker: 'ASTROLABE IV · STAGE & MOVEMENT',
-          tags: ['K-Pop Dance', 'Campus Theater', 'Vocal Performance'],
-          desc: 'Personal practice across rhythmic choreography, theatrical rehearsal, and live vocal performance.',
-          dimensions: [
-            { label: 'Dance & Choreography', value: 'K-Pop dance practice and choreography breakdowns focusing on musicality and movement control.' },
-            { label: 'Theater & Vocal Stage', value: 'Campus drama rehearsals and vocal performance exploring live stage presence.' }
-          ]
-        }
-      },
-      {
-        id: 'vega',
-        worldX: 2680,
-        yRatio: 0.30,
-        zh: {
-          title: '织女星 · Vega',
-          subtitle: '叙事与世界观设定',
-          kicker: 'ASTROLABE V · NARRATIVE & WORLDBUILDING',
-          tags: ['交互游戏设定', '类型小说大纲', '视听与歌单策展'],
-          desc: '围绕机制叙事、角色弧光与沉浸式交互体验的创作实验维度。',
-          dimensions: [
-            { label: '交互机制与游戏世界观', value: '构思高沉浸恋爱模拟与多分支叙事系统大纲（可在此补充设计文档与原型链接）。' },
-            { label: '跨媒介内容策展', value: '梳理系统流、第四天灾与元叙事结构，结合影视混剪与主题歌单构建氛围切片。' }
-          ]
-        },
-        en: {
-          title: 'Vega · 织女星',
-          subtitle: 'Narrative & Worldbuilding',
-          kicker: 'ASTROLABE V · NARRATIVE & WORLDBUILDING',
-          tags: ['Interactive Game Design', 'Fiction Outlines', 'Audiovisual Curation'],
-          desc: 'Creative experiments centered on systemic storytelling, character arcs, and interactive narrative structures.',
-          dimensions: [
-            { label: 'Interactive Game Concepts', value: 'Worldbuilding and branching narrative outlines for immersive simulation games (placeholder for design docs).' },
-            { label: 'Cross-Media Curation', value: 'Analyzing meta-narrative structures alongside video montages and curated mood playlists.' }
-          ]
-        }
-      },
-      {
-        id: 'canis',
-        worldX: 3280,
-        yRatio: 0.22,
-        zh: {
-          title: '小犬座 · Canis Minor',
-          subtitle: '视觉美学与日常切片',
-          kicker: 'ASTROLABE VI · VISUAL AESTHETICS & DAILY NOTES',
-          tags: ['浪漫主义风景美学', '极简空间设计', '生活影像档案'],
-          desc: '从古典风景绘画、舞台空间构成到日常生活细节的审美偏好与摄影切片。',
-          dimensions: [
-            { label: '视觉与空间偏好', value: '关注德意志浪漫主义风景画的大气透视、低饱和光影层次与极简交互界面设计。' },
-            { label: '生活观察切片', value: '记录日常陪伴的宠物瞬间、季节光线变化与城市角落（可在此嵌入个人摄影相册占位）。' }
-          ]
-        },
-        en: {
-          title: 'Canis Minor · 小犬座',
-          subtitle: 'Visual Aesthetics & Daily Notes',
-          kicker: 'ASTROLABE VI · VISUAL AESTHETICS & DAILY NOTES',
-          tags: ['Romanticist Aesthetics', 'Minimalist Space', 'Daily Archive'],
-          desc: 'Visual references spanning classical landscape painting, minimalist spatial composition, and daily life notes.',
-          dimensions: [
-            { label: 'Visual & Spatial Preferences', value: 'Atmospheric perspective in German Romanticist landscapes, low-saturation lighting, and minimal UI.' },
-            { label: 'Daily Life Archive', value: 'Snapshots of companion animals, shifting seasonal light, and urban details (placeholder for photo gallery).' }
-          ]
-        }
-      }
+    const personalStars = [
+      {worldX: 92, yRatio: .26}, {worldX: 581, yRatio: .14},
+      {worldX: 1110, yRatio: .35}, {worldX: 1868, yRatio: .19},
+      {worldX: 2315, yRatio: .29}, {worldX: 3046, yRatio: .12}
     ];
 
-    // =========================================================================
-    // 6. PLAYER, 22-NODE FLUID SCARF & AMBIENT PARTICLES
-    // =========================================================================
+    // A stable sky texture: positions and brightness are sampled once, never per frame.
+    const fieldStars = Array.from({length: 240}, () => ({
+      x: Math.random(), y: .025 + .42 * Math.random(),
+      radius: .35 + .65 * Math.random(), light: .3 + .65 * Math.random(),
+      phase: Math.random() * TWO_PI
+    }));
+
     const params = new URLSearchParams(location.search);
     let saved;
     try { saved = localStorage.getItem('anne-world-language'); } catch {}
@@ -1045,8 +890,6 @@
     function projectURL(id) { return 'projects.html?lang=' + lang + '#' + id; }
     const oldRoute = location.hash.slice(1);
     if ([...STATIONS.map(s=>s.project),'retail'].includes(oldRoute.split('/')[0])) location.replace(projectURL(oldRoute));
-    let drawerMode = null; // 'ground' | 'star' | null
-    let activeIdx = -1;
     let nearbyGroundIdx = -1;
     let hoveredStarIdx = -1;
 
@@ -1113,7 +956,6 @@
     // =========================================================================
     // 7. UI & SLIM RIGHT-EDGE FROSTED GLASS DRAWER
     // =========================================================================
-    const drawerEl = document.getElementById('station-drawer');
     const groundLabelEl = document.getElementById('ground-label');
     const groundDotsEl = document.getElementById('ground-dots');
     const starLabelEl = document.getElementById('star-label');
@@ -1129,12 +971,12 @@
         ? `站点 ${discoveredGround.size}/${STATIONS.length}`
         : `STATIONS ${discoveredGround.size}/${STATIONS.length}`;
 
-      starDotsEl.innerHTML = CONSTELLATIONS.map((_, i) =>
+      starDotsEl.innerHTML = personalStars.map((_, i) =>
         `<span class="dot-item ${discoveredStars.has(i) ? 'star-active' : ''}"></span>`
       ).join('');
       starLabelEl.textContent = lang === 'zh'
-        ? `星盘 ${discoveredStars.size}/${CONSTELLATIONS.length}`
-        : `STARS ${discoveredStars.size}/${CONSTELLATIONS.length}`;
+        ? `亮星 ${discoveredStars.size}/${personalStars.length}`
+        : `STARS ${discoveredStars.size}/${personalStars.length}`;
     }
     updateDiscoveryHUD();
 
@@ -1146,60 +988,16 @@
       phaseToggleEl.textContent = `✦ ${lang === 'zh' ? p.zh : p.en}`;
     }
 
-    function openDrawer(mode, idx) {
-      drawerMode = mode;
-      activeIdx = idx;
-
-      const kickerEl = document.getElementById('drawer-kicker');
-      const titleEl = document.getElementById('drawer-title');
-      const tagsEl = document.getElementById('drawer-tags');
-      const descEl = document.getElementById('drawer-desc');
-      const dynamicEl = document.getElementById('drawer-dynamic');
-      const linksEl = document.getElementById('drawer-links');
-
+    function selectLandmark(mode, idx) {
       if (mode === 'star') {
         discoveredStars.add(idx);
         updateDiscoveryHUD();
-        const data = CONSTELLATIONS[idx][lang];
-
-        kickerEl.textContent = data.kicker;
-        kickerEl.classList.add('star-mode');
-        titleEl.textContent = `${data.title} · ${data.subtitle}`;
-        tagsEl.innerHTML = data.tags
-          .map(t => `<span class="drawer-tag star-tag">${t}</span>`)
-          .join('');
-        descEl.textContent = data.desc;
-
-        dynamicEl.innerHTML = `
-          <div class="dimension-list">
-            ${data.dimensions.map(d => `
-              <div class="dimension-card star-card">
-                <div class="dimension-label">${d.label}</div>
-                <div class="dimension-value">${d.value}</div>
-              </div>
-            `).join('')}
-          </div>
-        `;
-        linksEl.innerHTML = '';
-      } else {
-        discoveredGround.add(idx);
-        updateDiscoveryHUD();
-        location.assign(projectURL(STATIONS[idx].project));
         return;
       }
-
-      drawerEl.classList.add('open');
-      drawerEl.setAttribute('aria-hidden', 'false');
+      discoveredGround.add(idx);
+      updateDiscoveryHUD();
+      location.assign(projectURL(STATIONS[idx].project));
     }
-
-    function closeDrawer() {
-      drawerMode = null;
-      activeIdx = -1;
-      drawerEl.classList.remove('open');
-      drawerEl.setAttribute('aria-hidden', 'true');
-    }
-
-    document.getElementById('drawer-close').addEventListener('click', closeDrawer);
 
     const guide = document.getElementById('guide');
     const guideButton = document.getElementById('guide-button');
@@ -1220,13 +1018,10 @@
         return link;
       }));
       controlHintEl.textContent = lang === 'zh'
-        ? '点击山坡奔跑 · 点击天空星辰或地面建筑查看详情 · A/D 移动 · Space 跳跃'
-        : 'Click slope to run · Click sky stars or landmarks to inspect · A/D move · Space jump';
+        ? '点击山坡奔跑 · 点亮星星 · 点击建筑查看项目 · A/D 移动 · Space 跳跃'
+        : 'Click slope to run · Light up stars · Select buildings for projects · A/D move · Space jump';
       updateDiscoveryHUD();
       lastShownPhaseIdx = -1;
-      if (drawerMode && activeIdx !== -1) {
-        openDrawer(drawerMode, activeIdx);
-      }
     }
     updateLanguage();
     document.getElementById('lang-toggle').onclick=()=>{
@@ -1267,10 +1062,7 @@
         jumpPlayer();
       }
       if ((e.key === 'e' || e.key === 'E' || e.key === 'Enter') && nearbyGroundIdx !== -1) {
-        openDrawer('ground', nearbyGroundIdx);
-      }
-      if (e.key === 'Escape' && drawerMode !== null) {
-        closeDrawer();
+        selectLandmark('ground', nearbyGroundIdx);
       }
     });
 
@@ -1337,7 +1129,7 @@
       // 1. Check Sky Constellation Stars first
       for (const sBox of starHitBoxes) {
         if (Math.hypot(cx - sBox.sx, cy - sBox.sy) <= sBox.r) {
-          openDrawer('star', sBox.idx);
+          selectLandmark('star', sBox.idx);
           return;
         }
       }
@@ -1348,7 +1140,7 @@
           const delta = shortestWorldDelta(player.x, gBox.instanceWorldX);
           clickRipples.push({ worldX: wrapWorldX(gBox.instanceWorldX), age: 0 });
           if (Math.abs(delta) < 125) {
-            openDrawer('ground', gBox.idx);
+            selectLandmark('ground', gBox.idx);
           } else {
             player.targetX = player.x + delta;
             player.openOnArriveIdx = gBox.idx;
@@ -1358,10 +1150,8 @@
       }
 
       // 3. Otherwise run to clicked point on slope
-      if (drawerMode !== null) {
-        closeDrawer();
-      }
       const targetWx = cx + camX - W * 0.42;
+      if (cy < getSlopeY(targetWx) - 36) return;
       player.targetX = targetWx;
       player.openOnArriveIdx = -1;
       clickRipples.push({ worldX: wrapWorldX(targetWx), age: 0 });
@@ -1381,20 +1171,19 @@
       ctx.fillRect(0, 0, W, H);
 
       // Ambient background starfield (brightens smoothly at Dusk & Night)
-      if (atm.starAlpha > 0.04) {
-        ctx.fillStyle = '#fff9ee';
-        for (let i = 0; i < 64; i++) {
-          const sx = (i * 317 + camX * 0.03) % W;
-          const wrappedSx = sx < 0 ? sx + W : sx;
-          const sy = (i * 89) % (H * 0.48);
-          const twinkle = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * 1.8 + i * 1.3));
-          ctx.globalAlpha = atm.starAlpha * twinkle * 0.75;
-          ctx.beginPath();
-          ctx.arc(wrappedSx, sy, i % 5 === 0 ? 1.5 : 0.95, 0, TWO_PI);
-          ctx.fill();
-        }
-        ctx.globalAlpha = 1;
+      const skyWidth = Math.max(1600, W * 1.65);
+      ctx.fillStyle = '#ecf1fa';
+      for (const star of fieldStars) {
+        const phase = star.x - camX / WORLD_LEN;
+        const sx = (phase - Math.floor(phase)) * skyWidth;
+        if (sx > W) continue;
+        const shimmer = .85 + .15 * Math.sin(t + star.phase);
+        ctx.globalAlpha = (.16 + .36 * atm.starAlpha) * star.light * shimmer;
+        ctx.beginPath();
+        ctx.arc(sx, star.y * H, star.radius, 0, TWO_PI);
+        ctx.fill();
       }
+      ctx.globalAlpha = 1;
 
       // Sun Disc & Atmospheric Halo (Dawn, Noon, Dusk)
       if (atm.sunAlpha > 0.02) {
@@ -1449,31 +1238,30 @@
       const skyScale = Math.max(0.6, W / 1350);
       const starVisibility = 0.42 + 0.58 * atm.starAlpha; // Always clickable, brightest at Dusk/Night
 
-      CONSTELLATIONS.forEach((star, idx) => {
+      personalStars.forEach((star, idx) => {
         // Project each constellation once, using its nearest position on the loop.
         const sx = W * 0.42 + shortestWorldDelta(camX, star.worldX) * skyScale;
         if (sx < -140 || sx > W + 140) return;
 
-        const sy = Math.max(Math.min(108, H * 0.31), H * star.yRatio) + Math.sin(t * 1.4 + idx * 1.2) * 3.5;
+        const sy = Math.max(Math.min(77, H * .23), H * star.yRatio) + Math.sin(t * 1.4 + idx * 1.2) * 3.5;
         const isHov = hoveredStarIdx === idx;
-        const isSel = drawerMode === 'star' && activeIdx === idx;
         const isFound = discoveredStars.has(idx);
-        const alpha = isHov || isSel ? 1.0 : starVisibility;
+        const alpha = isHov || isFound ? 1.0 : starVisibility;
 
         ctx.save();
         ctx.translate(sx, sy);
 
         // Astrolabe outer orbital ring
-        ctx.strokeStyle = isSel || isHov
+        ctx.strokeStyle = isHov
           ? `rgba(224, 242, 254, ${0.85 * alpha})`
           : `rgba(186, 230, 253, ${0.28 * alpha})`;
-        ctx.lineWidth = isSel || isHov ? 1.3 : 0.9;
+        ctx.lineWidth = isHov ? 1.3 : 0.9;
         ctx.beginPath();
-        ctx.arc(0, 0, isHov || isSel ? 16 : 12, 0, TWO_PI);
+        ctx.arc(0, 0, isHov ? 16 : 12, 0, TWO_PI);
         ctx.stroke();
 
         // Soft starlight radial glow
-        const glowR = isHov || isSel ? 34 : 22;
+        const glowR = isHov ? 34 : 22;
         const sGlow = ctx.createRadialGradient(0, 0, 1, 0, 0, glowR);
         sGlow.addColorStop(0, `rgba(224, 242, 254, ${0.75 * alpha})`);
         sGlow.addColorStop(0.5, `rgba(186, 230, 253, ${0.22 * alpha})`);
@@ -1484,7 +1272,7 @@
         ctx.fill();
 
         // 4-point star flare
-        const ray = (isHov || isSel ? 11 : 7.5) + Math.sin(t * 2.8 + idx) * 1.2;
+        const ray = (isHov ? 11 : 7.5) + Math.sin(t * 2.8 + idx) * 1.2;
         ctx.strokeStyle = `rgba(255, 252, 244, ${0.95 * alpha})`;
         ctx.lineWidth = 1.4;
         ctx.beginPath();
@@ -1497,23 +1285,8 @@
         // Core star dot
         ctx.fillStyle = isFound ? '#ffffff' : '#e0f2fe';
         ctx.beginPath();
-        ctx.arc(0, 0, isHov || isSel ? 3.2 : 2.3, 0, TWO_PI);
+        ctx.arc(0, 0, isHov ? 3.2 : 2.3, 0, TWO_PI);
         ctx.fill();
-
-        // Subtle constellation label
-        const title = star[lang].title;
-        ctx.font = '500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillStyle = `rgba(240, 248, 255, ${(isHov || isSel ? 0.98 : 0.72) * alpha})`;
-        ctx.shadowColor = 'rgba(8, 12, 24, 0.85)';
-        ctx.shadowBlur = 8;
-        ctx.fillText(title, 0, -21);
-
-        if (isHov || isSel) {
-          ctx.font = '400 10px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-          ctx.fillStyle = 'rgba(186, 230, 253, 0.92)';
-          ctx.fillText(star[lang].subtitle, 0, 27);
-        }
 
         ctx.restore();
 
@@ -2186,7 +1959,7 @@
           if (player.openOnArriveIdx !== -1) {
             const arriveIdx = player.openOnArriveIdx;
             player.openOnArriveIdx = -1;
-            openDrawer('ground', arriveIdx);
+            selectLandmark('ground', arriveIdx);
           }
         }
       } else {
