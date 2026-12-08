@@ -874,7 +874,7 @@
       {
         id: 'libra',
         worldX: 280,
-        yRatio: 0.16,
+        yRatio: 0.20,
         zh: {
           title: '天秤座 · Libra',
           subtitle: '市场与量化观察',
@@ -901,7 +901,7 @@
       {
         id: 'orion',
         worldX: 880,
-        yRatio: 0.22,
+        yRatio: 0.32,
         zh: {
           title: '猎户座 · Orion',
           subtitle: '体能与日常节律',
@@ -928,7 +928,7 @@
       {
         id: 'carina',
         worldX: 1480,
-        yRatio: 0.14,
+        yRatio: 0.24,
         zh: {
           title: '船底座 · Carina',
           subtitle: '地理足迹与田野',
@@ -955,7 +955,7 @@
       {
         id: 'lyra',
         worldX: 2080,
-        yRatio: 0.21,
+        yRatio: 0.16,
         zh: {
           title: '天琴座 · Lyra',
           subtitle: '舞台与声音',
@@ -982,7 +982,7 @@
       {
         id: 'vega',
         worldX: 2680,
-        yRatio: 0.15,
+        yRatio: 0.30,
         zh: {
           title: '织女星 · Vega',
           subtitle: '叙事与世界观设定',
@@ -1009,7 +1009,7 @@
       {
         id: 'canis',
         worldX: 3280,
-        yRatio: 0.23,
+        yRatio: 0.22,
         zh: {
           title: '小犬座 · Canis Minor',
           subtitle: '视觉美学与日常切片',
@@ -1446,84 +1446,82 @@
 
       // 6 Interactive Astrolabe Constellation Nodes across upper sky parallax layer
       starHitBoxes.length = 0;
-      const skyParallax = 0.28;
+      const skyScale = Math.max(0.6, W / 1350);
       const starVisibility = 0.42 + 0.58 * atm.starAlpha; // Always clickable, brightest at Dusk/Night
 
       CONSTELLATIONS.forEach((star, idx) => {
-        OFFSETS.forEach((offset) => {
-          const instanceWx = star.worldX + offset;
-          const sx = (instanceWx - camX) * skyParallax + W * 0.42;
-          if (sx < -140 || sx > W + 140) return;
+        // Project each constellation once, using its nearest position on the loop.
+        const sx = W * 0.42 + shortestWorldDelta(camX, star.worldX) * skyScale;
+        if (sx < -140 || sx > W + 140) return;
 
-          const sy = H * star.yRatio + Math.sin(t * 1.4 + idx * 1.2) * 3.5;
-          const isHov = hoveredStarIdx === idx;
-          const isSel = drawerMode === 'star' && activeIdx === idx;
-          const isFound = discoveredStars.has(idx);
-          const alpha = isHov || isSel ? 1.0 : starVisibility;
+        const sy = Math.max(Math.min(108, H * 0.31), H * star.yRatio) + Math.sin(t * 1.4 + idx * 1.2) * 3.5;
+        const isHov = hoveredStarIdx === idx;
+        const isSel = drawerMode === 'star' && activeIdx === idx;
+        const isFound = discoveredStars.has(idx);
+        const alpha = isHov || isSel ? 1.0 : starVisibility;
 
-          ctx.save();
-          ctx.translate(sx, sy);
+        ctx.save();
+        ctx.translate(sx, sy);
 
-          // Astrolabe outer orbital ring
-          ctx.strokeStyle = isSel || isHov
-            ? `rgba(224, 242, 254, ${0.85 * alpha})`
-            : `rgba(186, 230, 253, ${0.28 * alpha})`;
-          ctx.lineWidth = isSel || isHov ? 1.3 : 0.9;
-          ctx.beginPath();
-          ctx.arc(0, 0, isHov || isSel ? 16 : 12, 0, TWO_PI);
-          ctx.stroke();
+        // Astrolabe outer orbital ring
+        ctx.strokeStyle = isSel || isHov
+          ? `rgba(224, 242, 254, ${0.85 * alpha})`
+          : `rgba(186, 230, 253, ${0.28 * alpha})`;
+        ctx.lineWidth = isSel || isHov ? 1.3 : 0.9;
+        ctx.beginPath();
+        ctx.arc(0, 0, isHov || isSel ? 16 : 12, 0, TWO_PI);
+        ctx.stroke();
 
-          // Soft starlight radial glow
-          const glowR = isHov || isSel ? 34 : 22;
-          const sGlow = ctx.createRadialGradient(0, 0, 1, 0, 0, glowR);
-          sGlow.addColorStop(0, `rgba(224, 242, 254, ${0.75 * alpha})`);
-          sGlow.addColorStop(0.5, `rgba(186, 230, 253, ${0.22 * alpha})`);
-          sGlow.addColorStop(1, 'rgba(186, 230, 253, 0)');
-          ctx.fillStyle = sGlow;
-          ctx.beginPath();
-          ctx.arc(0, 0, glowR, 0, TWO_PI);
-          ctx.fill();
+        // Soft starlight radial glow
+        const glowR = isHov || isSel ? 34 : 22;
+        const sGlow = ctx.createRadialGradient(0, 0, 1, 0, 0, glowR);
+        sGlow.addColorStop(0, `rgba(224, 242, 254, ${0.75 * alpha})`);
+        sGlow.addColorStop(0.5, `rgba(186, 230, 253, ${0.22 * alpha})`);
+        sGlow.addColorStop(1, 'rgba(186, 230, 253, 0)');
+        ctx.fillStyle = sGlow;
+        ctx.beginPath();
+        ctx.arc(0, 0, glowR, 0, TWO_PI);
+        ctx.fill();
 
-          // 4-point star flare
-          const ray = (isHov || isSel ? 11 : 7.5) + Math.sin(t * 2.8 + idx) * 1.2;
-          ctx.strokeStyle = `rgba(255, 252, 244, ${0.95 * alpha})`;
-          ctx.lineWidth = 1.4;
-          ctx.beginPath();
-          ctx.moveTo(-ray, 0);
-          ctx.lineTo(ray, 0);
-          ctx.moveTo(0, -ray);
-          ctx.lineTo(0, ray);
-          ctx.stroke();
+        // 4-point star flare
+        const ray = (isHov || isSel ? 11 : 7.5) + Math.sin(t * 2.8 + idx) * 1.2;
+        ctx.strokeStyle = `rgba(255, 252, 244, ${0.95 * alpha})`;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(-ray, 0);
+        ctx.lineTo(ray, 0);
+        ctx.moveTo(0, -ray);
+        ctx.lineTo(0, ray);
+        ctx.stroke();
 
-          // Core star dot
-          ctx.fillStyle = isFound ? '#ffffff' : '#e0f2fe';
-          ctx.beginPath();
-          ctx.arc(0, 0, isHov || isSel ? 3.2 : 2.3, 0, TWO_PI);
-          ctx.fill();
+        // Core star dot
+        ctx.fillStyle = isFound ? '#ffffff' : '#e0f2fe';
+        ctx.beginPath();
+        ctx.arc(0, 0, isHov || isSel ? 3.2 : 2.3, 0, TWO_PI);
+        ctx.fill();
 
-          // Subtle constellation label
-          const title = star[lang].title;
-          ctx.font = '500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillStyle = `rgba(240, 248, 255, ${(isHov || isSel ? 0.98 : 0.72) * alpha})`;
-          ctx.shadowColor = 'rgba(8, 12, 24, 0.85)';
-          ctx.shadowBlur = 8;
-          ctx.fillText(title, 0, -21);
+        // Subtle constellation label
+        const title = star[lang].title;
+        ctx.font = '500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = `rgba(240, 248, 255, ${(isHov || isSel ? 0.98 : 0.72) * alpha})`;
+        ctx.shadowColor = 'rgba(8, 12, 24, 0.85)';
+        ctx.shadowBlur = 8;
+        ctx.fillText(title, 0, -21);
 
-          if (isHov || isSel) {
-            ctx.font = '400 10px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-            ctx.fillStyle = 'rgba(186, 230, 253, 0.92)';
-            ctx.fillText(star[lang].subtitle, 0, 27);
-          }
+        if (isHov || isSel) {
+          ctx.font = '400 10px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+          ctx.fillStyle = 'rgba(186, 230, 253, 0.92)';
+          ctx.fillText(star[lang].subtitle, 0, 27);
+        }
 
-          ctx.restore();
+        ctx.restore();
 
-          starHitBoxes.push({
-            idx,
-            sx,
-            sy,
-            r: 28
-          });
+        starHitBoxes.push({
+          idx,
+          sx,
+          sy,
+          r: 28
         });
       });
     }
