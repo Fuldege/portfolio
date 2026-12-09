@@ -2755,6 +2755,55 @@
     // =========================================================================
     // 11. PROTOTYPE A: GROUND HORIZONTAL SILHOUETTE PAVILION ('PAVILION')
     // =========================================================================
+    const exhibitLayouts = new WeakMap();
+    const labelFace = 'system-ui, "PingFang SC", sans-serif';
+    function fitLabelLines(text, font, width, limit) {
+      ctx.font = font;
+      const lines = [];
+      let line = '';
+      for (const token of text.match(/[A-Za-z0-9]+(?:[-’'][A-Za-z0-9]+)*|\s+|[^\s]/gu) || []) {
+        if (line && ctx.measureText(line + token).width > width) {
+          lines.push(line.trimEnd());
+          line = '';
+        }
+        for (const char of token) {
+          if (!line && !char.trim()) continue;
+          if (ctx.measureText(line + char).width > width) {
+            lines.push(line);
+            line = '';
+          }
+          line += char;
+        }
+      }
+      if (line.trim()) lines.push(line.trimEnd());
+      if (lines.length <= limit) return lines;
+      let last = Array.from(lines[limit - 1]);
+      while (last.length && ctx.measureText(last.join('') + '…').width > width) last.pop();
+      return [...lines.slice(0, limit - 1), last.join('').trimEnd() + '…'];
+    }
+
+    function exhibitLabel(ex, width) {
+      const cached = exhibitLayouts.get(ex);
+      if (cached && cached.width === width) return cached;
+      const parts = [
+        [ex.code, '550 10px', 14, 1, 6],
+        [ex.title, '600 15px', 21, 2, 8],
+        [ex.summary, '400 13px', 20, 3, 10],
+        [ex.metric, '500 11px', 16, 2, 0]
+      ];
+      let y = 15;
+      const rows = parts.map(([text, style, leading, maxLines, gap]) => {
+        const font = style + ' ' + labelFace;
+        const lines = fitLabelLines(text, font, width - 36, maxLines);
+        const top = y;
+        y += lines.length * leading + gap;
+        return {font, lines, leading, top};
+      });
+      const layout = {width, rows, height: y + 13};
+      exhibitLayouts.set(ex, layout);
+      return layout;
+    }
+
     function updateAndRenderPavilion(dt, t) {
       const st = STATIONS[pavilionState.stationIdx];
       const stData = st[lang];
@@ -2957,44 +3006,29 @@
         ctx.fillRect(sx - 32, floorY - 60, 64, 6);
 
         // Floating Holographic / Frosted Display Frame above Pedestal
-        const frameW = 210;
-        const frameH = 112;
-        const frameX = sx - frameW * 0.5;
-        const frameY = floorY - 210 + Math.sin(t * 2 + i) * 3;
-
-        ctx.fillStyle = isNear ? 'rgba(18, 28, 46, 0.84)' : 'rgba(14, 21, 36, 0.58)';
-        ctx.strokeStyle = isNear ? rgbStr(ac, 0.85) : rgbStr(ac, 0.32);
-        ctx.lineWidth = isNear ? 1.5 : 1;
+        const frameW = Math.min(290, Math.max(180, W * .69));
+        const label = exhibitLabel(ex, frameW);
+        const frameH = label.height;
+        const frameX = sx - frameW / 2;
+        const frameY = floorY - 78 - frameH;
+        ctx.save();
+        ctx.fillStyle = isNear ? '#192333' : '#172131';
+        ctx.strokeStyle = rgbStr(ac, isNear ? .62 : .30);
+        ctx.lineWidth = 1;
         ctx.beginPath();
-        if (ctx.roundRect) {
-          ctx.roundRect(frameX, frameY, frameW, frameH, 12);
-        } else {
-          ctx.rect(frameX, frameY, frameW, frameH);
-        }
+        if (ctx.roundRect) ctx.roundRect(frameX, frameY, frameW, frameH, 9);
+        else ctx.rect(frameX, frameY, frameW, frameH);
         ctx.fill();
         ctx.stroke();
-
-        // Exhibit Typography inside Frame
         ctx.textAlign = 'left';
-        ctx.font = '600 9.5px -apple-system, BlinkMacSystemFont, sans-serif';
-        ctx.fillStyle = rgbStr(ac, 0.95);
-        ctx.fillText(ex.code, frameX + 14, frameY + 20);
-
-        ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-        ctx.fillStyle = '#fffaf2';
-        const shortTitle = ex.title.length > 18 ? ex.title.slice(0, 18) + '…' : ex.title;
-        ctx.fillText(shortTitle, frameX + 14, frameY + 40);
-
-        ctx.font = '400 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-        ctx.fillStyle = 'rgba(240, 235, 226, 0.82)';
-        const line1 = ex.summary.slice(0, 20);
-        const line2 = ex.summary.slice(20, 40) + (ex.summary.length > 40 ? '…' : '');
-        ctx.fillText(line1, frameX + 14, frameY + 62);
-        ctx.fillText(line2, frameX + 14, frameY + 78);
-
-        ctx.font = '500 10px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-        ctx.fillStyle = rgbStr(ac, 0.92);
-        ctx.fillText(`✦ ${ex.metric}`, frameX + 14, frameY + 98);
+        ctx.textBaseline = 'top';
+        const inks = [rgbStr(ac, .94), '#fff7ed', '#d6d9de', '#d7bda8'];
+        label.rows.forEach(({font, lines, leading, top}, row) => {
+          ctx.font = font;
+          ctx.fillStyle = inks[row];
+          lines.forEach((line, n) => ctx.fillText(line, frameX + 18, frameY + top + n * leading));
+        });
+        ctx.restore();
 
         pavilionHitBoxes.push({
           type: 'exhibit',
