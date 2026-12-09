@@ -14,6 +14,21 @@ figure,dd{margin:8px 0 20px}img{max-width:100%;height:auto}.tree-photo-grid,.cam
 dt,strong{color:#f3d9b0}.case-track,.hk-route{padding-left:1.6rem}.case-track li,.hk-route li,article+article{margin-top:12px}.demo-tabs,.demo-actions,.tree-canopy,.detail-links{display:flex;gap:8px;flex-wrap:wrap}.demo-tabs button[aria-current],.demo-tabs button[aria-checked=true]{border-color:#e5c38e}.demo-materials label{display:block}fieldset,details{margin:14px 0;border-color:#77828c}
 dialog{max-width:94vw;max-height:90dvh;border:1px solid #72808e;border-radius:14px;padding:18px;background:#1e2938;color:#eee8dc}dialog::backdrop{background:#070e19c9}#preview-photo{display:block;max-height:70dvh;margin:auto;object-fit:contain}.exhibit-embed body>header,.exhibit-embed footer,.exhibit-embed .detail-toolbar{display:none}
 @media(prefers-reduced-motion:reduce){.exhibit-page{animation:none}}
+/* The corridor's reading alcove */
+body{background:radial-gradient(ellipse at 20% 12%,#30435488,transparent 42%),linear-gradient(125deg,#172434,#101926 70%);background-attachment:fixed}
+main.wrap{max-width:1180px;padding:clamp(20px,4vw,54px)}
+.detail{--lamp:#efd0a0;display:grid;grid-template-columns:minmax(150px,23%) minmax(0,1fr);gap:0 clamp(24px,5vw,68px);align-items:start}
+.detail[data-project="value-tree"]{--lamp:#c2d9ab}.detail[data-project="hkonnect"]{--lamp:#b1dae4}.detail[data-project="writing"]{--lamp:#e6b7aa}
+.detail-toolbar{grid-column:1/-1;margin-bottom:18px}
+.exhibit-tabs{position:sticky;top:24px;grid-column:1;grid-row:2;display:grid;align-content:start;gap:0;overflow:visible;border:0;border-left:1px solid #687482;padding:0}
+.exhibit-tabs button{position:relative;text-align:left;white-space:normal;padding:10px 12px 10px 19px;line-height:1.45;color:#bac5cd;background:none;border:0;border-radius:0}
+.exhibit-tabs button::before{content:'';position:absolute;left:-3px;top:17px;width:5px;height:5px;border-radius:50%;background:#677482}
+.exhibit-tabs button[aria-pressed=true]{color:var(--lamp);background:linear-gradient(90deg,#c8ae8020,transparent)}
+.exhibit-tabs button[aria-pressed=true]::before{background:var(--lamp);box-shadow:0 0 9px var(--lamp)}
+.exhibit-page{grid-column:2;grid-row:2;min-width:0;width:100%;margin:0;padding:clamp(18px,3vw,38px) 0 36px;border-top:1px solid #a6997e70;overflow-wrap:anywhere}
+.exhibit-page>:first-child{margin-top:0}.detail>div:empty{display:none}.exhibit-page p{line-height:1.85}
+.reading-steps{grid-column:2;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #83909855;padding:18px 0}.reading-steps button{border-radius:3px}.reading-steps button:disabled{visibility:hidden}
+@media(max-width:660px){.detail{display:block}.exhibit-tabs{position:static;display:flex;overflow-x:auto;border-left:0;margin-bottom:20px}.exhibit-tabs button{flex:none;max-width:75vw;border-bottom:1px solid #566171}.exhibit-tabs button::before{left:5px}.exhibit-page{padding:16px 0}.reading-steps{margin-top:16px}}
 </style></head><body>
 <header><nav class="wrap"><a class="brand" href="index.html"><span class="star">✦</span> ANNE’S WORLD</a><div class="nav-actions"><button type="button" id="language-switch" class="language-switch"></button><button type="button" id="contact-open" class="contact-open" aria-haspopup="dialog" data-copy="contact">联系方式</button></div></nav></header>
 <main class="wrap">
@@ -775,6 +790,16 @@ function mountExhibitPages(detail, project){
   button.onclick=()=>selectExhibitPage(detail,page);
   tabs.append(button);
  });
+ const steps=document.createElement('nav');
+ steps.className='reading-steps';
+ steps.setAttribute('aria-label',language==='zh'?'翻页':'Turn page');
+ for(const direction of [-1,1]){
+  const button=document.createElement('button');
+  button.textContent=direction<0?(language==='zh'?'← 上一节':'← Previous'):(language==='zh'?'下一节 →':'Next →');
+  button.onclick=()=>{const i=pages.findIndex(item=>!item.hidden);selectExhibitPage(detail,pages[i+direction]);const heading=detail.querySelector('.exhibit-page:not([hidden]) :is(h1,h2,h3)');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}};
+  steps.append(button);
+ }
+ detail.append(steps);
  selectExhibitPage(detail,pages[0]);
 }
 function selectExhibitPage(detail,page){
@@ -785,6 +810,8 @@ function selectExhibitPage(detail,page){
   buttons[i].setAttribute('aria-pressed',String(item===page));
   if(item===page)buttons[i].scrollIntoView({block:'nearest',inline:'nearest'});
  });
+ const steps=detail.querySelector('.reading-steps');
+ if(steps){steps.hidden=buttons.length<2;steps.firstChild.disabled=buttons[0]?.getAttribute('aria-pressed')==='true';steps.lastChild.disabled=buttons[buttons.length-1]?.getAttribute('aria-pressed')==='true';}
  window.scrollTo(0,0);
 }
 function route(navigate=true){
