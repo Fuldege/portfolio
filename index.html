@@ -479,6 +479,11 @@
     }
     #guide{margin:auto;width:min(92vw,520px);max-height:86dvh;overflow:auto;padding:26px;border:1px solid #8d938e;border-radius:16px;background:#202937;color:#fff6e2;font:16px/1.55 system-ui}
     #guide::backdrop{background:#101829a8}#guide form{float:right}#guide p{margin:12px 0}#guide a{color:#ffe1ac}#guide-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0}#guide-links a{padding:8px 10px;background:#35404c;border-radius:6px}#guide dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:15px 0;font-size:14px;overflow-wrap:anywhere}#guide dd{margin:0}
+    #exhibit-reader{width:min(1040px,94vw);height:min(820px,90dvh);margin:auto;padding:0;overflow:hidden;border:1px solid #8d938e;border-radius:14px;background:#121c2b;color:#fff6e2}
+    #exhibit-reader::backdrop{background:#080e19aa}
+    #exhibit-reader>header{height:52px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;border-bottom:1px solid #667586}
+    #exhibit-frame{display:block;width:100%;height:calc(100% - 52px);border:0}
+    #guide-links button{text-align:left;font:inherit}
   </style>
 </head>
 <body>
@@ -492,9 +497,8 @@
       <button class="pill-btn" id="lang-toggle" type="button">中 / EN</button>
     </div>
     <div class="hud-group" id="top-right-controls">
-      <button class="pill-btn" id="proto-pavilion-btn" type="button">🏛 横向展厅原型</button>
-      <button class="pill-btn star-pill" id="proto-astrolabe-btn" type="button">✦ 星盘观测原型</button>
       <button class="pill-btn" id="phase-toggle" type="button">✦ 琥珀破晓</button>
+      <button class="pill-btn" id="exhibit-open" type="button" hidden></button>
       <button class="pill-btn return-pill" id="return-world-btn" type="button" style="display:none;">← 返回雾海</button>
     </div>
   </header>
@@ -538,6 +542,10 @@
   <dialog id="guide" aria-labelledby="guide-title"><form method="dialog"><button class="pill-btn" aria-label="Close">×</button></form><h2 id="guide-title">Hi, I’m Anne.</h2><p id="guide-intro"></p><nav id="guide-links"></nav><dl><dt data-copy="email">邮箱</dt><dd>aynnnlee@gmail.com</dd><dt data-copy="schoolEmail">学校邮箱</dt><dd>1155210925@link.cuhk.edu.hk</dd><dt data-copy="mainland">内地电话</dt><dd>+86 13636511549</dd><dt data-copy="hongkong">香港电话</dt><dd>+852 63158830</dd>
 <dt data-copy="wechat">微信</dt><dd>Fuldege</dd>
 <dt>Instagram</dt><dd><a href="https://www.instagram.com/fuldegeeee/" rel="me">fuldegeeee <span aria-hidden="true">↗</span></a></dd><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/jing-li-aynnnlee/" rel="me">Anne <span aria-hidden="true">↗</span></a></dd></dl><a href="https://github.com/fuldege">GitHub</a></dialog>
+  <dialog id="exhibit-reader" aria-label="展厅项目">
+    <header><strong id="exhibit-title"></strong><form method="dialog"><button class="pill-btn" aria-label="Close" autofocus>×</button></form></header>
+    <iframe id="exhibit-frame" title="展厅项目"></iframe>
+  </dialog>
   <script>
     // =========================================================================
     // 1. GUARANTEED CANVAS DIMENSIONS & STRICT TOP-TO-BOTTOM INITIALIZATION
@@ -1340,18 +1348,30 @@
     // 7. MODE SWITCHERS (WORLD <-> PAVILION / ASTROLABE)
     // =========================================================================
     const brandTitleEl = document.getElementById('brand-title');
-    const protoPavilionBtn = document.getElementById('proto-pavilion-btn');
-    const protoAstrolabeBtn = document.getElementById('proto-astrolabe-btn');
     const phaseToggleEl = document.getElementById('phase-toggle');
     const returnWorldBtn = document.getElementById('return-world-btn');
     const discoveryBadgesEl = document.getElementById('discovery-badges');
     const controlHintEl = document.getElementById('control-hint');
 
+    const exhibitButton = document.getElementById('exhibit-open');
+    const exhibitReader = document.getElementById('exhibit-reader');
+    const exhibitFrame = document.getElementById('exhibit-frame');
+
+    function showExhibitContent(index) {
+      const station = STATIONS[index];
+      const title = station[lang].title;
+      document.getElementById('exhibit-title').textContent = title;
+      exhibitFrame.title = title;
+      exhibitFrame.src = 'projects.html?embed=1&lang=' + lang + '#' + station.project;
+      exhibitReader.showModal();
+    }
+    exhibitButton.onclick = () => showExhibitContent(pavilionState.stationIdx);
+
     function syncTopHUDForMode() {
+      exhibitButton.hidden = viewMode !== 'PAVILION';
+      exhibitButton.textContent = lang === 'zh' ? '查看完整项目' : 'View full project';
       if (viewMode === 'WORLD') {
         brandTitleEl.textContent = 'ANNE’S WORLD · 漫游者与雾海';
-        protoPavilionBtn.style.display = 'inline-block';
-        protoAstrolabeBtn.style.display = 'inline-block';
         phaseToggleEl.style.display = 'inline-block';
         returnWorldBtn.style.display = 'none';
         discoveryBadgesEl.style.display = 'flex';
@@ -1362,8 +1382,6 @@
       } else if (viewMode === 'PAVILION') {
         const st = STATIONS[pavilionState.stationIdx][lang];
         brandTitleEl.textContent = `${st.title.toUpperCase()} · ${lang === 'zh' ? '横向剪影展厅' : 'HORIZONTAL PAVILION'}`;
-        protoPavilionBtn.style.display = 'none';
-        protoAstrolabeBtn.style.display = 'none';
         phaseToggleEl.style.display = 'none';
         returnWorldBtn.style.display = 'inline-block';
         returnWorldBtn.textContent = lang === 'zh' ? '← 返回雾海' : '← Back to Valley';
@@ -1375,8 +1393,6 @@
       } else if (viewMode === 'ASTROLABE') {
         const star = CONSTELLATIONS[astrolabeState.starIdx][lang];
         brandTitleEl.textContent = `${star.title.toUpperCase()} · ${lang === 'zh' ? '星盘观测镜' : 'ASTROLABE DOME'}`;
-        protoPavilionBtn.style.display = 'none';
-        protoAstrolabeBtn.style.display = 'none';
         phaseToggleEl.style.display = 'none';
         returnWorldBtn.style.display = 'inline-block';
         returnWorldBtn.textContent = lang === 'zh' ? '↓ 落回山谷' : '↓ Return to Valley';
@@ -1628,7 +1644,7 @@
           </div>
         `;
 
-        linksEl.innerHTML = (data.links || [])
+        linksEl.innerHTML = (data.links || []).filter(link => !link.url.startsWith('projects.html#'))
           .map(l => `<a class="drawer-link" href="${l.url.startsWith('projects.html#') ? projectURL(l.url.split('#')[1]) : l.url}" target="_blank" rel="noopener noreferrer"><span>${l.label}</span></a>`)
           .join('');
       } else if (mode === 'pavilion') {
@@ -1642,7 +1658,12 @@
         tagsEl.innerHTML = `<span class="drawer-tag">${ex.metric}</span>` +
           data.tags.slice(0, 2).map(t => `<span class="drawer-tag">${t}</span>`).join('');
         descEl.textContent = ex.summary;
-        portalSlotEl.innerHTML = '';
+        const readButton = document.createElement('button');
+        readButton.type = 'button';
+        readButton.className = 'enter-portal-btn ground-portal';
+        readButton.textContent = lang === 'zh' ? '查看完整项目' : 'View full project';
+        readButton.onclick = () => showExhibitContent(idx);
+        portalSlotEl.replaceChildren(readButton);
 
         const interactiveHTML = buildInteractiveStationHTML(data.demoType);
         dynamicEl.innerHTML = `
@@ -1657,7 +1678,7 @@
           </div>
         `;
 
-        linksEl.innerHTML = (data.links || [])
+        linksEl.innerHTML = (data.links || []).filter(link => !link.url.startsWith('projects.html#'))
           .map(l => `<a class="drawer-link" href="${l.url.startsWith('projects.html#') ? projectURL(l.url.split('#')[1]) : l.url}" target="_blank" rel="noopener noreferrer"><span>${l.label}</span></a>`)
           .join('');
       } else if (mode === 'astrolabe') {
@@ -1717,8 +1738,6 @@
       lang = lang === 'zh' ? 'en' : 'zh';
       try { localStorage.setItem('anne-world-language', lang); } catch {}
       syncGuideLanguage();
-      protoPavilionBtn.textContent = lang === 'zh' ? '🏛 横向展厅原型' : '🏛 Pavilion Demo';
-      protoAstrolabeBtn.textContent = lang === 'zh' ? '✦ 星盘观测原型' : '✦ Astrolabe Demo';
       updateDiscoveryHUD();
       syncTopHUDForMode();
       lastShownPhaseIdx = -1;
@@ -1731,15 +1750,6 @@
       const nextPhase = (Math.floor(((cycleProgress % 4) + 4) % 4) + 1) % 4;
       cycleProgress = nextPhase;
       lastShownPhaseIdx = -1;
-    });
-
-    protoPavilionBtn.addEventListener('click', () => {
-      const targetStation = nearbyGroundIdx !== -1 ? nearbyGroundIdx : 4; // Defaults to Anchor Innovations if not near one
-      enterPavilion(targetStation);
-    });
-
-    protoAstrolabeBtn.addEventListener('click', () => {
-      enterAstrolabe(0); // Opens Libra Astrolabe demo directly
     });
 
     returnWorldBtn.addEventListener('click', returnToWorld);
@@ -1760,6 +1770,7 @@
     }
 
     window.addEventListener('keydown', (e) => {
+      if (guide.open || exhibitReader.open) return;
       keys[e.key] = true;
       if (['ArrowLeft', 'ArrowRight', 'a', 'd', 'A', 'D'].includes(e.key)) {
         if (viewMode === 'WORLD') {
@@ -3373,10 +3384,12 @@
       guideButton.textContent = lang === 'zh' ? '关于 / 项目' : 'About / Projects';
       document.getElementById('guide-intro').textContent = lang === 'zh' ? '我在港中大读地理与资源管理。我和朋友做过学生行李托运，在 Anker 做过开店用的系统和工具，也在学校做活动宣传和空间分析。' : 'I study Geography and Resource Management at CUHK. I co-founded a student luggage service, built tools for opening stores at Anker, and worked on campus publicity and spatial analysis at CUHK.';
       document.getElementById('guide-links').replaceChildren(...STATIONS.map(st=>{
-        const link=document.createElement('a');
-        link.href=projectURL(st.project);
-        link.textContent=st[lang].title;
-        return link;
+        const button=document.createElement('button');
+        button.type='button';
+        button.className='pill-btn';
+        button.textContent=st[lang].title;
+        button.onclick=()=>{guide.close();enterPavilion(STATIONS.indexOf(st));};
+        return button;
       }));
     }
     syncGuideLanguage();
