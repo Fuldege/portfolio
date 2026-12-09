@@ -1420,6 +1420,7 @@
       triggerTransition('zoom-in', () => {
         viewMode = 'PAVILION';
         pavilionState.stationIdx = stationIdx;
+        pavilionState.length = 480 + Math.max(0, STATIONS[stationIdx][lang].exhibits.length - 1) * 380 + 430;
         pavilionState.px = 240;
         pavilionState.py = H * 0.78;
         pavilionState.vx = 0;
@@ -1963,7 +1964,7 @@
         for (const pBox of pavilionHitBoxes) {
           if (cx >= pBox.x1 && cx <= pBox.x2 && cy >= pBox.y1 && cy <= pBox.y2) {
             if (pBox.type === 'exit') {
-              pavilionState.targetX = 95;
+              pavilionState.targetX = pBox.px;
             } else {
               pavilionState.targetX = pBox.px;
               openDrawer('pavilion', pavilionState.stationIdx, pBox.exIdx);
@@ -1971,7 +1972,7 @@
             return;
           }
         }
-        const clickedPx = Math.max(85, Math.min(pavilionState.length - 120, cx + pavilionState.camX - W * 0.36));
+        const clickedPx = Math.max(85, Math.min(pavilionState.length - 100, cx + pavilionState.camX - W * 0.36));
         pavilionState.targetX = clickedPx;
       } else if (viewMode === 'ASTROLABE') {
         for (const aBox of astrolabeHitBoxes) {
@@ -2837,7 +2838,7 @@
       pavilionState.px = Math.max(70, Math.min(pavilionState.length - 100, pavilionState.px + pavilionState.vx * dt));
 
       // Walk to far-left daylight archway to exit seamlessly back to valley
-      if (pavilionState.px <= 88 && pavilionState.vx < -40) {
+      if (pavilionState.px <= 96 || pavilionState.px >= pavilionState.length - 110) {
         returnToWorld();
         return;
       }
@@ -2921,7 +2922,8 @@
       pavilionHitBoxes.length = 0;
 
       // Far-Left Daylight Exit Archway
-      const exitSx = 95 - pavilionState.camX + W * 0.36;
+      for (const exitX of [95, pavilionState.length - 100]) {
+      const exitSx = exitX - pavilionState.camX + W * 0.36;
       if (exitSx > -160 && exitSx < W + 160) {
         const portalGlow = ctx.createRadialGradient(exitSx, floorY - 70, 6, exitSx, floorY - 70, 120);
         portalGlow.addColorStop(0, 'rgba(255, 224, 174, 0.42)');
@@ -2947,16 +2949,18 @@
         ctx.font = '500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
         ctx.textAlign = 'center';
         ctx.fillStyle = '#ffe4b8';
-        ctx.fillText(lang === 'zh' ? '← 雾海出口' : '← Valley Exit', exitSx, floorY - 134);
+        ctx.fillText(exitX === 95 ? (lang === 'zh' ? '← 返回雾海' : '← Sea of Fog') : (lang === 'zh' ? '出口 · 回到雾海 →' : 'Exit · Sea of Fog →'), exitSx, floorY - 134);
 
         pavilionHitBoxes.push({
           type: 'exit',
-          px: 95,
-          x1: exitSx - 38,
-          x2: exitSx + 38,
+          px: exitX,
+          x1: exitSx - 64,
+          x2: exitSx + 64,
           y1: floorY - 140,
           y2: floorY + 10
         });
+      }
+
       }
 
       // Exhibition Pedestals along the Pavilion Corridor
