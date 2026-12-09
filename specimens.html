@@ -323,7 +323,195 @@
       .hud-top { padding: 14px 16px; }
       .brand-title { font-size: 12px; letter-spacing: 0.14em; }
     }
-  html,body{background:transparent!important}.astrolabe-about-overlay:not(.open),.diorama-overlay:not(.open){display:none}.specimen-footer-nav a{color:var(--gold)}@media(max-height:640px){.astrolabe-about-overlay,.diorama-overlay{overflow:auto;justify-content:flex-start}.astrolabe-stage{height:auto;min-height:100%}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</style>
+  html,body{background:transparent!important}.astrolabe-about-overlay:not(.open),.diorama-overlay:not(.open){display:none}.specimen-footer-nav a{color:var(--gold)}@media(max-height:640px){.astrolabe-about-overlay,.diorama-overlay{overflow:auto;justify-content:flex-start}.astrolabe-stage{height:auto;min-height:100%}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  :root {
+    --gold: #e6c68b;
+    --gold-dim: rgba(230, 198, 139, 0.35);
+    --gold-faint: rgba(230, 198, 139, 0.14);
+    --text-main: #f3efe6;
+    --text-sub: rgba(235, 228, 214, 0.72);
+    --serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  }
+
+  .diorama-overlay {
+    position: fixed; inset: 0; z-index: 55;
+    background: radial-gradient(ellipse at 50% 42%, rgba(15, 22, 38, 0.80) 0%, rgba(5, 8, 15, 0.96) 100%);
+    backdrop-filter: blur(18px);
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    padding: 20px 28px 16px;
+    opacity: 0; pointer-events: none; transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    font-family: var(--sans); color: var(--text-main);
+  }
+  .diorama-overlay.open { opacity: 1; pointer-events: auto; }
+
+  .diorama-topbar {
+    width: 100%; max-width: 1120px; display: flex; align-items: center; justify-content: space-between;
+    z-index: 3;
+  }
+  .diorama-crumb { font-size: 11.5px; letter-spacing: 0.22em; color: var(--gold); }
+  .diorama-close-btn {
+    background: rgba(12, 16, 28, 0.55); border: 1px solid var(--gold-dim); color: var(--text-main);
+    padding: 6px 14px; border-radius: 999px; font-size: 12px; letter-spacing: 0.08em; cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  .diorama-close-btn:hover { border-color: var(--gold); background: rgba(230, 198, 139, 0.16); }
+
+  /* 中央 3D 倾斜标本匣舞台 */
+  .diorama-stage {
+    perspective: 1400px; width: 100%; max-width: 1040px; flex: 1;
+    display: flex; align-items: center; justify-content: center; position: relative; margin: 10px 0;
+  }
+  .specimen-box {
+    width: 100%; height: min(510px, 65vh);
+    background: linear-gradient(145deg, rgba(18, 24, 38, 0.88) 0%, rgba(9, 13, 22, 0.94) 100%);
+    border: 1px solid rgba(230, 198, 139, 0.32); border-radius: 6px;
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.75), inset 0 0 40px rgba(230, 198, 139, 0.04);
+    display: grid; grid-template-columns: 1fr 1.25fr;
+    overflow: hidden; position: relative; transform-style: preserve-3d;
+    transition: transform 0.18s ease-out, opacity 0.3s ease;
+  }
+  .specimen-box.switching { opacity: 0.15; transform: scale(0.97) rotateY(4deg) !important; }
+  .specimen-box::before, .specimen-box::after {
+    content: ""; position: absolute; width: 14px; height: 14px;
+    border-color: var(--gold); border-style: solid; pointer-events: none; z-index: 4; opacity: 0.75;
+  }
+  .specimen-box::before { top: 10px; left: 10px; border-width: 1px 0 0 1px; }
+  .specimen-box::after { bottom: 10px; right: 10px; border-width: 0 1px 1px 0; }
+
+  /* 左侧：暗房光绘/胶片视窗 */
+  .specimen-visual {
+    position: relative; background: #070a12; overflow: hidden;
+    border-right: 1px solid var(--gold-faint);
+    display: flex; flex-direction: column; justify-content: space-between; padding: 22px;
+  }
+  .specimen-art-canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.92;
+  }
+  .specimen-photo {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none;
+  }
+  .specimen-visual-vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to top, rgba(7, 10, 18, 0.94) 0%, rgba(7, 10, 18, 0.16) 52%, rgba(7, 10, 18, 0.5) 100%);
+  }
+  .zoom-plate-btn {
+    position: relative; z-index: 2; align-self: flex-end;
+    background: rgba(10, 14, 24, 0.65); border: 1px solid var(--gold-dim); color: var(--gold);
+    padding: 5px 11px; border-radius: 999px; font-size: 11px; letter-spacing: 0.1em; cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .zoom-plate-btn:hover { background: var(--gold); color: #090d16; }
+
+  .specimen-plate-meta { position: relative; z-index: 2; }
+  .plate-code { font-size: 10.5px; letter-spacing: 0.24em; color: var(--gold); margin-bottom: 6px; }
+  .plate-metric {
+    font-family: var(--serif); font-size: 28px; color: #fff; letter-spacing: 0.04em;
+    text-shadow: 0 2px 16px rgba(230, 198, 139, 0.35);
+  }
+  .plate-metric-sub { font-size: 12px; color: var(--text-sub); margin-top: 3px; }
+
+  /* 右侧：策展叙事与内置交互沙盘视窗 */
+  .specimen-info {
+    padding: 28px 34px 22px; display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; z-index: 2; overflow: hidden;
+  }
+  .specimen-scroll-area { overflow-y: auto; padding-right: 6px; flex: 1; }
+  .specimen-scroll-area::-webkit-scrollbar { width: 3px; }
+  .specimen-scroll-area::-webkit-scrollbar-thumb { background: var(--gold-dim); }
+
+  .slide-index { font-size: 11px; letter-spacing: 0.22em; color: var(--gold); margin-bottom: 8px; }
+  .slide-title { font-family: var(--serif); font-size: 24px; font-weight: 500; line-height: 1.32; margin-bottom: 12px; }
+  .slide-body { font-size: 13.5px; line-height: 1.82; color: rgba(243, 239, 230, 0.88); margin-bottom: 14px; }
+
+  .slide-bullets { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
+  .slide-bullet {
+    font-size: 12.5px; line-height: 1.65; color: var(--text-sub);
+    padding-left: 14px; position: relative;
+  }
+  .slide-bullet::before {
+    content: "✦"; position: absolute; left: 0; top: 1px; font-size: 9px; color: var(--gold);
+  }
+
+  /* 内置交互沙盘（无需跳出详情页直接操作） */
+  .sandbox-box {
+    margin: 12px 0 14px; padding: 12px 14px;
+    background: rgba(230, 198, 139, 0.05); border: 1px solid var(--gold-dim); border-radius: 4px;
+  }
+  .sandbox-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .sandbox-tab {
+    background: rgba(10, 14, 24, 0.6); border: 1px solid var(--gold-dim); color: var(--text-sub);
+    padding: 4px 10px; font-size: 11px; letter-spacing: 0.08em; cursor: pointer; transition: all 0.2s ease;
+  }
+  .sandbox-tab.active { background: var(--gold); color: #0b0f19; border-color: var(--gold); font-weight: 600; }
+  .sandbox-output { font-size: 12.5px; line-height: 1.7; color: var(--text-main); }
+
+  .slide-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+  .slide-tag {
+    font-size: 11px; padding: 3px 9px; border: 1px solid var(--gold-dim);
+    color: var(--gold); background: rgba(230, 198, 139, 0.06);
+  }
+
+  .specimen-footer-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 14px; margin-top: 10px; border-top: 1px solid var(--gold-faint); font-size: 12px;
+  }
+  .next-station-link {
+    color: var(--gold); background: none; border: none; cursor: pointer;
+    letter-spacing: 0.12em; display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; transition: transform 0.25s ease;
+  }
+  .next-station-link:hover { transform: translateX(4px); }
+
+  /* 底部半圆黄铜刻度拨盘 */
+  .brass-dial-wrap {
+    width: 100%; max-width: 760px; display: flex; flex-direction: column; align-items: center;
+    position: relative; z-index: 3; user-select: none;
+  }
+  .dial-track {
+    width: 100%; display: flex; align-items: center; justify-content: space-between;
+    position: relative; padding: 8px 18px;
+    border-top: 1px solid var(--gold-dim);
+    background: radial-gradient(ellipse at top, rgba(230, 198, 139, 0.14) 0%, transparent 72%);
+  }
+  .dial-node {
+    background: none; border: none; cursor: pointer; display: flex; flex-direction: column;
+    align-items: center; gap: 5px; color: var(--text-sub); transition: all 0.25s ease; padding: 4px 8px;
+  }
+  .dial-pip {
+    width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--gold-dim);
+    background: #0b0f19; transition: all 0.25s ease;
+  }
+  .dial-node.active .dial-pip {
+    width: 12px; height: 12px; background: var(--gold); border-color: #fff;
+    box-shadow: 0 0 14px var(--gold);
+  }
+  .dial-node.active { color: var(--gold); }
+  .dial-label { font-size: 11px; letter-spacing: 0.1em; }
+  .dial-hint { font-size: 10.5px; letter-spacing: 0.15em; color: rgba(235, 228, 214, 0.45); }
+
+  /* 暗房底片灯箱放大层 */
+  .plate-lightbox {
+    position: fixed; inset: 0; z-index: 80; background: rgba(4, 6, 12, 0.94);
+    backdrop-filter: blur(20px); display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 28px; opacity: 0; pointer-events: none; transition: opacity 0.35s ease;
+  }
+  .plate-lightbox.open { opacity: 1; pointer-events: auto; }
+  .lightbox-frame {
+    max-width: min(860px, 92vw); max-height: 76vh; border: 1px solid var(--gold-dim);
+    box-shadow: 0 24px 80px rgba(0,0,0,0.85); overflow: hidden; background: #080c16;
+  }
+  .lightbox-caption {
+    margin-top: 14px; font-size: 12.5px; letter-spacing: 0.14em; color: var(--gold);
+  }
+
+  @media (max-width: 820px) {
+    .specimen-box { grid-template-columns: 1fr; height: 70vh; }
+    .specimen-visual { min-height: 165px; border-right: none; border-bottom: 1px solid var(--gold-faint); }
+    .specimen-info { padding: 18px 20px; }
+    .slide-title { font-size: 19px; }
+  }
+ .specimen-info{min-height:0;min-width:0}.plate-lightbox{z-index:95}@media(max-width:780px){.diorama-overlay{padding:12px;gap:10px;overflow:auto}.specimen-box{height:auto;max-height:none}.specimen-scroll-area{overflow:visible}.specimen-footer-nav{gap:12px;flex-wrap:wrap}} </style>
 </head>
 <body><div class="astrolabe-about-overlay" id="aboutOverlay">
     <button class="about-close-orb" id="aboutClose" aria-label="关闭">×</button>
@@ -393,209 +581,595 @@
 
   <!-- 2. 方案 B：星象暗房 · 3D 倾斜微缩标本台 + 半圆黄铜刻度拨盘 -->
   <div class="diorama-overlay" id="dioramaOverlay">
-    <div class="diorama-top-actions diorama-topbar">
-      <div class="diorama-crumb" id="dioramaCrumb">DARKROOM SPECIMEN · 01 / 06</div>
-      <div class="diorama-top-actions">
-        <button class="pill-btn" id="dioramaClose">× 收起标本台</button>
-      </div>
-    </div>
+  <div class="diorama-topbar">
+    <div class="diorama-crumb" id="dioramaCrumb">DARKROOM SPECIMEN · 01 / 06</div>
+    <button class="diorama-close-btn" id="dioramaClose">× 收起标本台</button>
+  </div>
 
-    <div class="diorama-stage" id="dioramaStage">
-      <div class="specimen-box" id="specimenBox">
-        <div class="specimen-visual">
-          <canvas class="specimen-art-canvas" id="specimenArtCanvas" width="480" height="460"></canvas>
-          <div class="specimen-visual-vignette"></div>
-          <div class="specimen-plate-meta">
-            <div class="plate-code" id="plateCode">PLATE I · ARCHIVE</div>
-            <div class="plate-metric" id="plateMetric">2025 – 2026</div>
-            <div class="plate-metric-sub" id="plateMetricSub">Spatial & Ecological Installation</div>
-          </div>
-        </div>
-
-        <div class="specimen-info">
-          <div>
-            <div class="slide-index" id="slideIndex">01 · CONCEPT & ORIGIN</div>
-            <h3 class="slide-title" id="slideTitle">项目标题</h3>
-            <p class="slide-body" id="slideBody">项目详情内容</p>
-            <div class="slide-tags" id="slideTags"></div>
-          </div>
-
-          <div class="specimen-footer-nav">
-            <a id="archiveLink">项目资料与演示 ↗</a>
-            <button class="next-station-link" id="btnNextStation">下一站漫游 →</button>
-          </div>
+  <div class="diorama-stage" id="dioramaStage">
+    <div class="specimen-box" id="specimenBox">
+      <!-- 左侧底片/光绘板（支持填入真实图片 imageUrl 或自动生成光绘） -->
+      <div class="specimen-visual">
+        <canvas class="specimen-art-canvas" id="specimenArtCanvas" width="480" height="500"></canvas>
+        <img class="specimen-photo" id="specimenPhoto" alt="Specimen Plate" />
+        <div class="specimen-visual-vignette"></div>
+        <button class="zoom-plate-btn" id="btnZoomPlate">⤢ 放大底片观测</button>
+        <div class="specimen-plate-meta">
+          <div class="plate-code" id="plateCode">PLATE I · ARCHIVE</div>
+          <div class="plate-metric" id="plateMetric">2025 – 2026</div>
+          <div class="plate-metric-sub" id="plateMetricSub">Subtitle</div>
         </div>
       </div>
-    </div>
 
-    <!-- 底部半圆黄铜刻度拨盘 -->
-    <div class="brass-dial-wrap">
-      <div class="dial-track" id="dialTrack"></div>
-      <div class="dial-hint">点击刻度 / 滚轮 / ← → 键拨动黄铜观测盘</div>
+      <!-- 右侧完整项目信息 + 内置交互沙盘 -->
+      <div class="specimen-info">
+        <div class="specimen-scroll-area">
+          <div class="slide-index" id="slideIndex">01 / 04</div>
+          <h3 class="slide-title" id="slideTitle">项目章节标题</h3>
+          <p class="slide-body" id="slideBody">项目章节详细阐述</p>
+          <div class="slide-bullets" id="slideBullets"></div>
+          <div class="sandbox-box" id="sandboxBox" style="display:none;">
+            <div class="sandbox-tabs" id="sandboxTabs"></div>
+            <div class="sandbox-output" id="sandboxOutput"></div>
+          </div>
+          <div class="slide-tags" id="slideTags"></div>
+        </div>
+
+        <div class="specimen-footer-nav">
+          <a id="archiveLink" style="color:var(--gold)"></a>
+          <button class="next-station-link" id="btnNextStation">下一站漫游 →</button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="toast-whisper" id="toastWhisper">已收入行囊 · Copied</div>
+  <!-- 底部半圆黄铜刻度拨盘 -->
+  <div class="brass-dial-wrap">
+    <div class="dial-track" id="dialTrack"></div>
+    <div class="dial-hint">点击刻度 / 滚轮 / ← → 键拨动黄铜观测盘</div>
+  </div>
+</div>
 
-  <script>
+<!-- 放大底片灯箱 -->
+<div class="plate-lightbox" id="plateLightbox">
+  <button id="plateClose" aria-label="Close" style="position:absolute;top:16px;right:20px;font-size:24px">×</button><div class="lightbox-frame" id="lightboxFrame"></div>
+  <div class="lightbox-caption" id="lightboxCaption">点击任意空白处收起底片</div>
+</div>
+
+<script>
 const LANDMARKS=[{"id":"value-tree","x":340,"type":"tree","tag":"01 · PUBLIC ART & ECOLOGY","titleZh":"The Value Tree","titleEn":"The Value Tree","subZh":"公共艺术装置 · 白千层树皮与可持续材料","subEn":"Public Art Installation · Melaleuca Bark & Cardboard","summaryZh":"以回收瓦楞纸板与自然脱落的白千层树皮构筑的互动公共艺术装置，结合可摘取的叶片结构与生态知识卡片，探讨城市自然与日常价值的共生。","summaryEn":"An interactive public art installation crafted from recycled cardboard and shed Melaleuca bark, featuring tactile leaf nodes and ecological knowledge cards.","slides":[{"dial":"01 缘起","code":"PLATE I · MATERIALITY","metric":"100% 再生材质","metricSub":"瓦楞纸板 × 自然脱落白千层树皮","title":"从校园林木到可触摸的生态叙事","body":"观察香港校园常见却常被忽略的白千层（Melaleuca）剥落树皮，将其特有的层叠肌理与回收瓦楞纸板结合，构建出一棵可走入、可触碰的立体生命之树。","tags":["公共艺术","可持续材料","装置设计"],"palette":["#2d4a3e","#e6c68b"]},{"dial":"02 结构","code":"PLATE II · INTERACTION","metric":"36 枚互动叶片","metricSub":"榫卯插接结构 · 零胶水快装","title":"模块化榫卯树冠与生态问答卡片","body":"树冠采用无胶水十字插接结构确保稳固与可拆卸复用；每片可翻转木质/纸质叶片背后藏有本土植物固碳与生物多样性冷知识，引导路人驻足翻阅。","tags":["模块化结构","互动体验","生态科普"],"palette":["#3f5e4d","#f0d59c"]},{"dial":"03 展陈","code":"PLATE III · EXHIBITION","metric":"开放空间共创","metricSub":"观众留言叶签生长计划","title":"让观众的回应成为树冠的一部分","body":"展览期间邀请经过的师生在空白叶签上写下对自然与城市空间的观察并挂回枝头，使装置随时间推移真正‘生长’出繁茂的社区记忆。","tags":["参与式艺术","社区共创","空间叙事"],"palette":["#223831","#d9b46f"]}]},{"id":"writing-visuals","x":920,"type":"pavilion","tag":"02 · WRITING & VISUALS","titleZh":"写作与影像","titleEn":"Writing & Visuals","subZh":"随笔 · 影视剪辑 · 长篇世界观叙事","subEn":"Essays · Video Editing · Long-Form Fiction","summaryZh":"以文字与影像双线记录观察：在小红书撰写旅行与生活随笔，在 B 站制作影视混剪与情绪歌单，并以笔名「叁叁未半」创作现代言情长篇。","summaryEn":"Dual-track storytelling across visual essays on Xiaohongshu, cinematic edits on Bilibili, and serialized modern romance fiction.","slides":[{"dial":"01 随笔","code":"PLATE I · ESSAYS","metric":"小红书观察志","metricSub":"北欧交换见闻 × 城市漫游切片","title":"把瞬息万变的日常凝固成图文切面","body":"记录在瑞典隆德交换、欧洲独行与城市街头捕捉到的光影细节，偏爱克制、留白与带有胶片颗粒感的图文排版。","tags":["生活随笔","旅行摄影","视觉排版"],"palette":["#4a354f","#e6c68b"]},{"dial":"02 影像","code":"PLATE II · MONTAGE","metric":"B站剪辑与歌单","metricSub":"视听节奏重构 × 情绪声场","title":"用帧率与旋律重塑影视角色弧光","body":"围绕影视剧集进行节奏向与叙事向二次剪辑，搭配独立策划的情绪向音乐歌单，探索画面转场与旋律鼓点的精密咬合。","tags":["影视剪辑","节奏叙事","歌单策展"],"palette":["#2e3a59","#f2c6a0"]},{"dial":"03 小说","code":"PLATE III · FICTION","metric":"笔名 · 叁叁未半","metricSub":"现代都市叙事与长线人物关系","title":"跨越十三年的长线情感结构设计","body":"以《认识十三年，她才想和他谈恋爱》为代表，构建细腻的青梅竹马时间跨度与双视角叙事张力，同步探索第四天灾与读心术等强设定脑洞。","tags":["长篇连载","世界观架构","角色弧光"],"palette":["#3d2c3e","#e6c68b"]}]},{"id":"campus-life","x":1520,"type":"arch","tag":"03 · CAMPUS & STAGE","titleZh":"校园经历 · CUHK","titleEn":"Campus & Stage · CUHK","subZh":"香港中文大学 · 学术交流处宣传与戏剧舞台","subEn":"CUHK · OAL Visuals, Drama Society & M Sing","summaryZh":"在香港中文大学主导学术交流处（OAL）Instagram 视觉运营与交换生招募海报设计，并活跃于普通话剧社与 M Sing 校园歌唱舞台。","summaryEn":"Led visual communications and recruitment posters for CUHK Office of Academic Links, alongside Mandarin Drama Society and M Sing stage performances.","slides":[{"dial":"01 视觉","code":"PLATE I · OAL VISUALS","metric":"CUHK OAL","metricSub":"官方 Instagram 内容与交换招募视觉","title":"用年轻化视觉语言连接全球交换项目","body":"负责香港中文大学学术交流处官方账号视觉统筹，设计迎新物料与全球交换招募海报，将繁复的申请信息转化为清晰有感染力的视觉指引。","tags":["品牌视觉","海报设计","新媒体运营"],"palette":["#3a2d4c","#e6c68b"]},{"dial":"02 剧社","code":"PLATE II · DRAMA","metric":"普通话剧社","metricSub":"舞台调度 × 角色台词打磨","title":"在排练厅与聚光灯下体验另一种人生","body":"参与普通话剧社剧目排演与舞台呈现，从剧本围读、走位调度到舞台情绪爆发，在集体协作中打磨表达张力。","tags":["戏剧表演","舞台协作","叙事张力"],"palette":["#4a2c36","#f0d399"]},{"dial":"03 声场","code":"PLATE III · M SING","metric":"M Sing 舞台","metricSub":"校园歌唱比赛现场演绎","title":"用歌声建立与千人观众的即时共振","body":"登上 M Sing 校园歌唱舞台，从选曲编排、舞台造型到现场呼吸控制，完成一次纯粹而热烈的舞台表达。","tags":["舞台演绎","音乐现场","灯光美学"],"palette":["#263654","#e6c68b"]}]},{"id":"hkonnect","x":2120,"type":"windmill","tag":"04 · VENTURE & LOGISTICS","titleZh":"HKonnect · 校园创业","titleEn":"HKonnect · Student Venture","subZh":"联合创始人 · 港校学生行李跨境托运服务","subEn":"Co-Founder · Cross-Border Student Luggage Logistics","summaryZh":"与伙伴共同创立面向香港高校学生的行李托运服务 HKonnect，独立搭建官网与全流程客服调度体系，累计服务超 100 名学生顺利寄运行李。","summaryEn":"Co-founded HKonnect with friends, building the web portal and end-to-end logistics workflow serving over 100 university students shipping luggage from HK.","slides":[{"dial":"01 痛点","code":"PLATE I · INSIGHT","metric":"100+ 学生客户","metricSub":"毕业季/交换季跨境行李寄递痛点","title":"从宿舍楼下到内地家门的零焦虑托运","body":"针对港校学生退宿与交换离港时大件行李搬运难、清关规则繁琐的痛点，与团队从零设计上门收箱、集中清关与门到门派送方案。","tags":["校园创业","服务设计","跨境物流"],"palette":["#253c4d","#e6c68b"]},{"dial":"02 产品","code":"PLATE II · WEB PORTAL","metric":"0 → 1 官网上线","metricSub":"透明计价器 × 预约追踪系统","title":"独立搭建服务官网与自助下单指引","body":"设计并上线 HKonnect 官方网站，内置清晰的箱规体积测算、路线报价说明与打包清单，大幅降低高峰期重复咨询成本。","tags":["Web 构建","转化漏斗","用户体验"],"palette":["#1e3242","#9bd1e5"]},{"dial":"03 运营","code":"PLATE III · OPERATIONS","metric":"全链路履约调度","metricSub":"多校区揽收路线与异常处理","title":"高峰期百单并发的标准化客服与调度","body":"建立标准化微信客服 SOP 与多校区揽收时间窗，统筹车队对接与清关单据核验，实现百余位学生行李零丢失准时送达。","tags":["运营调度","SOP 体系","客户口碑"],"palette":["#2c3e50","#e6c68b"]}]},{"id":"anker-retail","x":2740,"type":"lighthouse","tag":"05 · GLOBAL RETAIL & AI TOOLS","titleZh":"Anker Innovations","titleEn":"Anker Innovations","subZh":"全球直营零售组 · 零售展陈与效能工具实习","subEn":"Global Direct Retail · Retail Display & AI Workflow Intern","summaryZh":"任职于安克创新全球直营零售组，参与门店开店审批系统、WBS 进度看板、选址评估模型、场景化选品工作台及全球 NPS 周报看板建设。","summaryEn":"Interned on Anker's Global Direct Retail team, building store-opening approval workflows, WBS boards, site evaluation tools, and global retail NPS dashboards.","slides":[{"dial":"01 流程","code":"PLATE I · WORKFLOW","metric":"开店审批 & WBS","metricSub":"全球直营门店全周期进度看板","title":"把跨部门开店链路沉淀为数字化工作流","body":"参与搭建门店开店项目审批系统与 WBS 进度追踪看板，打通选址、展陈设计、工程进场与开业验收的关键里程碑节点。","tags":["零售运营","WBS 看板","流程数字化"],"palette":["#1b365d","#6ec4e8"]},{"dial":"02 工具","code":"PLATE II · PA & SKILL","metric":"AI 效能工具链","metricSub":"选址评估 × 场景化选品工作台","title":"协同搭建零售业务专属 PA 与 Skill 工具","body":"配合导师构建自动化工作流，落地门店选址量化评估工具与基于消费场景的选品工作台，加速海外直营门店陈列决策。","tags":["PA & Skill","选址评估","场景选品"],"palette":["#162c49","#e6c68b"]},{"dial":"03 数据","code":"PLATE III · NPS BI","metric":"全球零售 NPS 看板","metricSub":"多区域门店体验周报与归因洞察","title":"用实时体验数据反哺终端展陈优化","body":"整合全球直营门店销售与顾客净推荐值（NPS）数据，输出结构化周报与体验归因分析，支撑终端陈列迭代。","tags":["数据看板","NPS 分析","零售展陈"],"palette":["#203a5c","#a3d8f4"]}]},{"id":"geography-gis","x":3320,"type":"observatory","tag":"06 · SPATIAL SCIENCE & GIS","titleZh":"地理研究与空间分析","titleEn":"Geography & Spatial Analysis","subZh":"香港中文大学 · OCO-2 碳排放遥感与跨文化田野","subEn":"CUHK · OCO-2 Carbon Remote Sensing & Fieldwork","summaryZh":"主修地理与资源管理，运用 ArcGIS Pro 与 Python 空间栈开展 OCO-2 卫星人为碳排放反演研究，并赴泰国与甘肃开展深度社区田野访谈。","summaryEn":"Majoring in Geography & Resource Management; co-authoring OCO-2 anthropogenic CO2 spatial analysis in Python/ArcGIS and leading fieldwork in Thailand & Gansu.","slides":[{"dial":"01 遥感","code":"PLATE I · OCO-2 CO2","metric":"卫星碳排放反演","metricSub":"多面板空间残差与省级排放格局分析","title":"从轨道卫星光谱中解析地表人为碳足迹","body":"参与撰写 OCO-2 卫星观测与人为 CO₂ 排放估算研究论文，完成多面板空间残差分布图与省级排放机制可视化制图。","tags":["OCO-2 遥感","碳排放估算","空间制图"],"palette":["#1c3d3b","#8fd3c7"]},{"dial":"02 代码","code":"PLATE II · GEOPYTHON","metric":"ArcGIS × Python","metricSub":"GeoPandas · Matplotlib · Seaborn","title":"可复现的空间数据分析与可视化管线","body":"结合 ArcGIS Pro 与 Python 空间生态（GeoPandas, Seaborn），构建矢量栅格处理脚本并开源首个空间可视化仓库 Spatial-Data-Learning。","tags":["GeoPandas","ArcGIS Pro","开源项目"],"palette":["#223843","#e6c68b"]},{"dial":"03 田野","code":"PLATE III · FIELDWORK","metric":"泰国 × 甘肃田野","metricSub":"NGO 机制与地方社区深度半结构访谈","title":"用脚步丈量人地关系的真实肌理","body":"深入泰国与甘肃开展地理田野调查，围绕生态保护与社区生计与当地 NGO 及居民进行深度访谈，将一线田野经验转化为空间洞察。","tags":["田野调查","人地关系","质性访谈"],"palette":["#3d3527","#e6c68b"]}]}], projects=[{"id":"value-tree","en":[{"code":"EXHIBIT I","title":"Materiality · Cardboard & Paperbark","summary":"Modular reclaimed corrugated cardboard structural ribs clad in naturally shed Melaleuca paperbark.","metric":"Reclaimed & Natural Materials"},{"code":"EXHIBIT II","title":"Tactile Mechanics · Three Leaf Modes","summary":"Fold-open ecology cards, visitor sustainability pledge tags, and raw bark texture layers.","metric":"3 Interactive Leaf Types"},{"code":"EXHIBIT III","title":"Public Engagement · Urban Ecology","summary":"Translates urban carbon sequestration and biodiversity concepts into take-home action cards.","metric":"Civic Sustainability Prototype"}]},{"id":"writing","en":[{"code":"ARCHIVE I","title":"Xiaohongshu · Urban & Travel Essays","summary":"Field-inspired notes documenting street scales, seasonal light, and cross-city observations.","metric":"Written Essays & Notes"},{"code":"ARCHIVE II","title":"Bilibili · Film & Series Montages","summary":"Rhythmic video edits exploring pacing, transitions, and multi-thread narrative cuts.","metric":"Audiovisual Editing"},{"code":"ARCHIVE III","title":"Sound Curation · Mood Playlists","summary":"Curated playlists organized by time of day, reading sessions, and city walks.","metric":"Themed Music Playlists"}]},{"id":"oalmr","en":[{"code":"STAGE I","title":"CUHK OAL · Media & Visual Kits","summary":"Curated official Instagram campaigns, exchange recruitment posters, and orientation print materials.","metric":"Social Media & Graphic Design"},{"code":"STAGE II","title":"Mandarin Drama Society","summary":"Script workshops, stage blocking rehearsals, and full-scale campus theater showcases.","metric":"Theatrical Production"},{"code":"STAGE III","title":"M Sing Singing Competition","summary":"Event operations, stage atmosphere coordination, and live vocal performance.","metric":"Live Event Execution"}]},{"id":"hkonnect","en":[{"code":"FLOW I","title":"Official Website & Pricing Calculator","summary":"Built the service website from scratch with luggage size tiers and instant Mainland rate lookup.","metric":"0→1 Website Launch"},{"code":"FLOW II","title":"WeChat Support & Customs Checklists","summary":"Standardized student onboarding and customs declaration guides during peak graduation weeks.","metric":"100+ Orders Fulfilled"},{"code":"FLOW III","title":"Door-to-Door Cross-Border Ops","summary":"Coordinated Hong Kong dorm pickups, cross-border clearance, and Mainland last-mile delivery.","metric":"End-to-End Logistics"}]},{"id":"anker","en":[{"code":"SYSTEM I","title":"Store Approval System & Role Views","summary":"Mapped regional submission through HQ approval and handover with tailored role views and validation templates.","metric":"Standardized Approval Workflow"},{"code":"SYSTEM II","title":"AI Site Evaluation & Store WBS","summary":"Integrated an AI site-scoring helper alongside store-opening WBS milestone tracking.","metric":"AI Evaluation + WBS Board"},{"code":"SYSTEM III","title":"Scenario Merchandising & Weekly NPS","summary":"Supported scenario-based store assortment planning and weekly global retail NPS tracking.","metric":"Direct Retail Operations"}]},{"id":"research","en":[{"code":"RESEARCH I","title":"Satellite & Anthropogenic CO₂ Paper","summary":"Co-authored study utilizing satellite remote sensing observations to estimate anthropogenic CO₂ emissions.","metric":"Co-Authored Publication"},{"code":"RESEARCH II","title":"ArcGIS Pro & Python Geospatial Modeling","summary":"Raster processing, spatial autocorrelation, and multi-layer thematic cartography workflows.","metric":"ArcGIS Pro + Python GIS"},{"code":"RESEARCH III","title":"Cross-Regional Fieldwork Training","summary":"Field sampling, structured interviews, and spatial ground-truthing across urban-rural transects.","metric":"Fieldwork & Validation"}]}];
 const params=new URLSearchParams(location.search),en=params.get('lang')==='en';
-let currentDioramaStation, currentSlideIdx=0;
-const dioramaOverlay = document.getElementById("dioramaOverlay");
-      const specimenBox = document.getElementById("specimenBox");
-      const dialTrack = document.getElementById("dialTrack");
-      const artCanvas = document.getElementById("specimenArtCanvas");
-      const artCtx = artCanvas.getContext("2d");
-
-      function renderSpecimenArt(station, slide) {
-        const w = artCanvas.width;
-        const h = artCanvas.height;
-        const [c1, c2] = slide.palette;
-        const grad = artCtx.createLinearGradient(0, 0, w, h);
-        grad.addColorStop(0, "#090d16");
-        grad.addColorStop(0.55, c1);
-        grad.addColorStop(1, "#0b0f1a");
-        artCtx.fillStyle = grad;
-        artCtx.fillRect(0, 0, w, h);
-
-        // 精细星盘几何线与光晕
-        artCtx.strokeStyle = "rgba(230, 198, 139, 0.22)";
-        artCtx.lineWidth = 1;
-        for (let r = 55; r <= 185; r += 42) {
-          artCtx.beginPath();
-          artCtx.arc(w * 0.52, h * 0.44, r, 0, Math.PI * 2);
-          artCtx.stroke();
+const SPECIMEN_ITEMS = [
+    {
+      id: "value-tree",
+      category: "GROUND · 01 / 06",
+      title: "The Value Tree",
+      slides: [
+        {
+          dial: "01 缘起",
+          code: "PLATE I · ECOLOGICAL MATERIALITY",
+          metric: "100% 再生材质",
+          metricSub: "瓦楞纸板 × 自然脱落白千层树皮",
+          imageUrl: "",
+          title: "从校园林木到可触摸的生态叙事",
+          body: "观察香港校园常见却常被忽略的白千层（Melaleuca）剥落树皮，将其特有的层叠肌理与回收瓦楞纸板结合，构建出一棵可走入、可触碰的立体公共艺术装置。",
+          bullets: [
+            "材料采集：全程收集自然脱落树皮与废弃物流纸箱，零砍伐、零化学涂层",
+            "空间尺度：约 2.2 米高自支撑树冠结构，适配室内外中庭动线"
+          ],
+          tags: ["公共艺术", "可持续材料", "装置设计"],
+          palette: ["#2d4a3e", "#e6c68b"]
+        },
+        {
+          dial: "02 机关",
+          code: "PLATE II · TACTILE LEAVES",
+          metric: "36 枚互动叶片",
+          metricSub: "无胶水十字榫卯 × 翻转知识卡",
+          imageUrl: "",
+          title: "模块化榫卯树冠与生态问答机构",
+          body: "树冠采用无胶水十字插接结构确保稳固与可拆卸复用；叶片设计为可摘取/翻转的双层结构，将生态冷知识转化为路人的主动探索。",
+          sandbox: [
+            { label: "碳汇测算叶签", text: "翻开叶片背面展示一棵成年白千层年均固碳量与校园微气候降温实测数据。" },
+            { label: "生物多样性卡", text: "记录树皮缝隙中栖息的本地昆虫与地衣群落微距图谱。" },
+            { label: "共创留言叶", text: "观众可在空白再生纸叶上写下对自然与城市空间的观察并挂回枝头。" }
+          ],
+          tags: ["榫卯快装", "互动装置", "生态科普"],
+          palette: ["#3f5e4d", "#f0d59c"]
+        },
+        {
+          dial: "03 展陈",
+          code: "PLATE III · PARTICIPATORY ART",
+          metric: "开放空间共创",
+          metricSub: "随观众参与不断生长的树冠",
+          imageUrl: "",
+          title: "让观众的回应成为装置的一部分",
+          body: "展览期间超过百位师生驻足挂上自己的叶签，使装置随时间推移从最初的枯木纸板肌理真正‘生长’出繁茂的社区记忆。",
+          bullets: [
+            "可循环拆解：展期结束后全部构件可拆平收纳，用于后续环保工作坊巡展"
+          ],
+          tags: ["参与式艺术", "社区共创", "空间叙事"],
+          palette: ["#223831", "#d9b46f"]
         }
-
-        // 发光天体与地平山脊剪影
-        const glow = artCtx.createRadialGradient(w * 0.52, h * 0.44, 6, w * 0.52, h * 0.44, 120);
-        glow.addColorStop(0, c2);
-        glow.addColorStop(1, "transparent");
-        artCtx.fillStyle = glow;
-        artCtx.globalAlpha = 0.35;
-        artCtx.beginPath();
-        artCtx.arc(w * 0.52, h * 0.44, 120, 0, Math.PI * 2);
-        artCtx.fill();
-        artCtx.globalAlpha = 1;
-
-        // 建筑/意象抽象剪影层
-        artCtx.fillStyle = "rgba(7, 10, 18, 0.86)";
-        artCtx.beginPath();
-        artCtx.moveTo(0, h);
-        for (let x = 0; x <= w; x += 12) {
-          const y = h * 0.68 + Math.sin(x * 0.015 + currentSlideIdx) * 18 + Math.cos(x * 0.03) * 8;
-          artCtx.lineTo(x, y);
+      ]
+    },
+    {
+      id: "writing-visuals",
+      category: "GROUND · 02 / 06",
+      title: "写作与影像",
+      slides: [
+        {
+          dial: "01 随笔",
+          code: "PLATE I · VISUAL ESSAYS",
+          metric: "小红书观察志",
+          metricSub: "北欧交换见闻 × 城市漫游切片",
+          imageUrl: "",
+          title: "把瞬息万变的日常凝固成图文切面",
+          body: "记录在瑞典隆德交换、欧洲多城独行与深港街头捕捉到的光影细节，偏爱克制、留白与带有胶片颗粒感的图文叙事。",
+          bullets: [
+            "内容方向：北欧生活观察、独行路线手记、展览与空间审美随笔"
+          ],
+          tags: ["生活随笔", "旅行摄影", "视觉排版"],
+          palette: ["#4a354f", "#e6c68b"]
+        },
+        {
+          dial: "02 影像",
+          code: "PLATE II · BILIBILI MONTAGE",
+          metric: "B站剪辑与歌单",
+          metricSub: "视听节奏重构 × 情绪声场策展",
+          imageUrl: "",
+          title: "用帧率与旋律重塑影视角色弧光",
+          body: "围绕影视剧集进行节奏向与叙事向二次剪辑，搭配独立策划的情绪向音乐歌单，探索画面转场与旋律鼓点的精密咬合。",
+          bullets: [
+            "剪辑特点：注重台词留白、呼吸感转场与氛围配乐层次"
+          ],
+          tags: ["影视剪辑", "节奏叙事", "歌单策展"],
+          palette: ["#2e3a59", "#f2c6a0"]
+        },
+        {
+          dial: "03 小说",
+          code: "PLATE III · SERIALIZED FICTION",
+          metric: "笔名 · 叁叁未半",
+          metricSub: "番茄小说签约创作 · 长线人物关系",
+          imageUrl: "",
+          title: "《认识十三年，她才想和他谈恋爱》",
+          body: "构建跨越十三年的青梅竹马时间跨度与双视角叙事张力，同步进行第四天灾玩家与读心术君主等强设定长篇世界观架构。",
+          bullets: [
+            "创作体系：完整人物小传、情感递进时间轴与高辨识度纯排版封面设计"
+          ],
+          tags: ["长篇连载", "世界观架构", "角色弧光"],
+          palette: ["#3d2c3e", "#e6c68b"]
         }
-        artCtx.lineTo(w, h);
-        artCtx.closePath();
-        artCtx.fill();
-      }
-
-      function openDiorama(station) {
-        currentDioramaStation = station || LANDMARKS[0];
-        currentSlideIdx = 0;
-        
-        document.body.classList.add("overlay-active");
-        dioramaOverlay.classList.add("open");
-        renderDioramaSlide(false);
-      }
-
-      function closeDiorama() {
-        dioramaOverlay.classList.remove("open");
-        document.body.classList.remove("overlay-active");
-      }
-
-      function renderDioramaSlide(animate = true) {
-        const st = currentDioramaStation;
-        const slide = st.slides[currentSlideIdx];
-        const stIdx = LANDMARKS.findIndex(l => l.id === st.id);
-
-        if (animate) {
-          specimenBox.classList.add("switching");
-          setTimeout(() => {
-            applySlideContent(st, slide, stIdx);
-            specimenBox.classList.remove("switching");
-          }, 180);
-        } else {
-          applySlideContent(st, slide, stIdx);
+      ]
+    },
+    {
+      id: "campus-life",
+      category: "GROUND · 03 / 06",
+      title: "校园经历 · CUHK",
+      slides: [
+        {
+          dial: "01 视觉",
+          code: "PLATE I · CUHK OAL",
+          metric: "学术交流处宣传",
+          metricSub: "官方 Instagram 内容与交换招募视觉",
+          imageUrl: "",
+          title: "用年轻化视觉语言连接全球交换项目",
+          body: "在香港中文大学学术交流处（OAL）主导官方 Instagram 视觉内容策划，设计迎新物料与全球交换生招募海报。",
+          bullets: [
+            "设计输出：系列信息长图、招募主视觉海报、交换生经验分享专栏视觉"
+          ],
+          tags: ["品牌视觉", "海报设计", "新媒体运营"],
+          palette: ["#3a2d4c", "#e6c68b"]
+        },
+        {
+          dial: "02 剧社",
+          code: "PLATE II · DRAMA SOCIETY",
+          metric: "普通话剧社",
+          metricSub: "剧本围读 × 舞台调度 × 角色演绎",
+          imageUrl: "",
+          title: "在排练厅与聚光灯下体验另一种人生",
+          body: "深度参与香港中文大学普通话剧社剧目排演，从台词重音打磨、肢体调度到舞台情绪爆发，在集体协作中锤炼表达张力。",
+          tags: ["戏剧表演", "舞台协作", "叙事张力"],
+          palette: ["#4a2c36", "#f0d399"]
+        },
+        {
+          dial: "03 声场",
+          code: "PLATE III · M SING STAGE",
+          metric: "M Sing 歌唱舞台",
+          metricSub: "校园大型歌唱比赛现场演绎",
+          imageUrl: "",
+          title: "用歌声建立与千人观众的即时共振",
+          body: "登上 M Sing 校园歌唱舞台，统筹选曲编排、舞台造型与现场声场控制，完成高完成度的现场演绎。",
+          tags: ["舞台演绎", "音乐现场", "灯光美学"],
+          palette: ["#263654", "#e6c68b"]
         }
+      ]
+    },
+    {
+      id: "hkonnect",
+      category: "GROUND · 04 / 06",
+      title: "HKonnect · 校园创业",
+      slides: [
+        {
+          dial: "01 痛点",
+          code: "PLATE I · STUDENT LOGISTICS",
+          metric: "100+ 学生客户",
+          metricSub: "联合创始人 · 港校跨境行李托运",
+          imageUrl: "",
+          title: "从宿舍楼下到内地家门的零焦虑托运",
+          body: "针对港校学生退宿与交换离港时大件行李搬运难、跨境清关繁琐的痛点，与团队从零设计上门收箱、集中清关与门到门派送方案。",
+          bullets: [
+            "覆盖高校：服务香港中文大学等高校超百名毕业生与交换生"
+          ],
+          tags: ["校园创业", "服务设计", "跨境物流"],
+          palette: ["#253c4d", "#e6c68b"]
+        },
+        {
+          dial: "02 官网",
+          code: "PLATE II · WEB PORTAL",
+          metric: "0 → 1 官网构建",
+          metricSub: "自助箱规测算 × 透明路线报价",
+          imageUrl: "",
+          title: "独立搭建服务官网与自助下单指引",
+          body: "独立开发并上线 HKonnect 官方网站，内置清晰的箱规体积测算、分省路线报价表与禁运品自查清单，显著提升咨询转化率。",
+          sandbox: [
+            { label: "标准纸箱档 (50×40×40cm)", text: "适合书籍、四季衣物与日用品，含上门取件 + 跨境清关 + 顺丰派送到家。" },
+            { label: "大件行李箱档 (26–28寸)", text: "配备加厚防撞缠绕膜与独立编织袋保护，支持多件组合阶梯优惠。" },
+            { label: "毕业季拼单专线", text: "同宿舍楼 3 人以上成团预约，享校园集中揽收绿色通道与优先清关。" }
+          ],
+          tags: ["Web 构建", "转化漏斗", "用户体验"],
+          palette: ["#1e3242", "#9bd1e5"]
+        },
+        {
+          dial: "03 调度",
+          code: "PLATE III · FULFILLMENT SOP",
+          metric: "全链路履约调度",
+          metricSub: "高峰期百单并发 · 零丢失准时达",
+          imageUrl: "",
+          title: "标准化微信客服与多校区揽收路由",
+          body: "建立标准化客服应答 SOP、身份证件与面单核验表，统筹跨境车队时间窗，实现高峰期百余位学生行李零丢失安全送达。",
+          tags: ["运营调度", "SOP 体系", "客户口碑"],
+          palette: ["#2c3e50", "#e6c68b"]
+        }
+      ]
+    },
+    {
+      id: "anker-retail",
+      category: "GROUND · 05 / 06",
+      title: "Anker Innovations",
+      slides: [
+        {
+          dial: "01 审批",
+          code: "PLATE I · GLOBAL RETAIL OPS",
+          metric: "开店审批 & WBS",
+          metricSub: "全球直营零售组 · 门店全周期管理",
+          imageUrl: "",
+          title: "把跨部门开店链路沉淀为数字化工作流",
+          body: "任职于安克创新全球直营零售组，参与搭建门店开店项目审批系统与 WBS 进度追踪看板，打通选址、展陈设计、工程进场与开业验收节点。",
+          bullets: [
+            "节点管控：拆解开店全周期关键里程碑，实时预警跨部门阻塞项"
+          ],
+          tags: ["全球直营零售", "WBS 看板", "流程数字化"],
+          palette: ["#1b365d", "#6ec4e8"]
+        },
+        {
+          dial: "02 工具",
+          code: "PLATE II · PA & SKILL TOOLS",
+          metric: "AI 效能工具链",
+          metricSub: "选址评估模型 × 场景化选品工作台",
+          imageUrl: "",
+          title: "协同搭建零售业务专属 PA 与 Skill 工作流",
+          body: "配合导师构建自动化业务工具，落地门店选址量化评估工具与基于消费场景的选品工作台，加速海外直营终端陈列决策。",
+          sandbox: [
+            { label: "区域拓展视角", text: "录入商圈客流、竞品点位与租金坪效，自动生成选址评分卡与展陈面积配比建议。" },
+            { label: "总部审批视角", text: "一键聚合各区域开店预算偏差、装修进度风险与合规材料清单，缩短审批周期。" },
+            { label: "场景选品视角", text: "按机场差旅、户外露营、桌面快充等门店客群画像，自动匹配主推 SKU 陈列矩阵。" }
+          ],
+          tags: ["PA & Skill", "选址评估", "场景选品"],
+          palette: ["#162c49", "#e6c68b"]
+        },
+        {
+          dial: "03 看板",
+          code: "PLATE III · GLOBAL NPS BI",
+          metric: "全球零售 NPS 看板",
+          metricSub: "多区域门店体验周报与归因分析",
+          imageUrl: "",
+          title: "用终端体验数据反哺展陈与服务迭代",
+          body: "整合全球直营门店销售与顾客净推荐值（NPS）反馈数据，输出结构化周报与体验归因洞察，支撑一线展陈道具优化。",
+          tags: ["数据看板", "NPS 洞察", "零售展陈"],
+          palette: ["#203a5c", "#a3d8f4"]
+        }
+      ]
+    },
+    {
+      id: "geography-gis",
+      category: "GROUND · 06 / 06",
+      title: "地理研究与空间分析",
+      slides: [
+        {
+          dial: "01 遥感",
+          code: "PLATE I · OCO-2 CARBON",
+          metric: "卫星碳排放反演",
+          metricSub: "多面板空间残差与省级排放格局",
+          imageUrl: "",
+          title: "从轨道卫星光谱中解析地表人为碳足迹",
+          body: "参与撰写 OCO-2 卫星观测与人为 CO₂ 排放估算研究论文，完成高分辨率多面板空间残差分布图与省级排放机制可视化制图。",
+          sandbox: [
+            { label: "OCO-2 卫星柱浓度", text: "提取轨道 XCO₂ 异常增强信号，剥离背景大气传输干扰，锁定高密度城市群排放羽流。" },
+            { label: "空间残差诊断", text: "对比自上而下卫星反演与自下而上清单数据，识别工业走廊与能源基地的空间偏差分布。" },
+            { label: "省级排放机制", text: "结合产业结构与土地利用图层，划分不同省份的碳排放驱动类型并输出学术图表。" }
+          ],
+          tags: ["OCO-2 遥感", "碳排放估算", "空间制图"],
+          palette: ["#1c3d3b", "#8fd3c7"]
+        },
+        {
+          dial: "02 代码",
+          code: "PLATE II · GEOPYTHON STACK",
+          metric: "ArcGIS × Python",
+          metricSub: "GeoPandas · Matplotlib · Seaborn",
+          imageUrl: "",
+          title: "可复现的空间数据分析与可视化管线",
+          body: "结合 ArcGIS Pro 与 Python 空间生态（GeoPandas, Seaborn），构建矢量栅格批处理脚本并开源首个空间可视化项目 Spatial-Data-Learning。",
+          bullets: [
+            "制图规范：严格遵循 Times New Roman 学术图表排版与色盲友好色带标准"
+          ],
+          tags: ["GeoPandas", "ArcGIS Pro", "开源项目"],
+          palette: ["#223843", "#e6c68b"]
+        },
+        {
+          dial: "03 田野",
+          code: "PLATE III · FIELDWORK",
+          metric: "泰国 × 甘肃田野",
+          metricSub: "NGO 机制与地方社区深度半结构访谈",
+          imageUrl: "",
+          title: "用脚步丈量人地关系的真实肌理",
+          body: "赴泰国与甘肃开展跨文化地理田野调查，围绕生态保护与社区生计与当地 NGO 及居民进行深度访谈，将一线田野观察转化为空间洞察。",
+          tags: ["田野调查", "人地关系", "质性访谈"],
+          palette: ["#3d3527", "#e6c68b"]
+        }
+      ]
+    }
+  ];
+
+  // ==================== 核心控制与交互绑定 ====================
+  const dioramaOverlay = document.getElementById("dioramaOverlay");
+  const specimenBox = document.getElementById("specimenBox");
+  const dialTrack = document.getElementById("dialTrack");
+  const artCanvas = document.getElementById("specimenArtCanvas");
+  const artCtx = artCanvas.getContext("2d");
+  const specimenPhoto = document.getElementById("specimenPhoto");
+
+  let currentItem = SPECIMEN_ITEMS[0];
+  let currentSlideIdx = 0;
+
+  function drawProceduralPlate(slide, idx) {
+    const w = artCanvas.width;
+    const h = artCanvas.height;
+    const [c1, c2] = slide.palette || ["#1e2b45", "#e6c68b"];
+    const grad = artCtx.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, "#080c15");
+    grad.addColorStop(0.55, c1);
+    grad.addColorStop(1, "#0a0e19");
+    artCtx.fillStyle = grad;
+    artCtx.fillRect(0, 0, w, h);
+
+    // 星盘经纬同心环
+    artCtx.strokeStyle = "rgba(230, 198, 139, 0.22)";
+    artCtx.lineWidth = 1;
+    for (let r = 52; r <= 196; r += 36) {
+      artCtx.beginPath();
+      artCtx.arc(w * 0.5, h * 0.42, r, 0, Math.PI * 2);
+      artCtx.stroke();
+    }
+
+    // 中心光晕
+    const glow = artCtx.createRadialGradient(w * 0.5, h * 0.42, 6, w * 0.5, h * 0.42, 130);
+    glow.addColorStop(0, c2);
+    glow.addColorStop(1, "transparent");
+    artCtx.fillStyle = glow;
+    artCtx.globalAlpha = 0.34;
+    artCtx.beginPath();
+    artCtx.arc(w * 0.5, h * 0.42, 130, 0, Math.PI * 2);
+    artCtx.fill();
+    artCtx.globalAlpha = 1;
+
+    // 远山等高线剪影
+    artCtx.fillStyle = "rgba(7, 10, 18, 0.88)";
+    artCtx.beginPath();
+    artCtx.moveTo(0, h);
+    for (let x = 0; x <= w; x += 10) {
+      const y = h * 0.68 + Math.sin(x * 0.016 + idx * 1.2) * 18 + Math.cos(x * 0.032) * 8;
+      artCtx.lineTo(x, y);
+    }
+    artCtx.lineTo(w, h);
+    artCtx.closePath();
+    artCtx.fill();
+  }
+
+  function renderSlide(animate = true) {
+    const slide = currentItem.slides[currentSlideIdx];
+    const itemIdx = SPECIMEN_ITEMS.findIndex(i => i.id === currentItem.id);
+
+    const updateDOM = () => {
+ document.querySelector('.specimen-scroll-area').scrollTop=0;
+ const link=document.getElementById('archiveLink');
+ link.href='projects.html?full=1&lang='+(en?'en':'zh')+'#'+currentItem.id;
+ link.textContent=en?'Materials & demos ↗':'项目资料与演示 ↗';
+      document.getElementById("dioramaCrumb").textContent =
+        `${currentItem.category} · ${currentItem.title.toUpperCase()}`;
+      document.getElementById("plateCode").textContent = slide.code;
+      document.getElementById("plateMetric").textContent = slide.metric;
+      document.getElementById("plateMetricSub").textContent = slide.metricSub;
+
+      // 支持真实图片或光绘底片
+      if (slide.imageUrl) {
+        specimenPhoto.src = slide.imageUrl;
+        specimenPhoto.style.display = "block";
+      } else {
+        specimenPhoto.style.display = "none";
+        drawProceduralPlate(slide, currentSlideIdx);
       }
 
-      function applySlideContent(st, slide, stIdx) {
-        document.getElementById("dioramaCrumb").textContent =
-          `DARKROOM SPECIMEN · 0${stIdx + 1} / 06 · ${st.titleZh.toUpperCase()}`;
-        const project=projects[stIdx];const archive=document.getElementById('archiveLink');archive.href='projects.html?full=1&lang='+(en?'en':'zh')+'#'+project.id;archive.textContent=en?'Project materials & demos ↗':'项目资料与演示 ↗';
-        document.getElementById("plateCode").textContent = slide.code;
-        document.getElementById("plateMetric").textContent = slide.metric;
-        document.getElementById("plateMetricSub").textContent = slide.metricSub;
+      document.getElementById("slideIndex").textContent =
+        `0${currentSlideIdx + 1} / 0${currentItem.slides.length} · ARCHIVE PLATE`;
+      document.getElementById("slideTitle").textContent = slide.title;
+      document.getElementById("slideBody").textContent = slide.body;
 
-        document.getElementById("slideIndex").textContent =
-          `0${currentSlideIdx + 1} / 0${st.slides.length} · ${st.tag}`;
-        document.getElementById("slideTitle").textContent = slide.title;
-        document.getElementById("slideBody").textContent = slide.body;
-        document.getElementById("slideTags").innerHTML =
-          slide.tags.map(t => `<span class="slide-tag">${t}</span>`).join("");
+      // 要点列表
+      const bulletsEl = document.getElementById("slideBullets");
+      bulletsEl.innerHTML = (slide.bullets || [])
+        .map(b => `<div class="slide-bullet">${b}</div>`)
+        .join("");
 
-        const nextSt = LANDMARKS[(stIdx + 1) % LANDMARKS.length];
-        document.getElementById("btnNextStation").textContent = (en?'Next · ':'下一站 · ')+nextSt.titleZh+' →';
-
-        renderSpecimenArt(st, slide);
-
-        // 重建底部黄铜刻度拨盘
-        dialTrack.innerHTML = st.slides.map((s, idx) => `
-          <button class="dial-node ${idx === currentSlideIdx ? "active" : ""}" data-idx="${idx}">
-            <span class="dial-pip"></span>
-            <span class="dial-label">${s.dial}</span>
-          </button>
-        `).join("");
-
-        dialTrack.querySelectorAll(".dial-node").forEach(btn => {
+      // 内置交互沙盘（有 sandbox 数据时自动显现）
+      const sandboxBox = document.getElementById("sandboxBox");
+      if (slide.sandbox && slide.sandbox.length) {
+        sandboxBox.style.display = "block";
+        const tabsEl = document.getElementById("sandboxTabs");
+        const outEl = document.getElementById("sandboxOutput");
+        tabsEl.innerHTML = slide.sandbox
+          .map((sb, i) => `<button class="sandbox-tab ${i === 0 ? "active" : ""}" data-sb="${i}">${sb.label}</button>`)
+          .join("");
+        outEl.textContent = slide.sandbox[0].text;
+        tabsEl.querySelectorAll(".sandbox-tab").forEach(btn => {
           btn.addEventListener("click", () => {
-            currentSlideIdx = Number(btn.dataset.idx);
-            renderDioramaSlide(true);
+            tabsEl.querySelectorAll(".sandbox-tab").forEach(t => t.classList.remove("active"));
+            btn.classList.add("active");
+            outEl.textContent = slide.sandbox[Number(btn.dataset.sb)].text;
           });
         });
+      } else {
+        sandboxBox.style.display = "none";
       }
 
-      function stepDioramaSlide(delta) {
-        const len = currentDioramaStation.slides.length;
-        currentSlideIdx = (currentSlideIdx + delta + len) % len;
-        renderDioramaSlide(true);
-      }
+      // 标签
+      document.getElementById("slideTags").innerHTML = (slide.tags || [])
+        .map(t => `<span class="slide-tag">${t}</span>`)
+        .join("");
 
-      // 3D 鼠标倾斜视差交互
-      document.getElementById("dioramaStage").addEventListener("mousemove", (e) => {
-        if (window.innerWidth <= 780) return;
-        const rect = specimenBox.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        specimenBox.style.transform = `rotateY(${nx * 7}deg) rotateX(${-ny * 6}deg)`;
+      // 下一站按钮
+      const nextItem = SPECIMEN_ITEMS[(itemIdx + 1) % SPECIMEN_ITEMS.length];
+      document.getElementById("btnNextStation").textContent = (en?'Next · ':'下一站 · ')+nextItem.title+' →';
+
+      // 底部黄铜刻度拨盘
+      dialTrack.innerHTML = currentItem.slides.map((s, idx) => `
+        <button class="dial-node ${idx === currentSlideIdx ? "active" : ""}" data-idx="${idx}">
+          <span class="dial-pip"></span>
+          <span class="dial-label">${s.dial}</span>
+        </button>
+      `).join("");
+
+      dialTrack.querySelectorAll(".dial-node").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentSlideIdx = Number(btn.dataset.idx);
+          renderSlide(true);
+        });
       });
-      document.getElementById("dioramaStage").addEventListener("mouseleave", () => {
-        specimenBox.style.transform = "rotateY(0deg) rotateX(0deg)";
-      });
+    };
 
-      dioramaOverlay.addEventListener("wheel", (e) => {
-        if (innerWidth>780 && Math.abs(e.deltaY)>24 && Date.now()-(this.lastWheel||0)>400 && (this.lastWheel=Date.now())) {
-          stepDioramaSlide(e.deltaY > 0 ? 1 : -1);
-        }
-      }, { passive: true });
+    if (animate) {
+      specimenBox.classList.add("switching");
+      setTimeout(() => {
+        updateDOM();
+        specimenBox.classList.remove("switching");
+      }, 160);
+    } else {
+      updateDOM();
+    }
+  }
 
+  // 对外暴露的打开入口：传入站点 id（如 "value-tree"、"hkonnect"、"anker-retail" 等）即可直接打开
+  window.openSpecimenDetail = function(stationId) {
+    currentItem = SPECIMEN_ITEMS.find(i => i.id === stationId) || SPECIMEN_ITEMS[0];
+    currentSlideIdx = 0;
+    dioramaOverlay.classList.add("open");
+    renderSlide(false);
+  };
 
+  window.closeSpecimenDetail = function() {
+    leave();
+  };
+
+  function stepSlide(delta) {
+    const len = currentItem.slides.length;
+    currentSlideIdx = (currentSlideIdx + delta + len) % len;
+    renderSlide(true);
+  }
+
+  // 3D 鼠标倾角视差
+  document.getElementById("dioramaStage").addEventListener("mousemove", (e) => {
+    if (window.innerWidth <= 820) return;
+    const rect = specimenBox.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    specimenBox.style.transform = `rotateY(${nx * 6.5}deg) rotateX(${-ny * 5.5}deg)`;
+  });
+  document.getElementById("dioramaStage").addEventListener("mouseleave", () => {
+    specimenBox.style.transform = "rotateY(0deg) rotateX(0deg)";
+  });
+
+  // 滚轮 & 键盘左右键拨动刻度
+  let wheelLock = false;
+  dioramaOverlay.addEventListener("wheel", (e) => {
+    if (wheelLock || Math.abs(e.deltaY) < 25) return;
+    const scrollArea = e.target.closest(".specimen-scroll-area");
+    if (scrollArea && scrollArea.scrollHeight > scrollArea.clientHeight) return;
+    wheelLock = true;
+    stepSlide(e.deltaY > 0 ? 1 : -1);
+    setTimeout(() => { wheelLock = false; }, 320);
+  }, { passive: true });
+
+  window.addEventListener("keydown", (e) => {
+    if (!dioramaOverlay.classList.contains("open")) return;
+    if(lightbox.classList.contains("open")){if(e.key==="Escape")lightbox.classList.remove("open");return;}
+    if (e.key === "ArrowRight") stepSlide(1);
+    if (e.key === "ArrowLeft") stepSlide(-1);
+    if (e.key === "Escape") closeSpecimenDetail();
+  });
+
+  document.getElementById("dioramaClose").addEventListener("click", closeSpecimenDetail);
+  document.getElementById("btnNextStation").addEventListener("click", () => {
+    const idx = SPECIMEN_ITEMS.findIndex(i => i.id === currentItem.id);
+    const nextItem = SPECIMEN_ITEMS[(idx + 1) % SPECIMEN_ITEMS.length];
+    openSpecimenDetail(nextItem.id);
+  });
+
+  // 放大底片灯箱
+  const lightbox = document.getElementById("plateLightbox");
+  const lightboxFrame = document.getElementById("lightboxFrame");
+  document.getElementById("btnZoomPlate").addEventListener("click", () => {
+    const slide = currentItem.slides[currentSlideIdx];
+    if (slide.imageUrl) {
+      lightboxFrame.innerHTML = `<img src="${slide.imageUrl}" style="max-width:90vw;max-height:74vh;display:block;" />`;
+    } else {
+      const clone = document.createElement("canvas");
+      clone.width = artCanvas.width;
+      clone.height = artCanvas.height;
+      clone.style.width = "min(560px, 88vw)";
+      clone.style.height = "auto";
+      clone.style.display = "block";
+      clone.getContext("2d").drawImage(artCanvas, 0, 0);
+      lightboxFrame.innerHTML = "";
+      lightboxFrame.appendChild(clone);
+    }
+    document.getElementById("lightboxCaption").textContent = `${slide.code} · ${slide.title}（点击任意处收起）`;
+    lightbox.classList.add("open");
+  });
+  lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
 function leave(){if(parent!==window)parent.postMessage('close-fog-exhibit',location.origin);else location.href='index.html?lang='+(en?'en':'zh')}
 const el=id=>document.getElementById(id);
-el('dioramaClose').onclick=el('aboutClose').onclick=leave;
-el('btnNextStation').onclick=()=>openDiorama(LANDMARKS[(LANDMARKS.indexOf(currentDioramaStation)+1)%LANDMARKS.length]);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')leave();else if(currentDioramaStation&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();stepDioramaSlide(e.key==='ArrowLeft'?-1:1)}});
+el('aboutClose').onclick=leave;
 if(en){
  document.documentElement.lang='en';el('dioramaClose').textContent='× Close';document.querySelector('.dial-hint').textContent='Select a chapter · Scroll or use ← →';
  document.querySelector('.about-bio').textContent='I drift between artsy and mainstream. Music, TV, travel, photography. I love beautiful things. Stupidity and ugliness get on my nerves.';
  document.querySelectorAll('.astro-cap').forEach((x,i)=>x.textContent=['Libra','Sagittarius rising','Aquarius moon','INTP'][i]);
  document.querySelectorAll('.sat-label').forEach((x,i)=>x.textContent=['FREQUENCIES','MUSES'][i]);
  document.querySelectorAll('.sat-star').forEach((x,i)=>x.textContent=['Lala Hsu','Ariana Grande','Sodagreen','IVE','Taylor Swift','G.E.M.','An Yujin','Esther Yu'][i]);
- for(const [i,st] of LANDMARKS.entries())st.slides=projects[i].en.map((v,j)=>({...st.slides[j%st.slides.length],dial:String(j+1),title:v.title,metric:v.metric,metricSub:st.titleEn,body:v.summary,tags:[]}));
+ el('btnZoomPlate').textContent='＋ Enlarge plate';
+ SPECIMEN_ITEMS.forEach((item,i)=>{item.title=i===4?'Anchor Innovations':LANDMARKS[i].titleEn;item.slides=projects[i].en.map((v,j)=>({palette:item.slides[j%item.slides.length].palette,code:v.code,dial:String(j+1),title:v.title,metric:v.metric,metricSub:item.title,body:v.summary}));});
 }
+SPECIMEN_ITEMS.forEach((item,i)=>{item.id=projects[i].id;if(item.id==='anker')item.title='Anchor Innovations'});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&location.hash==='#about')leave()});
 if(location.hash==='#about'){el('aboutOverlay').classList.add('open');el('aboutClose').focus();el('aboutOverlay').onclick=e=>{if(e.target===el('aboutOverlay'))leave()}}
-else openDiorama(LANDMARKS[Math.max(0,projects.findIndex(p=>p.id===location.hash.slice(1)))]);
+else openSpecimenDetail(location.hash.slice(1));
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);const t=el('toastWhisper');t.textContent=en?'Copied':'已复制';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}catch{prompt(en?'Copy':'复制',b.dataset.copy)}});
 </script></body></html>
