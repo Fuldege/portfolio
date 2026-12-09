@@ -478,12 +478,16 @@
       }
     }
     #guide{margin:auto;width:min(92vw,520px);max-height:86dvh;overflow:auto;padding:26px;border:1px solid #8d938e;border-radius:16px;background:#202937;color:#fff6e2;font:16px/1.55 system-ui}
-    #guide::backdrop{background:#101829a8}#guide form{float:right}#guide p{margin:12px 0}#guide a{color:#ffe1ac}#guide-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0}#guide-links a{padding:8px 10px;background:#35404c;border-radius:6px}#guide dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:15px 0;font-size:14px;overflow-wrap:anywhere}#guide dd{margin:0}
+    #guide::backdrop{background:#101829a8}#guide form{float:right}#guide p{margin:12px 0}#guide a{color:#ffe1ac}#guide dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:15px 0;font-size:14px;overflow-wrap:anywhere}#guide dd{margin:0}
     #exhibit-reader{width:min(1040px,94vw);height:min(820px,90dvh);margin:auto;padding:0;overflow:hidden;border:1px solid #8d938e;border-radius:14px;background:#121c2b;color:#fff6e2}
     #exhibit-reader::backdrop{background:#080e19aa}
     #exhibit-reader>header{height:52px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;border-bottom:1px solid #667586}
     #exhibit-frame{display:block;width:100%;height:calc(100% - 52px);border:0}
-    #guide-links button{text-align:left;font:inherit}
+    #guide-profile{padding:8px 0 16px;border-bottom:1px solid #526071}
+    #guide-profile .profile-signs{color:#ffe1ac;font-size:14px}
+    #guide-profile p:last-child{margin-bottom:0}
+    #guide-profile strong{color:#ffe1ac}
+    #guide dl+ a{font-size:14px}
   </style>
 </head>
 <body>
@@ -493,7 +497,7 @@
   <header class="hud-top">
     <div class="hud-group">
       <div class="brand-title" id="brand-title">ANNE’S WORLD · 漫游者与雾海</div>
-      <button class="pill-btn" id="guide-button" type="button" aria-haspopup="dialog">关于 / 项目</button>
+      <button class="pill-btn" id="guide-button" type="button" aria-haspopup="dialog">关于我</button>
       <button class="pill-btn" id="lang-toggle" type="button">中 / EN</button>
     </div>
     <div class="hud-group" id="top-right-controls">
@@ -539,7 +543,12 @@
     </div>
   </aside>
 
-  <dialog id="guide" aria-labelledby="guide-title"><form method="dialog"><button class="pill-btn" aria-label="Close">×</button></form><h2 id="guide-title">Hi, I’m Anne.</h2><p id="guide-intro"></p><nav id="guide-links"></nav><dl><dt data-copy="email">邮箱</dt><dd>aynnnlee@gmail.com</dd><dt data-copy="schoolEmail">学校邮箱</dt><dd>1155210925@link.cuhk.edu.hk</dd><dt data-copy="mainland">内地电话</dt><dd>+86 13636511549</dd><dt data-copy="hongkong">香港电话</dt><dd>+852 63158830</dd>
+  <dialog id="guide" aria-labelledby="guide-title"><form method="dialog"><button class="pill-btn" aria-label="Close">×</button></form><h2 id="guide-title">Hi, I’m Anne.</h2><section id="guide-profile">
+    <p class="profile-signs" data-profile="signs">天秤座 · 上升射手 · 月亮水瓶 · INTP</p>
+    <p data-profile="intro">间歇性在文艺和流俗之间切换。喜欢听歌、看剧、旅游、摄影。喜欢所有美的事物，厌蠢，厌丑。</p>
+    <p><strong data-profile="music">本命歌手</strong><br><span data-profile="artists">徐佳莹、Ariana Grande、苏打绿、IVE、Taylor Swift、邓紫棋等</span></p>
+    <p><strong data-profile="favorites">爱人</strong><br><span data-profile="names">IVE 安宥真、虞书欣</span></p>
+  </section><dl><dt data-copy="email">邮箱</dt><dd>aynnnlee@gmail.com</dd><dt data-copy="schoolEmail">学校邮箱</dt><dd>1155210925@link.cuhk.edu.hk</dd><dt data-copy="mainland">内地电话</dt><dd>+86 13636511549</dd><dt data-copy="hongkong">香港电话</dt><dd>+852 63158830</dd>
 <dt data-copy="wechat">微信</dt><dd>Fuldege</dd>
 <dt>Instagram</dt><dd><a href="https://www.instagram.com/fuldegeeee/" rel="me">fuldegeeee <span aria-hidden="true">↗</span></a></dd><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/jing-li-aynnnlee/" rel="me">Anne <span aria-hidden="true">↗</span></a></dd></dl><a href="https://github.com/fuldege">GitHub</a></dialog>
   <dialog id="exhibit-reader" aria-label="展厅项目">
@@ -3381,16 +3390,25 @@
       button.textContent = lang === 'zh' ? 'EN' : '中文';
       const names={email:['个人邮箱','Personal email'],schoolEmail:['学校邮箱','CUHK email'],mainland:['内地电话','Mainland phone'],hongkong:['香港电话','Hong Kong phone'],wechat:['微信','WeChat']};
       guide.querySelectorAll('[data-copy]').forEach(el=>el.textContent=names[el.dataset.copy][lang==='zh'?0:1]);
-      guideButton.textContent = lang === 'zh' ? '关于 / 项目' : 'About / Projects';
-      document.getElementById('guide-intro').textContent = lang === 'zh' ? '我在港中大读地理与资源管理。我和朋友做过学生行李托运，在 Anker 做过开店用的系统和工具，也在学校做活动宣传和空间分析。' : 'I study Geography and Resource Management at CUHK. I co-founded a student luggage service, built tools for opening stores at Anker, and worked on campus publicity and spatial analysis at CUHK.';
-      document.getElementById('guide-links').replaceChildren(...STATIONS.map(st=>{
-        const button=document.createElement('button');
-        button.type='button';
-        button.className='pill-btn';
-        button.textContent=st[lang].title;
-        button.onclick=()=>{guide.close();enterPavilion(STATIONS.indexOf(st));};
-        return button;
-      }));
+      guideButton.textContent = lang === 'zh' ? '关于我' : 'About me';
+      const profile = lang === 'zh' ? {
+        signs: '天秤座 · 上升射手 · 月亮水瓶 · INTP',
+        intro: '间歇性在文艺和流俗之间切换。喜欢听歌、看剧、旅游、摄影。喜欢所有美的事物，厌蠢，厌丑。',
+        music: '本命歌手',
+        artists: '徐佳莹、Ariana Grande、苏打绿、IVE、Taylor Swift、邓紫棋等',
+        favorites: '爱人',
+        names: 'IVE 安宥真、虞书欣'
+      } : {
+        signs: 'Libra sun · Sagittarius rising · Aquarius moon · INTP',
+        intro: 'I go back and forth between artsy and mainstream. I love music, TV, travel and photography. I love everything beautiful. Stupidity and ugliness get on my nerves.',
+        music: 'Favorite artists',
+        artists: 'Lala Hsu, Ariana Grande, Sodagreen, IVE, Taylor Swift, G.E.M. and more',
+        favorites: 'My loves',
+        names: 'An Yujin (IVE) and Esther Yu'
+      };
+      guide.querySelectorAll('[data-profile]').forEach(element => {
+        element.textContent = profile[element.dataset.profile];
+      });
     }
     syncGuideLanguage();
     syncTopHUDForMode();
