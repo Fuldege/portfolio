@@ -510,6 +510,12 @@ body:has(dialog[open]){overflow:hidden}
  .detail .campus-board figcaption span{display:none}
 }
 body{background:linear-gradient(160deg,#151e30,#303447 62%,#252c38) fixed}body>header{background:#182331ed}.detail-toolbar{align-items:center;flex-wrap:wrap}.detail-toolbar button{font:inherit;color:inherit;cursor:pointer}.case-hero,.tree-hero{border-color:#65717b}
+html.exhibit-embed body{background:#152131}
+html.exhibit-embed body>header,html.exhibit-embed body>footer,html.exhibit-embed .case-scene{display:none}
+html.exhibit-embed .detail{padding-top:0;margin-top:0}
+html.exhibit-embed .detail-toolbar{position:static}
+html.exhibit-embed .case-hero:has(> .case-scene){grid-template-columns:1fr}
+html.exhibit-embed .tree-canopy{min-height:0;aspect-ratio:auto;padding:0;border:0;background:none}
 </style></head><body>
 <header><nav class="wrap"><a class="brand" href="index.html"><span class="star">✦</span> ANNE’S WORLD</a><div class="nav-actions"><button type="button" id="language-switch" class="language-switch"></button><button type="button" id="contact-open" class="contact-open" aria-haspopup="dialog" data-copy="contact">联系方式</button></div></nav></header>
 <main class="wrap">
@@ -648,8 +654,8 @@ function detailToolbar(project){
  const topics=(districtSections[id]??[]).map((key,i)=>[key,id==='research'?project.sections[i][0]:currentAtlas()[id][i+1]]);
  const extras=(detailExtras[id]??[]).map(([key,zh,en])=>[key,language==='en'?en:zh]);
  const links=topics.length?[[null,t('overview')],...topics,...extras]:[];
- return `<div class="detail-toolbar"><a href="index.html?lang=${language}&amp;stop=${id}">${language==='zh'?'← 返回雾海':'← Back to the mountains'}</a>
-  <button class="contact-open" id="district-open">${t('projectMap')}</button>
+ return `<div class="detail-toolbar">${exhibitEmbed?'':`<a href="index.html?lang=${language}&amp;stop=${id}">${language==='zh'?'← 返回雾海':'← Back to the mountains'}</a>
+  <button class="contact-open" id="district-open">${t('projectMap')}</button>`}
   ${links.length?`<nav class="detail-jumps" aria-label="${t('detailNav')}">${links.map(([key,label])=>`<a href="#${id}${key?'/'+key:''}">${label}</a>`).join('')}</nav>`:''}</div>`;
 }
 
@@ -1044,7 +1050,10 @@ function renderResearch(project){
    ${project.sections.map(([title,body],i)=>`<section class="geo-topic" id="research/${districtSections.research[i]}"><h2 tabindex="-1">${title}</h2><p>${body}</p></section>`).join('')}</div>
  </div>`;
 }
-const queryLanguage=new URLSearchParams(location.search).get('lang');
+const projectParams=new URLSearchParams(location.search);
+const exhibitEmbed=projectParams.get('embed')==='1';
+document.documentElement.classList.toggle('exhibit-embed',exhibitEmbed);
+const queryLanguage=projectParams.get('lang');
 function savedLanguage(){
  try{return localStorage.getItem('anne-world-language');}catch{return null;}
 }
@@ -1274,14 +1283,18 @@ function route(navigate=true){
   if(isAnker)renderDemo();
   if(isTree||p.id==='oalmr')bindPhotoPreviews();
  }
- drawDetailScene(p,sectionKey);
+ if(exhibitEmbed)document.querySelectorAll('a[href^="https://"]').forEach(link=>{
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+ });
+ if(!exhibitEmbed)drawDetailScene(p,sectionKey);
  if(isTree&&(render||sectionKey==='ecology-cards'))bindTreeCase();
  const destination='#'+p.id+(sectionKey?'/'+sectionKey:'');
  detail.querySelectorAll('.detail-jumps a').forEach(link=>{
   if(link.getAttribute('href')===destination)link.setAttribute('aria-current','location');
   else link.removeAttribute('aria-current');
  });
- $('district-open').onclick=()=>{
+ if(!exhibitEmbed)$('district-open').onclick=()=>{
   showJourney(projects.findIndex(project=>project.id===(p.id==='retail'?'anker':p.id)));
   projectDialog.showModal();
  };
@@ -1292,7 +1305,7 @@ function route(navigate=true){
   if(navigate)(target.querySelector('h2, h3, dt')??target).focus({preventScroll:true});
  }else if(navigate){
   window.scrollTo(0,0);
-  $('detail').querySelector('h1').focus({preventScroll:true});
+  if(!exhibitEmbed)$('detail').querySelector('h1').focus({preventScroll:true});
  }
 }
 $('contact-open').onclick=()=>$('contact').showModal();
