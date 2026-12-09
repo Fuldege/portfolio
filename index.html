@@ -1209,7 +1209,8 @@
 
     const orbitalNodes = [[1, .2], [1, 2.3], [2, 1.1], [2, 4.2]];
     function starLabels(index, english) {
-      const title = english ? `Star ${index + 1}` : `亮星 ${index + 1}`;
+      const names = english ? ['Libra','Orion','Carina','Lyra','Vega','Canis Minor'] : ['天秤座','猎户座','船底座','天琴座','织女星','小犬座'];
+      const title = names[index];
       return {
         title, kicker: english ? 'ASTROLABE' : '星盘观测',
         subtitle: '', tags: [], dimensions: [], desc: '',
