@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ANNE'S WORLD · 雾海漫游 (Wanderer Above the Sea of Fog)</title>
+  <title>ANNE'S WORLD · 漫游者与雾海 (Wanderer Above the Sea of Fog)</title>
   <style>
     * {
       box-sizing: border-box;
@@ -16,7 +16,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background-color: #131c29;
+      background-color: #0e1522;
       color: #f8f2e8;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Noto Sans SC", "Helvetica Neue", sans-serif;
       user-select: none;
@@ -40,17 +40,19 @@
       top: 18px;
       left: 22px;
       right: 22px;
-      z-index: 20;
+      z-index: 25;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       pointer-events: none;
     }
 
     .hud-group {
       display: flex;
       align-items: center;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
       pointer-events: auto;
     }
 
@@ -60,16 +62,17 @@
       letter-spacing: 0.2em;
       color: rgba(255, 248, 238, 0.94);
       text-shadow: 0 2px 14px rgba(10, 15, 28, 0.65);
+      margin-right: 4px;
     }
 
     .pill-btn {
-      background: rgba(19, 28, 41, 0.46);
+      background: rgba(16, 24, 38, 0.52);
       border: 1px solid rgba(255, 232, 198, 0.24);
       color: rgba(255, 248, 238, 0.92);
       padding: 6px 13px;
       border-radius: 999px;
       font-size: 11.5px;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       cursor: pointer;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -77,9 +80,20 @@
     }
 
     .pill-btn:hover {
-      background: rgba(223, 166, 110, 0.26);
-      border-color: rgba(255, 224, 178, 0.68);
+      background: rgba(223, 166, 110, 0.28);
+      border-color: rgba(255, 224, 178, 0.72);
       color: #ffffff;
+    }
+
+    .pill-btn.star-pill:hover {
+      background: rgba(125, 211, 252, 0.22);
+      border-color: rgba(186, 230, 253, 0.75);
+    }
+
+    .pill-btn.return-pill {
+      background: rgba(255, 216, 162, 0.16);
+      border-color: rgba(255, 216, 162, 0.5);
+      color: #fff8ee;
     }
 
     /* Bottom-Left Discovery Counter & Minimal Touch Controls */
@@ -87,7 +101,7 @@
       position: fixed;
       bottom: 20px;
       left: 22px;
-      z-index: 20;
+      z-index: 25;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -101,7 +115,7 @@
     }
 
     .discovery-badge {
-      background: rgba(19, 28, 41, 0.44);
+      background: rgba(16, 24, 38, 0.48);
       border: 1px solid rgba(255, 232, 198, 0.2);
       color: rgba(255, 246, 234, 0.9);
       padding: 5px 12px;
@@ -149,7 +163,7 @@
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      background: rgba(19, 28, 41, 0.44);
+      background: rgba(16, 24, 38, 0.48);
       border: 1px solid rgba(255, 232, 198, 0.24);
       color: rgba(255, 248, 238, 0.92);
       font-size: 12px;
@@ -173,10 +187,10 @@
     .control-hint {
       font-size: 11.5px;
       letter-spacing: 0.05em;
-      color: rgba(255, 245, 232, 0.78);
-      text-shadow: 0 2px 10px rgba(10, 15, 28, 0.78);
+      color: rgba(255, 245, 232, 0.8);
+      text-shadow: 0 2px 10px rgba(10, 15, 28, 0.82);
       margin-left: 4px;
-      transition: opacity 0.7s ease;
+      transition: opacity 0.5s ease;
     }
 
     /* Slim Right-Edge Frosted Glass Drawer */
@@ -186,18 +200,18 @@
       right: 18px;
       bottom: 18px;
       width: 100%;
-      max-width: 360px;
+      max-width: 368px;
       z-index: 30;
-      background: rgba(16, 23, 36, 0.74);
+      background: rgba(14, 21, 34, 0.76);
       border: 1px solid rgba(255, 232, 198, 0.22);
       border-radius: 18px;
       padding: 20px;
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      box-shadow: 0 22px 58px rgba(7, 11, 20, 0.55);
+      box-shadow: 0 22px 58px rgba(7, 11, 20, 0.58);
       display: flex;
       flex-direction: column;
-      transform: translateX(calc(100% + 36px));
+      transform: translateX(calc(100% + 40px));
       opacity: 0;
       pointer-events: none;
       transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
@@ -298,6 +312,45 @@
       margin-bottom: 14px;
     }
 
+    .enter-portal-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      transition: all 0.22s ease;
+    }
+
+    .enter-portal-btn.ground-portal {
+      background: linear-gradient(135deg, rgba(232, 152, 92, 0.28), rgba(255, 212, 150, 0.18));
+      border: 1px solid rgba(255, 216, 160, 0.58);
+      color: #fff9f0;
+    }
+
+    .enter-portal-btn.ground-portal:hover {
+      background: linear-gradient(135deg, rgba(232, 152, 92, 0.42), rgba(255, 212, 150, 0.3));
+      border-color: #ffe2b3;
+      transform: translateY(-1px);
+    }
+
+    .enter-portal-btn.star-portal {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(186, 230, 253, 0.14));
+      border: 1px solid rgba(186, 230, 253, 0.55);
+      color: #f0f9ff;
+    }
+
+    .enter-portal-btn.star-portal:hover {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.38), rgba(186, 230, 253, 0.26));
+      border-color: #e0f2fe;
+      transform: translateY(-1px);
+    }
+
     .dimension-list {
       display: flex;
       flex-direction: column;
@@ -306,7 +359,7 @@
     }
 
     .dimension-card {
-      background: rgba(11, 16, 28, 0.45);
+      background: rgba(10, 15, 26, 0.46);
       border: 1px solid rgba(255, 232, 198, 0.14);
       border-radius: 11px;
       padding: 10px 12px;
@@ -330,12 +383,12 @@
 
     .dimension-value {
       font-size: 12px;
-      line-height: 1.6;
+      line-height: 1.62;
       color: rgba(246, 239, 230, 0.88);
     }
 
     .interactive-box {
-      background: rgba(11, 16, 28, 0.48);
+      background: rgba(10, 15, 26, 0.48);
       border: 1px solid rgba(255, 232, 198, 0.15);
       border-radius: 12px;
       padding: 11px;
@@ -407,7 +460,7 @@
       border-color: rgba(255, 212, 150, 0.72);
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 680px) {
       .control-hint {
         display: none;
       }
@@ -426,7 +479,6 @@
     }
     #guide{margin:auto;width:min(92vw,520px);max-height:86dvh;overflow:auto;padding:26px;border:1px solid #8d938e;border-radius:16px;background:#202937;color:#fff6e2;font:16px/1.55 system-ui}
     #guide::backdrop{background:#101829a8}#guide form{float:right}#guide p{margin:12px 0}#guide a{color:#ffe1ac}#guide-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0}#guide-links a{padding:8px 10px;background:#35404c;border-radius:6px}#guide dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:15px 0;font-size:14px;overflow-wrap:anywhere}#guide dd{margin:0}
-    @media(max-width:600px){.hud-top{align-items:flex-start}.hud-group{flex-wrap:wrap;gap:5px}.hud-group:last-child{justify-content:flex-end}.brand-title{width:100%}}
   </style>
 </head>
 <body>
@@ -435,24 +487,27 @@
   <!-- Top Minimal Header -->
   <header class="hud-top">
     <div class="hud-group">
-      <div class="brand-title">ANNE’S WORLD · 雾海漫游</div>
+      <div class="brand-title" id="brand-title">ANNE’S WORLD · 漫游者与雾海</div>
       <button class="pill-btn" id="guide-button" type="button" aria-haspopup="dialog">关于 / 项目</button>
+      <button class="pill-btn" id="lang-toggle" type="button">中 / EN</button>
     </div>
-    <div class="hud-group">
-      <button class="pill-btn" id="lang-toggle" type="button">EN</button>
+    <div class="hud-group" id="top-right-controls">
+      <button class="pill-btn" id="proto-pavilion-btn" type="button">🏛 横向展厅原型</button>
+      <button class="pill-btn star-pill" id="proto-astrolabe-btn" type="button">✦ 星盘观测原型</button>
       <button class="pill-btn" id="phase-toggle" type="button">✦ 琥珀破晓</button>
+      <button class="pill-btn return-pill" id="return-world-btn" type="button" style="display:none;">← 返回雾海</button>
     </div>
   </header>
 
   <!-- Bottom-Left Discovery Counters & Touch Controls -->
   <div class="hud-bottom-left">
-    <div class="badge-row">
+    <div class="badge-row" id="discovery-badges">
       <div class="discovery-badge">
         <span id="ground-label">站点 0/6</span>
         <span class="dot-strip" id="ground-dots"></span>
       </div>
       <div class="discovery-badge">
-        <span id="star-label">亮星 0/6</span>
+        <span id="star-label">星盘 0/6</span>
         <span class="dot-strip" id="star-dots"></span>
       </div>
     </div>
@@ -460,7 +515,7 @@
       <button class="touch-btn" id="btn-left" type="button" aria-label="Move Left">◀</button>
       <button class="touch-btn" id="btn-jump" type="button" aria-label="Jump">▲</button>
       <button class="touch-btn" id="btn-right" type="button" aria-label="Move Right">▶</button>
-      <span class="control-hint" id="control-hint">点击山坡奔跑 · 点亮星星 · 点击建筑查看项目 · A/D 移动 · Space 跳跃</span>
+      <span class="control-hint" id="control-hint">点击山坡奔跑 · 点击建筑或星辰查看并步入详情空间 · A/D 移动 · Space 跳跃</span>
     </div>
   </div>
 
@@ -474,6 +529,7 @@
       <h2 class="drawer-title" id="drawer-title"></h2>
       <div class="drawer-tags" id="drawer-tags"></div>
       <p class="drawer-desc" id="drawer-desc"></p>
+      <div id="drawer-portal-slot"></div>
       <div id="drawer-dynamic"></div>
       <div class="drawer-links" id="drawer-links"></div>
     </div>
@@ -484,7 +540,7 @@
 <dt>Instagram</dt><dd><a href="https://www.instagram.com/fuldegeeee/" rel="me">fuldegeeee <span aria-hidden="true">↗</span></a></dd><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/jing-li-aynnnlee/" rel="me">Anne <span aria-hidden="true">↗</span></a></dd></dl><a href="https://github.com/fuldege">GitHub</a></dialog>
   <script>
     // =========================================================================
-    // 1. GUARANTEED INITIAL CANVAS DIMENSIONS & TOP-TO-BOTTOM SETUP
+    // 1. GUARANTEED CANVAS DIMENSIONS & STRICT TOP-TO-BOTTOM INITIALIZATION
     // =========================================================================
     const canvas = document.getElementById('world-canvas');
     const ctx = canvas.getContext('2d');
@@ -537,7 +593,7 @@
     }
 
     // =========================================================================
-    // 3. SMOOTH 4-PHASE DAWN -> NOON -> DUSK -> NIGHT ATMOSPHERIC CYCLE
+    // 3. CONTINUOUS 4-PHASE DAWN -> NOON -> DUSK -> NIGHT ATMOSPHERIC CYCLE
     // =========================================================================
     const SKY_PHASES = [
       {
@@ -553,7 +609,7 @@
         sunY: 0.46,
         sunAlpha: 0.90,
         moonAlpha: 0.0,
-        starAlpha: 0.25,
+        starAlpha: 0.28,
         ridgeFar: [38, 49, 74],
         ridgeMid: [26, 35, 56],
         ridgeNear: [17, 24, 41],
@@ -574,7 +630,7 @@
         sunY: 0.22,
         sunAlpha: 0.95,
         moonAlpha: 0.0,
-        starAlpha: 0.08,
+        starAlpha: 0.10,
         ridgeFar: [92, 124, 154],
         ridgeMid: [58, 84, 114],
         ridgeNear: [32, 48, 72],
@@ -594,8 +650,8 @@
         sunHalo: [242, 134, 88],
         sunY: 0.52,
         sunAlpha: 0.88,
-        moonAlpha: 0.22,
-        starAlpha: 0.55,
+        moonAlpha: 0.24,
+        starAlpha: 0.60,
         ridgeFar: [52, 44, 74],
         ridgeMid: [34, 30, 54],
         ridgeNear: [20, 20, 38],
@@ -644,8 +700,7 @@
         : `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${alpha})`;
     }
 
-    // Continuous cycle state: advances smoothly via walked distance + slow time drift
-    let cycleProgress = 0.0; // [0, 4) across 4 phases
+    let cycleProgress = 0.0;
     let lastShownPhaseIdx = -1;
 
     function getBlendedAtmosphere(prog) {
@@ -653,7 +708,6 @@
       const idxA = Math.floor(wrapped);
       const idxB = (idxA + 1) % 4;
       const rawT = wrapped - idxA;
-      // Smoothstep easing for gradual atmospheric transitions
       const t = rawT * rawT * (3 - 2 * rawT);
       const A = SKY_PHASES[idxA];
       const B = SKY_PHASES[idxB];
@@ -680,33 +734,75 @@
     }
 
     // =========================================================================
-    // 4. GROUND STATIONS (6 ARCHITECTURAL LANDMARKS)
+    // 4. GROUND STATIONS + HORIZONTAL PAVILION EXHIBITS
     // =========================================================================
     const STATIONS = [
       {
         id: 'valuetree', project: 'value-tree',
         worldX: 300,
         art: 'treehouse',
+        motif: 'forest',
+        accent: [232, 174, 114],
         zh: {
           title: 'The Value Tree',
-          prompt: '点击或按 E 查看装置',
+          prompt: '点击预览 · 双击或按 E 步入展厅',
           kicker: 'PUBLIC ART INSTALLATION · 公共艺术装置',
           tags: ['公共艺术装置', '瓦楞纸板与白千层树皮', '三种叶片互动'],
           desc: '以瓦楞纸板与白千层树皮搭建的公共艺术装置，结合绿色生态知识卡与三种叶片触觉互动方式，面向公众传递城市自然与可持续材质议题。',
           demoType: 'valuetree',
           links: [
-            { label: '前往像素岛查看装置详情 ↗', url: 'https://fuldege.github.io/portfolio/?v=1ccac91' }
+            { label: '查看装置照片', url: 'projects.html#value-tree/photos' }
+          ],
+          exhibits: [
+            {
+              code: 'EXHIBIT I',
+              title: '材质结构 · 瓦楞纸板与白千层树皮',
+              summary: '采用回收瓦楞纸板构建模块化树干承重骨架，外覆天然剥落的白千层树皮呈现森林肌理。',
+              metric: '回收纸板与自然落皮'
+            },
+            {
+              code: 'EXHIBIT II',
+              title: '叶片交互机制 · 三种触觉路径',
+              summary: '包含生态知识翻折卡、访客共创环保挂签与树皮纹理触摸层，引导公众由视觉走向动手参与。',
+              metric: '3 类触觉与共创叶片'
+            },
+            {
+              code: 'EXHIBIT III',
+              title: '空间叙事 · 城市自然议题',
+              summary: '将植物固碳与城市微气候知识转化为可悬挂、可带走的日常环保行动卡片。',
+              metric: '公共空间可持续装置'
+            }
           ]
         },
         en: {
           title: 'The Value Tree',
-          prompt: 'Click or press E to inspect',
+          prompt: 'Click to preview · Double-click or press E to enter',
           kicker: 'PUBLIC ART INSTALLATION',
           tags: ['Public Art', 'Cardboard & Paperbark', '3-Leaf Interaction'],
           desc: 'A public art installation constructed from corrugated cardboard and Melaleuca paperbark, pairing ecological knowledge cards with three tactile leaf mechanisms.',
           demoType: 'valuetree',
           links: [
-            { label: 'View Installation Details on Pixel Island ↗', url: 'https://fuldege.github.io/portfolio/?v=1ccac91' }
+            { label: 'Installation photos', url: 'projects.html#value-tree/photos' }
+          ],
+          exhibits: [
+            {
+              code: 'EXHIBIT I',
+              title: 'Materiality · Cardboard & Paperbark',
+              summary: 'Modular reclaimed corrugated cardboard structural ribs clad in naturally shed Melaleuca paperbark.',
+              metric: 'Reclaimed & Natural Materials'
+            },
+            {
+              code: 'EXHIBIT II',
+              title: 'Tactile Mechanics · Three Leaf Modes',
+              summary: 'Fold-open ecology cards, visitor sustainability pledge tags, and raw bark texture layers.',
+              metric: '3 Interactive Leaf Types'
+            },
+            {
+              code: 'EXHIBIT III',
+              title: 'Public Engagement · Urban Ecology',
+              summary: 'Translates urban carbon sequestration and biodiversity concepts into take-home action cards.',
+              metric: 'Civic Sustainability Prototype'
+            }
           ]
         }
       },
@@ -714,9 +810,11 @@
         id: 'writing', project: 'writing',
         worldX: 900,
         art: 'obelisk',
+        motif: 'archive',
+        accent: [232, 134, 108],
         zh: {
           title: '写作与影像',
-          prompt: '点击或按 E 查看档案',
+          prompt: '点击预览 · 双击或按 E 步入展厅',
           kicker: 'ESSAYS & VISUAL ARCHIVE · 文本与视听',
           tags: ['小红书随笔', '旅行观察', 'B站影视剪辑', '歌单'],
           desc: '以文字随笔记录城市观察与旅途切片，并在视频平台整理影视剪辑作品与分类歌单。',
@@ -727,11 +825,31 @@
           links: [
             { label: '小红书 · 随笔与旅行观察 ↗', url: 'https://www.xiaohongshu.com' },
             { label: 'Bilibili · 影视剪辑与歌单 ↗', url: 'https://www.bilibili.com' }
+          ],
+          exhibits: [
+            {
+              code: 'ARCHIVE I',
+              title: '小红书 · 城市漫步与旅行观察',
+              summary: '结合地理空间视角记录不同城市的街道尺度、光线变化与日常观察随笔（可替换真实代表篇目）。',
+              metric: '文字随笔与影像切片'
+            },
+            {
+              code: 'ARCHIVE II',
+              title: 'Bilibili · 影视剪辑与结构重构',
+              summary: '围绕节奏卡点、情绪转场与多线叙事制作的影视混剪作品集（可补充播放量与精选链接）。',
+              metric: '视听节奏剪辑'
+            },
+            {
+              code: 'ARCHIVE III',
+              title: '声音策展 · 主题氛围歌单',
+              summary: '按昼夜光线、阅读与漫步场景整理的分类音乐歌单合集。',
+              metric: '多场景音乐策展'
+            }
           ]
         },
         en: {
           title: 'Writing & Visuals',
-          prompt: 'Click or press E to open',
+          prompt: 'Click to preview · Double-click or press E to enter',
           kicker: 'ESSAYS & VISUAL ARCHIVE',
           tags: ['Xiaohongshu Essays', 'Travel Notes', 'Video Edits', 'Playlists'],
           desc: 'Written essays documenting urban observations and travel notes, alongside curated video edits and themed playlists.',
@@ -742,6 +860,26 @@
           links: [
             { label: 'Xiaohongshu · Essays & Travel ↗', url: 'https://www.xiaohongshu.com' },
             { label: 'Bilibili · Video Edits & Playlists ↗', url: 'https://www.bilibili.com' }
+          ],
+          exhibits: [
+            {
+              code: 'ARCHIVE I',
+              title: 'Xiaohongshu · Urban & Travel Essays',
+              summary: 'Field-inspired notes documenting street scales, seasonal light, and cross-city observations.',
+              metric: 'Written Essays & Notes'
+            },
+            {
+              code: 'ARCHIVE II',
+              title: 'Bilibili · Film & Series Montages',
+              summary: 'Rhythmic video edits exploring pacing, transitions, and multi-thread narrative cuts.',
+              metric: 'Audiovisual Editing'
+            },
+            {
+              code: 'ARCHIVE III',
+              title: 'Sound Curation · Mood Playlists',
+              summary: 'Curated playlists organized by time of day, reading sessions, and city walks.',
+              metric: 'Themed Music Playlists'
+            }
           ]
         }
       },
@@ -749,9 +887,11 @@
         id: 'campus', project: 'oalmr',
         worldX: 1500,
         art: 'amphitheater',
+        motif: 'stage',
+        accent: [242, 188, 128],
         zh: {
           title: '校园经历 · CUHK',
-          prompt: '点击或按 E 查看经历',
+          prompt: '点击预览 · 双击或按 E 步入展厅',
           kicker: 'CUHK CAMPUS & MEDIA · 校园宣传与演出',
           tags: ['港中大学术交流处', 'Instagram 运营', '普通话剧社', 'M Sing'],
           desc: '参与香港中文大学学术交流处（OAL）新媒体运营与交换项目宣传物料设计，并参与普通话剧社及 M Sing 校园歌手大赛组织与演出。',
@@ -760,12 +900,32 @@
             { label: '普通话剧社 & M Sing', value: '参与校园戏剧排演制作及 M Sing 校园歌手大赛活动执行与舞台呈现。' }
           ],
           links: [
-            { label: '在像素岛查看校园物料合集 ↗', url: 'https://fuldege.github.io/portfolio/?v=1ccac91' }
+            { label: '查看校园宣传物料', url: 'projects.html#oalmr/materials' }
+          ],
+          exhibits: [
+            {
+              code: 'STAGE I',
+              title: 'CUHK OAL · 官方新媒体与视觉',
+              summary: '策划学术交流处 Instagram 系列图文，设计全球交换项目招募海报与迎新手册物料。',
+              metric: '新媒体策划与海报设计'
+            },
+            {
+              code: 'STAGE II',
+              title: '普通话剧社 · 戏剧制作与排演',
+              summary: '参与剧本研读、舞台调度排演及校园戏剧专场演出协作。',
+              metric: '校园剧场演出'
+            },
+            {
+              code: 'STAGE III',
+              title: 'M Sing · 校园歌手大赛',
+              summary: '参与赛事流程统筹、现场视觉氛围配合及舞台声乐呈现。',
+              metric: '赛事执行与舞台表现'
+            }
           ]
         },
         en: {
           title: 'Campus & Stage · CUHK',
-          prompt: 'Click or press E to open',
+          prompt: 'Click to preview · Double-click or press E to enter',
           kicker: 'CUHK CAMPUS & MEDIA',
           tags: ['CUHK OAL', 'Instagram Media', 'Mandarin Drama', 'M Sing'],
           desc: 'Managed official Instagram content and exchange recruitment visuals for CUHK Office of Academic Links, alongside Mandarin Drama Society and M Sing.',
@@ -774,7 +934,27 @@
             { label: 'Mandarin Drama Society & M Sing', value: 'Campus theater production and M Sing Campus Singing Competition execution.' }
           ],
           links: [
-            { label: 'View Campus Materials on Pixel Island ↗', url: 'https://fuldege.github.io/portfolio/?v=1ccac91' }
+            { label: 'Campus publicity materials', url: 'projects.html#oalmr/materials' }
+          ],
+          exhibits: [
+            {
+              code: 'STAGE I',
+              title: 'CUHK OAL · Media & Visual Kits',
+              summary: 'Curated official Instagram campaigns, exchange recruitment posters, and orientation print materials.',
+              metric: 'Social Media & Graphic Design'
+            },
+            {
+              code: 'STAGE II',
+              title: 'Mandarin Drama Society',
+              summary: 'Script workshops, stage blocking rehearsals, and full-scale campus theater showcases.',
+              metric: 'Theatrical Production'
+            },
+            {
+              code: 'STAGE III',
+              title: 'M Sing Singing Competition',
+              summary: 'Event operations, stage atmosphere coordination, and live vocal performance.',
+              metric: 'Live Event Execution'
+            }
           ]
         }
       },
@@ -782,26 +962,68 @@
         id: 'hkonnect', project: 'hkonnect',
         worldX: 2100,
         art: 'windmill',
+        motif: 'logistics',
+        accent: [164, 212, 232],
         zh: {
           title: 'HKonnect · 跨境行李托运',
-          prompt: '点击或按 E 查看项目',
+          prompt: '点击预览 · 双击或按 E 步入展厅',
           kicker: 'CROSS-BORDER STUDENT LOGISTICS · 创业实践',
           tags: ['共同创办', '独立搭建官网', '100+ 客户服务'],
           desc: '共同创办面向香港高校学生的跨境行李托运服务 HKonnect，独立搭建服务官网并负责微信客服沟通、香港上门取件及内地配送协调，累计服务 100+ 客户。',
           demoType: 'hkonnect',
           links: [
-            { label: '查看 HKonnect 服务官网与详情 ↗', url: 'https://fuldege.github.io/portfolio/?v=1ccac91' }
+            { label: '访问 HKonnect 官网', url: 'https://fuldege.github.io/hkonnect/' }
+          ],
+          exhibits: [
+            {
+              code: 'FLOW I',
+              title: '独立搭建官网与透明计价体系',
+              summary: '从零设计并上线学生行李托运官网，支持箱型尺寸选择与内地省份阶梯运费即时测算。',
+              metric: '0→1 独立官网上线'
+            },
+            {
+              code: 'FLOW II',
+              title: '1对1 微信客服与清关合规引导',
+              summary: '建立标准化答疑与行李申报清单，缩短毕业生离港高峰期的沟通与核单耗时。',
+              metric: '100+ 客户闭环交付'
+            },
+            {
+              code: 'FLOW III',
+              title: '港陆双端履约协同',
+              summary: '统筹香港高校宿舍上门揽收、跨境转运与内地快递派送全链路节点跟踪。',
+              metric: '全链路跨境物流协调'
+            }
           ]
         },
         en: {
           title: 'HKonnect · Logistics',
-          prompt: 'Click or press E to explore flow',
+          prompt: 'Click to preview · Double-click or press E to enter',
           kicker: 'CROSS-BORDER STUDENT LOGISTICS',
           tags: ['Co-Founded', 'Built Official Website', '100+ Orders'],
           desc: 'Co-founded HKonnect to provide Hong Kong-to-Mainland student luggage shipping; built the website and managed WeChat support, pickup, and delivery for 100+ orders.',
           demoType: 'hkonnect',
           links: [
-            { label: 'View HKonnect Service Details ↗', url: 'https://fuldege.github.io/portfolio/?v=1ccac91' }
+            { label: 'Visit HKonnect', url: 'https://fuldege.github.io/hkonnect/' }
+          ],
+          exhibits: [
+            {
+              code: 'FLOW I',
+              title: 'Official Website & Pricing Calculator',
+              summary: 'Built the service website from scratch with luggage size tiers and instant Mainland rate lookup.',
+              metric: '0→1 Website Launch'
+            },
+            {
+              code: 'FLOW II',
+              title: 'WeChat Support & Customs Checklists',
+              summary: 'Standardized student onboarding and customs declaration guides during peak graduation weeks.',
+              metric: '100+ Orders Fulfilled'
+            },
+            {
+              code: 'FLOW III',
+              title: 'Door-to-Door Cross-Border Ops',
+              summary: 'Coordinated Hong Kong dorm pickups, cross-border clearance, and Mainland last-mile delivery.',
+              metric: 'End-to-End Logistics'
+            }
           ]
         }
       },
@@ -809,26 +1031,68 @@
         id: 'anker', project: 'anker',
         worldX: 2700,
         art: 'lighthouse',
+        motif: 'retail',
+        accent: [148, 210, 245],
         zh: {
           title: 'Anchor Innovations',
-          prompt: '点击或按 E 切换系统视角',
+          prompt: '点击预览 · 双击或按 E 步入展厅',
           kicker: 'GLOBAL DIRECT RETAIL · 全球直营零售实习',
           tags: ['建店立项审批系统', 'AI 铺位评估', 'WBS & NPS 周报'],
           desc: '在全球直营零售团队主导搭建建店立项审批系统，梳理区域提报至总部审批与交接全流程，设计角色视图、标准化填报模板与 AI 评估工具，并承担开店 WBS 进度跟踪、场景选品及门店 NPS 周报。',
           demoType: 'anker',
           links: [
-            { label: '在像素岛体验交互演示 ↗', url: 'https://fuldege.github.io/portfolio/?v=1ccac91' }
+            { label: '体验建店立项演示', url: 'projects.html#anker/demo' }
+          ],
+          exhibits: [
+            {
+              code: 'SYSTEM I',
+              title: '建店立项审批系统与角色视图',
+              summary: '重构区域提报、总部审批到开业交接全流程，为区域提报人与总部审批人配置差异化字段视图与校验模板。',
+              metric: '全流程标准化审批闭环'
+            },
+            {
+              code: 'SYSTEM II',
+              title: 'AI 铺位评估与开店 WBS 跟踪',
+              summary: '搭建 AI 铺位评估辅助模块输出多维参考评分，并联动开店 WBS 关键里程碑进度预警。',
+              metric: 'AI 辅助决策 + WBS 看板'
+            },
+            {
+              code: 'SYSTEM III',
+              title: '场景选品与全球门店 NPS 周报',
+              summary: '参与直营门店场景化陈列选品方案，持续追踪全球直营门店 NPS 客户净推荐值周报洞察。',
+              metric: '零售运营与 NPS 洞察'
+            }
           ]
         },
         en: {
           title: 'Anchor Innovations',
-          prompt: 'Click or press E to switch role views',
+          prompt: 'Click to preview · Double-click or press E to enter',
           kicker: 'GLOBAL DIRECT RETAIL INTERNSHIP',
           tags: ['Store Approval System', 'AI Site Eval', 'WBS & NPS'],
           desc: 'Led the store-opening approval workflow system on the Global Direct Retail team (regional submission to HQ approval & handover, role views, templates, AI evaluation), alongside WBS tracking, scenario merchandising, and weekly NPS reporting.',
           demoType: 'anker',
           links: [
-            { label: 'Explore Retail Prototype on Pixel Island ↗', url: 'https://fuldege.github.io/portfolio/?v=1ccac91' }
+            { label: 'Store approval demo', url: 'projects.html#anker/demo' }
+          ],
+          exhibits: [
+            {
+              code: 'SYSTEM I',
+              title: 'Store Approval System & Role Views',
+              summary: 'Mapped regional submission through HQ approval and handover with tailored role views and validation templates.',
+              metric: 'Standardized Approval Workflow'
+            },
+            {
+              code: 'SYSTEM II',
+              title: 'AI Site Evaluation & Store WBS',
+              summary: 'Integrated an AI site-scoring helper alongside store-opening WBS milestone tracking.',
+              metric: 'AI Evaluation + WBS Board'
+            },
+            {
+              code: 'SYSTEM III',
+              title: 'Scenario Merchandising & Weekly NPS',
+              summary: 'Supported scenario-based store assortment planning and weekly global retail NPS tracking.',
+              metric: 'Direct Retail Operations'
+            }
           ]
         }
       },
@@ -836,9 +1100,11 @@
         id: 'geography', project: 'research',
         worldX: 3300,
         art: 'observatory',
+        motif: 'gis',
+        accent: [168, 224, 198],
         zh: {
           title: '地理研究与空间分析',
-          prompt: '点击或按 E 查看研究',
+          prompt: '点击预览 · 双击或按 E 步入展厅',
           kicker: 'CUHK GEOGRAPHY & SPATIAL ANALYSIS · 学术研究',
           tags: ['港中大地理与资源管理', 'ArcGIS Pro', 'Python 空间建模', 'CO₂ 排放论文'],
           desc: '香港中文大学地理与资源管理专业本科训练，开展实地田野调查、ArcGIS Pro 空间制图与 Python 空间数据分析，并共同署名发表卫星观测与人为 CO₂ 排放估算研究论文。',
@@ -847,12 +1113,32 @@
             { label: '学术发表成果', value: '共同署名发表卫星观测与人为 CO₂ 排放估算论文（可在此补充论文标题、期刊与 DOI 链接）。' }
           ],
           links: [
-            { label: '前往像素岛作品集主站 (ANNE’S WORLD) ↗', url: 'https://fuldege.github.io/portfolio/?v=1ccac91' }
+            { label: '查看研究与论文', url: 'projects.html#research/publication' }
+          ],
+          exhibits: [
+            {
+              code: 'RESEARCH I',
+              title: '卫星观测与人为 CO₂ 排放估算',
+              summary: '共同署名发表学术研究论文，结合多源卫星遥感观测反演与评估区域人为碳排放空间分布。',
+              metric: 'Co-Authored Research Paper'
+            },
+            {
+              code: 'RESEARCH II',
+              title: 'ArcGIS Pro 制图与 Python 空间分析',
+              summary: '构建栅格重采样、空间自相关分析与多图层专题制图工作流，支持环境与城市空间评估。',
+              metric: 'ArcGIS Pro + Python GIS'
+            },
+            {
+              code: 'RESEARCH III',
+              title: '跨区域实地田野调查训练',
+              summary: '围绕土地利用变迁与人地系统开展采样、问卷访谈与空间数据交叉验证。',
+              metric: 'Fieldwork & Spatial Validation'
+            }
           ]
         },
         en: {
           title: 'Geography & Spatial Analysis',
-          prompt: 'Click or press E to open research',
+          prompt: 'Click to preview · Double-click or press E to enter',
           kicker: 'CUHK GEOGRAPHY & SPATIAL ANALYSIS',
           tags: ['CUHK GRM', 'ArcGIS Pro', 'Python Spatial', 'CO₂ Paper'],
           desc: 'Training in Geography & Resource Management at CUHK—conducting fieldwork, ArcGIS Pro cartography, and Python spatial modeling, with a co-authored paper on satellite observations and anthropogenic CO₂ estimation.',
@@ -861,14 +1147,34 @@
             { label: 'Co-Authored Publication', value: 'Co-authored paper on satellite-based anthropogenic CO₂ emission estimation (placeholder for title & DOI).' }
           ],
           links: [
-            { label: 'Visit Main Pixel Island Portfolio ↗', url: 'https://fuldege.github.io/portfolio/?v=1ccac91' }
+            { label: 'Research and publication', url: 'projects.html#research/publication' }
+          ],
+          exhibits: [
+            {
+              code: 'RESEARCH I',
+              title: 'Satellite & Anthropogenic CO₂ Paper',
+              summary: 'Co-authored study utilizing satellite remote sensing observations to estimate anthropogenic CO₂ emissions.',
+              metric: 'Co-Authored Publication'
+            },
+            {
+              code: 'RESEARCH II',
+              title: 'ArcGIS Pro & Python Geospatial Modeling',
+              summary: 'Raster processing, spatial autocorrelation, and multi-layer thematic cartography workflows.',
+              metric: 'ArcGIS Pro + Python GIS'
+            },
+            {
+              code: 'RESEARCH III',
+              title: 'Cross-Regional Fieldwork Training',
+              summary: 'Field sampling, structured interviews, and spatial ground-truthing across urban-rural transects.',
+              metric: 'Fieldwork & Validation'
+            }
           ]
         }
       }
     ];
 
     // =========================================================================
-    // 5. SKY CONSTELLATION NODES (6 INTERACTIVE ASTROLABE STARS)
+    // 5. SKY CONSTELLATION NODES + ORBITAL FRAGMENTS FOR ASTROLABE MODE
     // =========================================================================
     const personalStars = [
       {worldX: 92, yRatio: .26}, {worldX: 581, yRatio: .14},
@@ -883,6 +1189,24 @@
       phase: Math.random() * TWO_PI
     }));
 
+    const orbitalNodes = [[1, .2], [1, 2.3], [2, 1.1], [2, 4.2]];
+    function starLabels(index, english) {
+      const title = english ? `Star ${index + 1}` : `亮星 ${index + 1}`;
+      return {
+        title, kicker: english ? 'ASTROLABE' : '星盘观测',
+        subtitle: '', tags: [], dimensions: [], desc: '',
+        fragments: orbitalNodes.map(([ring, angle], node) => ({
+          ring, angle,
+          name: english ? `Orbital point ${node + 1}` : `轨道星点 ${node + 1}`,
+          tag: '', detail: ''
+        }))
+      };
+    }
+    const CONSTELLATIONS = personalStars.map((star, index) => ({
+      ...star, zh: starLabels(index, false), en: starLabels(index, true)
+    }));
+
+    let viewMode = 'WORLD'; // 'WORLD' | 'PAVILION' | 'ASTROLABE'
     const params = new URLSearchParams(location.search);
     let saved;
     try { saved = localStorage.getItem('anne-world-language'); } catch {}
@@ -890,6 +1214,11 @@
     function projectURL(id) { return 'projects.html?lang=' + lang + '#' + id; }
     const oldRoute = location.hash.slice(1);
     if ([...STATIONS.map(s=>s.project),'retail'].includes(oldRoute.split('/')[0])) location.replace(projectURL(oldRoute));
+
+    let drawerMode = null; // 'ground' | 'star' | 'pavilion' | 'astrolabe' | null
+    let activeIdx = -1;
+    let activeSubIdx = 0;
+
     let nearbyGroundIdx = -1;
     let hoveredStarIdx = -1;
 
@@ -900,9 +1229,38 @@
     let tabHkIdx = 0;
     let tabAnkerRole = 'regional';
 
+    // Smooth Mist & Camera Transition State
+    const transition = {
+      active: false,
+      progress: 0,
+      duration: 0.72,
+      swapped: false,
+      type: 'mist', // 'zoom-in' | 'zoom-out' | 'ascend' | 'descend'
+      onMidpoint: null
+    };
+
+    function triggerTransition(type, onMidpoint) {
+      if (transition.active) return;
+      transition.active = true;
+      transition.progress = 0;
+      transition.swapped = false;
+      transition.type = type;
+      transition.onMidpoint = onMidpoint;
+    }
+
+    // Main World Player State
     const SCARF_NODES = 22;
-    const START_X = STATIONS.find(s=>s.project===params.get('stop'))?.worldX ?? 300;
+    const START_X = STATIONS.find(s => s.project === params.get('stop'))?.worldX ?? 300;
     const START_Y = getSlopeY(START_X);
+
+    function createScarf(x, y) {
+      return Array.from({ length: SCARF_NODES }, (_, i) => ({
+        x: x - i * 4.2,
+        y: y - 38,
+        oldX: x - i * 4.2,
+        oldY: y - 38
+      }));
+    }
 
     const player = {
       x: START_X,
@@ -914,16 +1272,39 @@
       stride: 0,
       targetX: null,
       openOnArriveIdx: -1,
-      scarf: Array.from({ length: SCARF_NODES }, (_, i) => ({
-        x: START_X - i * 4.2,
-        y: START_Y - 38,
-        oldX: START_X - i * 4.2,
-        oldY: START_Y - 38
-      }))
+      scarf: createScarf(START_X, START_Y)
     };
 
     let camX = player.x;
     const clickRipples = [];
+
+    // Pavilion Interior State (Prototype A)
+    const pavilionState = {
+      stationIdx: 0,
+      length: 1580,
+      px: 230,
+      py: 0,
+      vx: 0,
+      vy: 0,
+      facing: 1,
+      grounded: true,
+      stride: 0,
+      targetX: null,
+      camX: 230,
+      nearExhibitIdx: -1,
+      scarf: createScarf(230, H * 0.78)
+    };
+
+    // Celestial Astrolabe State (Prototype B)
+    const astrolabeState = {
+      starIdx: 0,
+      ringRotation: 0,
+      targetRotation: 0,
+      dragging: false,
+      dragStartX: 0,
+      dragStartRot: 0,
+      focusedFragIdx: 0
+    };
 
     const birds = Array.from({ length: 8 }, (_, i) => ({
       x: i * 450,
@@ -952,16 +1333,126 @@
 
     const groundHitBoxes = [];
     const starHitBoxes = [];
+    const pavilionHitBoxes = [];
+    const astrolabeHitBoxes = [];
 
     // =========================================================================
-    // 7. UI & SLIM RIGHT-EDGE FROSTED GLASS DRAWER
+    // 7. MODE SWITCHERS (WORLD <-> PAVILION / ASTROLABE)
     // =========================================================================
+    const brandTitleEl = document.getElementById('brand-title');
+    const protoPavilionBtn = document.getElementById('proto-pavilion-btn');
+    const protoAstrolabeBtn = document.getElementById('proto-astrolabe-btn');
+    const phaseToggleEl = document.getElementById('phase-toggle');
+    const returnWorldBtn = document.getElementById('return-world-btn');
+    const discoveryBadgesEl = document.getElementById('discovery-badges');
+    const controlHintEl = document.getElementById('control-hint');
+
+    function syncTopHUDForMode() {
+      if (viewMode === 'WORLD') {
+        brandTitleEl.textContent = 'ANNE’S WORLD · 漫游者与雾海';
+        protoPavilionBtn.style.display = 'inline-block';
+        protoAstrolabeBtn.style.display = 'inline-block';
+        phaseToggleEl.style.display = 'inline-block';
+        returnWorldBtn.style.display = 'none';
+        discoveryBadgesEl.style.display = 'flex';
+        controlHintEl.style.opacity = '1';
+        controlHintEl.textContent = lang === 'zh'
+          ? '点击山坡奔跑 · 点击建筑或星辰查看并步入详情空间 · A/D 移动 · Space 跳跃'
+          : 'Click slope to run · Click landmarks or stars to inspect & enter · A/D move · Space jump';
+      } else if (viewMode === 'PAVILION') {
+        const st = STATIONS[pavilionState.stationIdx][lang];
+        brandTitleEl.textContent = `${st.title.toUpperCase()} · ${lang === 'zh' ? '横向剪影展厅' : 'HORIZONTAL PAVILION'}`;
+        protoPavilionBtn.style.display = 'none';
+        protoAstrolabeBtn.style.display = 'none';
+        phaseToggleEl.style.display = 'none';
+        returnWorldBtn.style.display = 'inline-block';
+        returnWorldBtn.textContent = lang === 'zh' ? '← 返回雾海' : '← Back to Valley';
+        discoveryBadgesEl.style.display = 'none';
+        controlHintEl.style.opacity = '1';
+        controlHintEl.textContent = lang === 'zh'
+          ? '左右行走靠近发光展台查看内容 · 走到最左侧拱门或点右上角返回雾海'
+          : 'Walk left/right past illuminated pedestals · Walk to far-left archway to return';
+      } else if (viewMode === 'ASTROLABE') {
+        const star = CONSTELLATIONS[astrolabeState.starIdx][lang];
+        brandTitleEl.textContent = `${star.title.toUpperCase()} · ${lang === 'zh' ? '星盘观测镜' : 'ASTROLABE DOME'}`;
+        protoPavilionBtn.style.display = 'none';
+        protoAstrolabeBtn.style.display = 'none';
+        phaseToggleEl.style.display = 'none';
+        returnWorldBtn.style.display = 'inline-block';
+        returnWorldBtn.textContent = lang === 'zh' ? '↓ 落回山谷' : '↓ Return to Valley';
+        discoveryBadgesEl.style.display = 'none';
+        controlHintEl.style.opacity = '1';
+        controlHintEl.textContent = lang === 'zh'
+          ? '左右拖拽星盘或点击轨道星点旋转观测 · 按 Esc 或点右上角落回山谷'
+          : 'Drag horizontally or click orbital nodes to rotate · Press Esc to descend';
+      }
+    }
+
+    function enterPavilion(stationIdx) {
+      discoveredGround.add(stationIdx);
+      updateDiscoveryHUD();
+      closeDrawer();
+      triggerTransition('zoom-in', () => {
+        viewMode = 'PAVILION';
+        pavilionState.stationIdx = stationIdx;
+        pavilionState.px = 240;
+        pavilionState.py = H * 0.78;
+        pavilionState.vx = 0;
+        pavilionState.vy = 0;
+        pavilionState.facing = 1;
+        pavilionState.grounded = true;
+        pavilionState.targetX = null;
+        pavilionState.camX = 240;
+        pavilionState.nearExhibitIdx = 0;
+        pavilionState.scarf = createScarf(240, H * 0.78);
+        syncTopHUDForMode();
+        openDrawer('pavilion', stationIdx, 0);
+      });
+    }
+
+    function enterAstrolabe(starIdx) {
+      discoveredStars.add(starIdx);
+      updateDiscoveryHUD();
+      closeDrawer();
+      triggerTransition('ascend', () => {
+        viewMode = 'ASTROLABE';
+        astrolabeState.starIdx = starIdx;
+        astrolabeState.focusedFragIdx = 0;
+        const firstFrag = CONSTELLATIONS[starIdx][lang].fragments[0];
+        astrolabeState.ringRotation = -firstFrag.angle;
+        astrolabeState.targetRotation = -firstFrag.angle;
+        syncTopHUDForMode();
+        openDrawer('astrolabe', starIdx, 0);
+      });
+    }
+
+    function returnToWorld() {
+      const fromType = viewMode === 'ASTROLABE' ? 'descend' : 'zoom-out';
+      closeDrawer();
+      triggerTransition(fromType, () => {
+        if (viewMode === 'PAVILION') {
+          const stWx = STATIONS[pavilionState.stationIdx].worldX;
+          player.x = stWx;
+          player.y = getSlopeY(stWx);
+          player.vx = 0;
+          player.vy = 0;
+          player.targetX = null;
+          camX = stWx;
+          player.scarf = createScarf(player.x, player.y);
+        }
+        viewMode = 'WORLD';
+        syncTopHUDForMode();
+      });
+    }
+
+    // =========================================================================
+    // 8. UI & SLIM RIGHT-EDGE FROSTED GLASS DRAWER
+    // =========================================================================
+    const drawerEl = document.getElementById('station-drawer');
     const groundLabelEl = document.getElementById('ground-label');
     const groundDotsEl = document.getElementById('ground-dots');
     const starLabelEl = document.getElementById('star-label');
     const starDotsEl = document.getElementById('star-dots');
-    const phaseToggleEl = document.getElementById('phase-toggle');
-    const controlHintEl = document.getElementById('control-hint');
 
     function updateDiscoveryHUD() {
       groundDotsEl.innerHTML = STATIONS.map((_, i) =>
@@ -971,12 +1462,12 @@
         ? `站点 ${discoveredGround.size}/${STATIONS.length}`
         : `STATIONS ${discoveredGround.size}/${STATIONS.length}`;
 
-      starDotsEl.innerHTML = personalStars.map((_, i) =>
+      starDotsEl.innerHTML = CONSTELLATIONS.map((_, i) =>
         `<span class="dot-item ${discoveredStars.has(i) ? 'star-active' : ''}"></span>`
       ).join('');
       starLabelEl.textContent = lang === 'zh'
-        ? `亮星 ${discoveredStars.size}/${personalStars.length}`
-        : `STARS ${discoveredStars.size}/${personalStars.length}`;
+        ? `星盘 ${discoveredStars.size}/${CONSTELLATIONS.length}`
+        : `STARS ${discoveredStars.size}/${CONSTELLATIONS.length}`;
     }
     updateDiscoveryHUD();
 
@@ -988,48 +1479,253 @@
       phaseToggleEl.textContent = `✦ ${lang === 'zh' ? p.zh : p.en}`;
     }
 
-    function selectLandmark(mode, idx) {
+    function buildInteractiveStationHTML(demoType) {
+      if (demoType === 'valuetree') {
+        const items = lang === 'zh'
+          ? [
+              { tab: '叶片 I · 知识翻折卡', body: '翻开瓦楞纸板与白千层树皮夹层，阅读城市植物固碳与生态循环知识卡。' },
+              { tab: '叶片 II · 共创挂签', body: '访客写下环保行动承诺并悬挂于枝干，让公共装置随展期自然生长。' },
+              { tab: '叶片 III · 材质触感', body: '触摸回收瓦楞纸板与天然白千层树皮纹理，感知可持续材料肌理。' }
+            ]
+          : [
+              { tab: 'Leaf I · Fold Card', body: 'Flip open cardboard and paperbark layers to read urban ecology cards.' },
+              { tab: 'Leaf II · Pledge Tag', body: 'Visitors hang sustainability pledges on branches so the tree grows over time.' },
+              { tab: 'Leaf III · Bark Texture', body: 'Compare reclaimed cardboard ribs with natural Melaleuca paperbark.' }
+            ];
+        return `
+          <div class="interactive-box">
+            <span class="interactive-label">${lang === 'zh' ? '三种叶片互动方式' : '3-LEAF INTERACTION'}</span>
+            <div class="tab-row">
+              ${items.map((it, i) => `<button type="button" class="tab-chip ${tabLeafIdx === i ? 'active' : ''}" data-leaf="${i}">${it.tab}</button>`).join('')}
+            </div>
+            <div class="tab-text">${items[tabLeafIdx].body}</div>
+          </div>
+        `;
+      }
+      if (demoType === 'hkonnect') {
+        const steps = lang === 'zh'
+          ? [
+              { tab: '1. 网站估价', body: '在官网选择行李尺寸与内地目的地即时估价（演示数据：28寸行李箱 ≈ ¥185）。' },
+              { tab: '2. 微信预约', body: '1对1 微信客服确认香港宿舍上门时间，协助核对跨境清关物品清单。' },
+              { tab: '3. 上门取件', body: '协调香港本地取件团队按约上门揽收、加固打包与贴单。' },
+              { tab: '4. 内地配送', body: '跨境清关后转内地快递派送到家，累计服务 100+ 港校同学。' }
+            ]
+          : [
+              { tab: '1. Web Quote', body: 'Select luggage size & Mainland city for instant pricing (Demo: 28" ≈ ¥185).' },
+              { tab: '2. WeChat Book', body: '1-on-1 WeChat scheduling for HK dorm pickup and customs checklists.' },
+              { tab: '3. HK Pickup', body: 'Scheduled doorstep pickup across Hong Kong student residences.' },
+              { tab: '4. CN Delivery', body: 'Cross-border clearance and Mainland delivery (100+ students served).' }
+            ];
+        return `
+          <div class="interactive-box">
+            <span class="interactive-label">${lang === 'zh' ? '跨境行李托运链路 (演示)' : '4-STEP LOGISTICS FLOW (DEMO)'}</span>
+            <div class="tab-row">
+              ${steps.map((st, i) => `<button type="button" class="tab-chip ${tabHkIdx === i ? 'active' : ''}" data-hk="${i}">${st.tab}</button>`).join('')}
+            </div>
+            <div class="tab-text">${steps[tabHkIdx].body}</div>
+          </div>
+        `;
+      }
+      if (demoType === 'anker') {
+        const isReg = tabAnkerRole === 'regional';
+        return `
+          <div class="interactive-box">
+            <span class="interactive-label">${lang === 'zh' ? '建店立项角色视图 (演示数据)' : 'STORE APPROVAL ROLE VIEW (DEMO)'}</span>
+            <div class="tab-row">
+              <button type="button" class="tab-chip ${isReg ? 'active' : ''}" data-anker="regional">${lang === 'zh' ? '区域提报人视角' : 'Regional Submitter'}</button>
+              <button type="button" class="tab-chip ${!isReg ? 'active' : ''}" data-anker="hq">${lang === 'zh' ? '总部审批 & AI 评估' : 'HQ Approver & AI'}</button>
+            </div>
+            <div class="tab-text">
+              ${isReg
+                ? (lang === 'zh'
+                    ? '标准化填报模板自动校验铺位面积（演示：115㎡）、租期与商圈人流，提报后同步衔接开店 WBS 进度看板。'
+                    : 'Structured templates validate store area (Demo: 115㎡), lease terms, and footfall, syncing directly into the store-opening WBS board.')
+                : (lang === 'zh'
+                    ? 'AI 铺位评估工具输出综合评分（演示：87/100），联动场景选品工作台、全球零售看板与门店 NPS 周报。'
+                    : 'AI site-evaluation tool outputs a reference score (Demo: 87/100), linking scenario merchandising, global retail dashboards & weekly NPS.')}
+            </div>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    function openDrawer(mode, idx, subIdx = 0) {
+      drawerMode = mode;
+      activeIdx = idx;
+      activeSubIdx = subIdx;
+
+      const kickerEl = document.getElementById('drawer-kicker');
+      const titleEl = document.getElementById('drawer-title');
+      const tagsEl = document.getElementById('drawer-tags');
+      const descEl = document.getElementById('drawer-desc');
+      const portalSlotEl = document.getElementById('drawer-portal-slot');
+      const dynamicEl = document.getElementById('drawer-dynamic');
+      const linksEl = document.getElementById('drawer-links');
+
       if (mode === 'star') {
         discoveredStars.add(idx);
         updateDiscoveryHUD();
-        return;
+        const data = CONSTELLATIONS[idx][lang];
+
+        kickerEl.textContent = data.kicker;
+        kickerEl.classList.add('star-mode');
+        titleEl.textContent = `${data.title} · ${data.subtitle}`;
+        tagsEl.innerHTML = data.tags
+          .map(t => `<span class="drawer-tag star-tag">${t}</span>`)
+          .join('');
+        descEl.textContent = data.desc;
+
+        portalSlotEl.innerHTML = `
+          <button type="button" class="enter-portal-btn star-portal" id="enter-star-portal">
+            <span>✦ ${lang === 'zh' ? '仰望拉升 · 开启星盘观测原型' : 'Ascend · Open Astrolabe Observatory'}</span>
+            <span>↗</span>
+          </button>
+        `;
+        document.getElementById('enter-star-portal').addEventListener('click', () => enterAstrolabe(idx));
+
+        dynamicEl.innerHTML = `
+          <div class="dimension-list">
+            ${data.dimensions.map(d => `
+              <div class="dimension-card star-card">
+                <div class="dimension-label">${d.label}</div>
+                <div class="dimension-value">${d.value}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        linksEl.innerHTML = '';
+      } else if (mode === 'ground') {
+        discoveredGround.add(idx);
+        updateDiscoveryHUD();
+        const data = STATIONS[idx][lang];
+
+        kickerEl.textContent = data.kicker;
+        kickerEl.classList.remove('star-mode');
+        titleEl.textContent = data.title;
+        tagsEl.innerHTML = data.tags
+          .map(t => `<span class="drawer-tag">${t}</span>`)
+          .join('');
+        descEl.textContent = data.desc;
+
+        portalSlotEl.innerHTML = `
+          <button type="button" class="enter-portal-btn ground-portal" id="enter-ground-portal">
+            <span>🏛 ${lang === 'zh' ? '推镜入雾 · 步入横向剪影展厅' : 'Step Inside · Horizontal Silhouette Pavilion'}</span>
+            <span>→</span>
+          </button>
+        `;
+        document.getElementById('enter-ground-portal').addEventListener('click', () => enterPavilion(idx));
+
+        const interactiveHTML = buildInteractiveStationHTML(data.demoType);
+        dynamicEl.innerHTML = interactiveHTML || `
+          <div class="dimension-list">
+            ${(data.dimensions || []).map(d => `
+              <div class="dimension-card">
+                <div class="dimension-label">${d.label}</div>
+                <div class="dimension-value">${d.value}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        linksEl.innerHTML = (data.links || [])
+          .map(l => `<a class="drawer-link" href="${l.url.startsWith('projects.html#') ? projectURL(l.url.split('#')[1]) : l.url}" target="_blank" rel="noopener noreferrer"><span>${l.label}</span></a>`)
+          .join('');
+      } else if (mode === 'pavilion') {
+        const data = STATIONS[idx][lang];
+        const exhibits = data.exhibits || [];
+        const ex = exhibits[subIdx] || exhibits[0];
+
+        kickerEl.textContent = `${data.title} · ${ex.code}`;
+        kickerEl.classList.remove('star-mode');
+        titleEl.textContent = ex.title;
+        tagsEl.innerHTML = `<span class="drawer-tag">${ex.metric}</span>` +
+          data.tags.slice(0, 2).map(t => `<span class="drawer-tag">${t}</span>`).join('');
+        descEl.textContent = ex.summary;
+        portalSlotEl.innerHTML = '';
+
+        const interactiveHTML = buildInteractiveStationHTML(data.demoType);
+        dynamicEl.innerHTML = `
+          ${interactiveHTML}
+          <div class="dimension-list">
+            ${exhibits.map((item, i) => `
+              <div class="dimension-card" style="${i === subIdx ? 'border-color: rgba(255, 212, 150, 0.55);' : ''}">
+                <div class="dimension-label">${item.code} · ${item.title}</div>
+                <div class="dimension-value">${item.metric}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        linksEl.innerHTML = (data.links || [])
+          .map(l => `<a class="drawer-link" href="${l.url.startsWith('projects.html#') ? projectURL(l.url.split('#')[1]) : l.url}" target="_blank" rel="noopener noreferrer"><span>${l.label}</span></a>`)
+          .join('');
+      } else if (mode === 'astrolabe') {
+        const data = CONSTELLATIONS[idx][lang];
+        const frags = data.fragments || [];
+        const fg = frags[subIdx] || frags[0];
+
+        kickerEl.textContent = `${data.title} · ${fg.tag}`;
+        kickerEl.classList.add('star-mode');
+        titleEl.textContent = fg.name;
+        tagsEl.innerHTML = data.tags.map(t => `<span class="drawer-tag star-tag">${t}</span>`).join('');
+        descEl.textContent = fg.detail;
+        portalSlotEl.innerHTML = '';
+
+        dynamicEl.innerHTML = `
+          <div class="dimension-list">
+            ${frags.map((item, i) => `
+              <div class="dimension-card star-card" style="${i === subIdx ? 'border-color: rgba(186, 230, 253, 0.65);' : ''}">
+                <div class="dimension-label">0${i + 1} · ${item.name}</div>
+                <div class="dimension-value">${item.tag}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        linksEl.innerHTML = '';
       }
-      discoveredGround.add(idx);
-      updateDiscoveryHUD();
-      location.assign(projectURL(STATIONS[idx].project));
+
+      drawerEl.classList.add('open');
+      drawerEl.setAttribute('aria-hidden', 'false');
     }
 
-    const guide = document.getElementById('guide');
-    const guideButton = document.getElementById('guide-button');
-    guideButton.onclick = ()=>guide.showModal();
-    function updateLanguage() {
-      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-      document.querySelector('.brand-title').textContent = lang === 'zh' ? 'ANNE’S WORLD · 雾海漫游' : 'ANNE’S WORLD · Sea of Fog';
-      const button=document.getElementById('lang-toggle');
-      button.textContent = lang === 'zh' ? 'EN' : '中文';
-      const names={email:['个人邮箱','Personal email'],schoolEmail:['学校邮箱','CUHK email'],mainland:['内地电话','Mainland phone'],hongkong:['香港电话','Hong Kong phone'],wechat:['微信','WeChat']};
-      guide.querySelectorAll('[data-copy]').forEach(el=>el.textContent=names[el.dataset.copy][lang==='zh'?0:1]);
-      guideButton.textContent = lang === 'zh' ? '关于 / 项目' : 'About / Projects';
-      document.getElementById('guide-intro').textContent = lang === 'zh' ? '我在港中大读地理与资源管理。我和朋友做过学生行李托运，在 Anker 做过开店用的系统和工具，也在学校做活动宣传和空间分析。' : 'I study Geography and Resource Management at CUHK. I co-founded a student luggage service, built tools for opening stores at Anker, and worked on campus publicity and spatial analysis at CUHK.';
-      document.getElementById('guide-links').replaceChildren(...STATIONS.map(st=>{
-        const link=document.createElement('a');
-        link.href=projectURL(st.project);
-        link.textContent=st[lang].title;
-        return link;
-      }));
-      controlHintEl.textContent = lang === 'zh'
-        ? '点击山坡奔跑 · 点亮星星 · 点击建筑查看项目 · A/D 移动 · Space 跳跃'
-        : 'Click slope to run · Light up stars · Select buildings for projects · A/D move · Space jump';
-      updateDiscoveryHUD();
-      lastShownPhaseIdx = -1;
+    function closeDrawer() {
+      drawerMode = null;
+      activeIdx = -1;
+      drawerEl.classList.remove('open');
+      drawerEl.setAttribute('aria-hidden', 'true');
     }
-    updateLanguage();
-    document.getElementById('lang-toggle').onclick=()=>{
-      lang=lang==='zh'?'en':'zh';
-      try {localStorage.setItem('anne-world-language',lang);} catch {}
-      const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url);
-      updateLanguage();
-    };
+
+    document.getElementById('drawer-dynamic').addEventListener('click', (e) => {
+      const chip = e.target.closest('.tab-chip');
+      if (!chip || activeIdx === -1) return;
+      if (chip.dataset.leaf !== undefined) {
+        tabLeafIdx = Number(chip.dataset.leaf);
+        openDrawer(drawerMode, activeIdx, activeSubIdx);
+      } else if (chip.dataset.hk !== undefined) {
+        tabHkIdx = Number(chip.dataset.hk);
+        openDrawer(drawerMode, activeIdx, activeSubIdx);
+      } else if (chip.dataset.anker !== undefined) {
+        tabAnkerRole = chip.dataset.anker;
+        openDrawer(drawerMode, activeIdx, activeSubIdx);
+      }
+    });
+
+    document.getElementById('drawer-close').addEventListener('click', closeDrawer);
+
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+      lang = lang === 'zh' ? 'en' : 'zh';
+      try { localStorage.setItem('anne-world-language', lang); } catch {}
+      syncGuideLanguage();
+      protoPavilionBtn.textContent = lang === 'zh' ? '🏛 横向展厅原型' : '🏛 Pavilion Demo';
+      protoAstrolabeBtn.textContent = lang === 'zh' ? '✦ 星盘观测原型' : '✦ Astrolabe Demo';
+      updateDiscoveryHUD();
+      syncTopHUDForMode();
+      lastShownPhaseIdx = -1;
+      if (drawerMode && activeIdx !== -1) {
+        openDrawer(drawerMode, activeIdx, activeSubIdx);
+      }
+    });
 
     phaseToggleEl.addEventListener('click', () => {
       const nextPhase = (Math.floor(((cycleProgress % 4) + 4) % 4) + 1) % 4;
@@ -1037,32 +1733,65 @@
       lastShownPhaseIdx = -1;
     });
 
+    protoPavilionBtn.addEventListener('click', () => {
+      const targetStation = nearbyGroundIdx !== -1 ? nearbyGroundIdx : 4; // Defaults to Anchor Innovations if not near one
+      enterPavilion(targetStation);
+    });
+
+    protoAstrolabeBtn.addEventListener('click', () => {
+      enterAstrolabe(0); // Opens Libra Astrolabe demo directly
+    });
+
+    returnWorldBtn.addEventListener('click', returnToWorld);
+
     // =========================================================================
-    // 8. INPUT CONTROLS (KEYBOARD, TOUCH, HOVER & CLICK-TO-RUN RIPPLES)
+    // 9. INPUT CONTROLS ACROSS ALL THREE VIEW MODES
     // =========================================================================
     const keys = {};
 
-    function jumpPlayer() {
-      if (player.grounded) {
+    function jumpActiveCharacter() {
+      if (viewMode === 'WORLD' && player.grounded) {
         player.vy = -460;
         player.grounded = false;
+      } else if (viewMode === 'PAVILION' && pavilionState.grounded) {
+        pavilionState.vy = -440;
+        pavilionState.grounded = false;
       }
     }
 
     window.addEventListener('keydown', (e) => {
-      if(guide.open || e.target.closest?.('button,a'))return;
       keys[e.key] = true;
       if (['ArrowLeft', 'ArrowRight', 'a', 'd', 'A', 'D'].includes(e.key)) {
-        player.targetX = null;
-        player.openOnArriveIdx = -1;
-        controlHintEl.style.opacity = '0';
+        if (viewMode === 'WORLD') {
+          player.targetX = null;
+          player.openOnArriveIdx = -1;
+          controlHintEl.style.opacity = '0';
+        } else if (viewMode === 'PAVILION') {
+          pavilionState.targetX = null;
+        } else if (viewMode === 'ASTROLABE') {
+          const dir = (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') ? -1 : 1;
+          astrolabeState.targetRotation += dir * 0.55;
+        }
       }
       if (e.code === 'Space' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
-        e.preventDefault();
-        jumpPlayer();
+        if (viewMode !== 'ASTROLABE') {
+          e.preventDefault();
+          jumpActiveCharacter();
+        }
       }
-      if ((e.key === 'e' || e.key === 'E' || e.key === 'Enter') && nearbyGroundIdx !== -1) {
-        selectLandmark('ground', nearbyGroundIdx);
+      if (e.key === 'e' || e.key === 'E' || e.key === 'Enter') {
+        if (viewMode === 'WORLD' && nearbyGroundIdx !== -1) {
+          enterPavilion(nearbyGroundIdx);
+        } else if (viewMode === 'PAVILION' && pavilionState.nearExhibitIdx !== -1) {
+          openDrawer('pavilion', pavilionState.stationIdx, pavilionState.nearExhibitIdx);
+        }
+      }
+      if (e.key === 'Escape') {
+        if (drawerMode !== null) {
+          closeDrawer();
+        } else if (viewMode !== 'WORLD') {
+          returnToWorld();
+        }
       }
     });
 
@@ -1076,9 +1805,16 @@
         e.preventDefault();
         window.focus();
         keys[virtualKey] = true;
-        player.targetX = null;
-        player.openOnArriveIdx = -1;
-        controlHintEl.style.opacity = '0';
+        if (viewMode === 'WORLD') {
+          player.targetX = null;
+          player.openOnArriveIdx = -1;
+          controlHintEl.style.opacity = '0';
+        } else if (viewMode === 'PAVILION') {
+          pavilionState.targetX = null;
+        } else if (viewMode === 'ASTROLABE') {
+          const dir = virtualKey === 'ArrowLeft' ? -1 : 1;
+          astrolabeState.targetRotation += dir * 0.55;
+        }
       };
       const onUp = () => {
         keys[virtualKey] = false;
@@ -1096,11 +1832,31 @@
     btnJump.addEventListener('mousedown', (e) => {
       e.preventDefault();
       window.focus();
-      jumpPlayer();
+      jumpActiveCharacter();
     });
     btnJump.addEventListener('touchstart', (e) => {
       e.preventDefault();
-      jumpPlayer();
+      jumpActiveCharacter();
+    }, { passive: false });
+
+    // Astrolabe drag & wheel interaction
+    canvas.addEventListener('mousedown', (e) => {
+      if (viewMode === 'ASTROLABE') {
+        astrolabeState.dragging = true;
+        astrolabeState.dragStartX = e.clientX;
+        astrolabeState.dragStartRot = astrolabeState.targetRotation;
+      }
+    });
+
+    window.addEventListener('mouseup', () => {
+      astrolabeState.dragging = false;
+    });
+
+    canvas.addEventListener('wheel', (e) => {
+      if (viewMode === 'ASTROLABE') {
+        e.preventDefault();
+        astrolabeState.targetRotation += e.deltaY * 0.0022;
+      }
     }, { passive: false });
 
     canvas.addEventListener('mousemove', (e) => {
@@ -1108,14 +1864,43 @@
       const mx = e.clientX - rect.left;
       const my = e.clientY - rect.top;
 
-      let foundStar = -1;
-      for (const sBox of starHitBoxes) {
-        if (Math.hypot(mx - sBox.sx, my - sBox.sy) <= sBox.r) {
-          foundStar = sBox.idx;
-          break;
+      if (viewMode === 'ASTROLABE' && astrolabeState.dragging) {
+        const dx = e.clientX - astrolabeState.dragStartX;
+        astrolabeState.targetRotation = astrolabeState.dragStartRot + dx * 0.0065;
+        return;
+      }
+
+      if (viewMode === 'WORLD') {
+        let foundStar = -1;
+        for (const sBox of starHitBoxes) {
+          if (Math.hypot(mx - sBox.sx, my - sBox.sy) <= sBox.r) {
+            foundStar = sBox.idx;
+            break;
+          }
+        }
+        hoveredStarIdx = foundStar;
+      }
+    });
+
+    canvas.addEventListener('dblclick', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const cx = e.clientX - rect.left;
+      const cy = e.clientY - rect.top;
+
+      if (viewMode === 'WORLD') {
+        for (const sBox of starHitBoxes) {
+          if (Math.hypot(cx - sBox.sx, cy - sBox.sy) <= sBox.r) {
+            enterAstrolabe(sBox.idx);
+            return;
+          }
+        }
+        for (const gBox of groundHitBoxes) {
+          if (cx >= gBox.x1 && cx <= gBox.x2 && cy >= gBox.y1 && cy <= gBox.y2) {
+            enterPavilion(gBox.idx);
+            return;
+          }
         }
       }
-      hoveredStarIdx = foundStar;
     });
 
     canvas.addEventListener('click', (e) => {
@@ -1126,40 +1911,62 @@
       const cx = e.clientX - rect.left;
       const cy = e.clientY - rect.top;
 
-      // 1. Check Sky Constellation Stars first
-      for (const sBox of starHitBoxes) {
-        if (Math.hypot(cx - sBox.sx, cy - sBox.sy) <= sBox.r) {
-          selectLandmark('star', sBox.idx);
-          return;
-        }
-      }
-
-      // 2. Check Ground Architectural Landmarks
-      for (const gBox of groundHitBoxes) {
-        if (cx >= gBox.x1 && cx <= gBox.x2 && cy >= gBox.y1 && cy <= gBox.y2) {
-          const delta = shortestWorldDelta(player.x, gBox.instanceWorldX);
-          clickRipples.push({ worldX: wrapWorldX(gBox.instanceWorldX), age: 0 });
-          if (Math.abs(delta) < 125) {
-            selectLandmark('ground', gBox.idx);
-          } else {
-            player.targetX = player.x + delta;
-            player.openOnArriveIdx = gBox.idx;
+      if (viewMode === 'WORLD') {
+        for (const sBox of starHitBoxes) {
+          if (Math.hypot(cx - sBox.sx, cy - sBox.sy) <= sBox.r) {
+            openDrawer('star', sBox.idx);
+            return;
           }
-          return;
+        }
+        for (const gBox of groundHitBoxes) {
+          if (cx >= gBox.x1 && cx <= gBox.x2 && cy >= gBox.y1 && cy <= gBox.y2) {
+            const delta = shortestWorldDelta(player.x, gBox.instanceWorldX);
+            clickRipples.push({ worldX: wrapWorldX(gBox.instanceWorldX), age: 0 });
+            if (Math.abs(delta) < 125) {
+              openDrawer('ground', gBox.idx);
+            } else {
+              player.targetX = player.x + delta;
+              player.openOnArriveIdx = gBox.idx;
+            }
+            return;
+          }
+        }
+        if (drawerMode !== null) {
+          closeDrawer();
+        }
+        const targetWx = cx + camX - W * 0.42;
+        player.targetX = targetWx;
+        player.openOnArriveIdx = -1;
+        clickRipples.push({ worldX: wrapWorldX(targetWx), age: 0 });
+        controlHintEl.style.opacity = '0';
+      } else if (viewMode === 'PAVILION') {
+        for (const pBox of pavilionHitBoxes) {
+          if (cx >= pBox.x1 && cx <= pBox.x2 && cy >= pBox.y1 && cy <= pBox.y2) {
+            if (pBox.type === 'exit') {
+              pavilionState.targetX = 95;
+            } else {
+              pavilionState.targetX = pBox.px;
+              openDrawer('pavilion', pavilionState.stationIdx, pBox.exIdx);
+            }
+            return;
+          }
+        }
+        const clickedPx = Math.max(85, Math.min(pavilionState.length - 120, cx + pavilionState.camX - W * 0.36));
+        pavilionState.targetX = clickedPx;
+      } else if (viewMode === 'ASTROLABE') {
+        for (const aBox of astrolabeHitBoxes) {
+          if (Math.hypot(cx - aBox.sx, cy - aBox.sy) <= aBox.r) {
+            astrolabeState.focusedFragIdx = aBox.fragIdx;
+            astrolabeState.targetRotation = -aBox.baseAngle;
+            openDrawer('astrolabe', astrolabeState.starIdx, aBox.fragIdx);
+            return;
+          }
         }
       }
-
-      // 3. Otherwise run to clicked point on slope
-      const targetWx = cx + camX - W * 0.42;
-      if (cy < getSlopeY(targetWx) - 36) return;
-      player.targetX = targetWx;
-      player.openOnArriveIdx = -1;
-      clickRipples.push({ worldX: wrapWorldX(targetWx), age: 0 });
-      controlHintEl.style.opacity = '0';
     });
 
     // =========================================================================
-    // 9. 2.5D MULTI-LAYER ATMOSPHERIC & CONSTELLATION RENDERERS
+    // 10. MAIN OPEN WORLD RENDERERS ('WORLD')
     // =========================================================================
     function drawSkyCelestialsAndConstellations(t, atm) {
       const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
@@ -1170,7 +1977,6 @@
       ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, W, H);
 
-      // Ambient background starfield (brightens smoothly at Dusk & Night)
       const skyWidth = Math.max(1600, W * 1.65);
       ctx.fillStyle = '#ecf1fa';
       for (const star of fieldStars) {
@@ -1185,7 +1991,6 @@
       }
       ctx.globalAlpha = 1;
 
-      // Sun Disc & Atmospheric Halo (Dawn, Noon, Dusk)
       if (atm.sunAlpha > 0.02) {
         const sunX = W * 0.56;
         const sunY = H * atm.sunY;
@@ -1205,7 +2010,6 @@
         ctx.fill();
       }
 
-      // Crescent Moon (Dusk & Starlight Night)
       if (atm.moonAlpha > 0.02) {
         const moonX = W * 0.74;
         const moonY = H * 0.20;
@@ -1233,37 +2037,34 @@
         ctx.restore();
       }
 
-      // 6 Interactive Astrolabe Constellation Nodes across upper sky parallax layer
       starHitBoxes.length = 0;
       const skyScale = Math.max(0.6, W / 1350);
-      const starVisibility = 0.42 + 0.58 * atm.starAlpha; // Always clickable, brightest at Dusk/Night
+      const starVisibility = 0.44 + 0.56 * atm.starAlpha;
 
-      personalStars.forEach((star, idx) => {
-        // Project each constellation once, using its nearest position on the loop.
-        const sx = W * 0.42 + shortestWorldDelta(camX, star.worldX) * skyScale;
+      CONSTELLATIONS.forEach((star, idx) => {
+        const sx = W * .42 + shortestWorldDelta(camX, star.worldX) * skyScale;
         if (sx < -140 || sx > W + 140) return;
 
         const sy = Math.max(Math.min(77, H * .23), H * star.yRatio) + Math.sin(t * 1.4 + idx * 1.2) * 3.5;
         const isHov = hoveredStarIdx === idx;
+        const isSel = drawerMode === 'star' && activeIdx === idx;
         const isFound = discoveredStars.has(idx);
-        const alpha = isHov || isFound ? 1.0 : starVisibility;
+        const alpha = isHov || isSel ? 1.0 : starVisibility;
 
         ctx.save();
         ctx.translate(sx, sy);
 
-        // Astrolabe outer orbital ring
-        ctx.strokeStyle = isHov
-          ? `rgba(224, 242, 254, ${0.85 * alpha})`
-          : `rgba(186, 230, 253, ${0.28 * alpha})`;
-        ctx.lineWidth = isHov ? 1.3 : 0.9;
+        ctx.strokeStyle = isSel || isHov
+          ? `rgba(224, 242, 254, ${0.88 * alpha})`
+          : `rgba(186, 230, 253, ${0.30 * alpha})`;
+        ctx.lineWidth = isSel || isHov ? 1.3 : 0.9;
         ctx.beginPath();
-        ctx.arc(0, 0, isHov ? 16 : 12, 0, TWO_PI);
+        ctx.arc(0, 0, isHov || isSel ? 16 : 12, 0, TWO_PI);
         ctx.stroke();
 
-        // Soft starlight radial glow
-        const glowR = isHov ? 34 : 22;
+        const glowR = isHov || isSel ? 34 : 22;
         const sGlow = ctx.createRadialGradient(0, 0, 1, 0, 0, glowR);
-        sGlow.addColorStop(0, `rgba(224, 242, 254, ${0.75 * alpha})`);
+        sGlow.addColorStop(0, `rgba(224, 242, 254, ${0.78 * alpha})`);
         sGlow.addColorStop(0.5, `rgba(186, 230, 253, ${0.22 * alpha})`);
         sGlow.addColorStop(1, 'rgba(186, 230, 253, 0)');
         ctx.fillStyle = sGlow;
@@ -1271,8 +2072,7 @@
         ctx.arc(0, 0, glowR, 0, TWO_PI);
         ctx.fill();
 
-        // 4-point star flare
-        const ray = (isHov ? 11 : 7.5) + Math.sin(t * 2.8 + idx) * 1.2;
+        const ray = (isHov || isSel ? 11 : 7.5) + Math.sin(t * 2.8 + idx) * 1.2;
         ctx.strokeStyle = `rgba(255, 252, 244, ${0.95 * alpha})`;
         ctx.lineWidth = 1.4;
         ctx.beginPath();
@@ -1282,20 +2082,28 @@
         ctx.lineTo(0, ray);
         ctx.stroke();
 
-        // Core star dot
         ctx.fillStyle = isFound ? '#ffffff' : '#e0f2fe';
         ctx.beginPath();
-        ctx.arc(0, 0, isHov ? 3.2 : 2.3, 0, TWO_PI);
+        ctx.arc(0, 0, isHov || isSel ? 3.2 : 2.3, 0, TWO_PI);
         ctx.fill();
+
+        const title = star[lang].title;
+        ctx.font = '500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = `rgba(240, 248, 255, ${(isHov || isSel ? 0.98 : 0.74) * alpha})`;
+        ctx.shadowColor = 'rgba(8, 12, 24, 0.85)';
+        ctx.shadowBlur = 8;
+        ctx.fillText(title, 0, -21);
+
+        if (isHov || isSel) {
+          ctx.font = '400 10px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+          ctx.fillStyle = 'rgba(186, 230, 253, 0.92)';
+          ctx.fillText(star[lang].subtitle, 0, 27);
+        }
 
         ctx.restore();
 
-        starHitBoxes.push({
-          idx,
-          sx,
-          sy,
-          r: 28
-        });
+        starHitBoxes.push({ idx, sx, sy, r: 28 });
       });
     }
 
@@ -1743,17 +2551,15 @@
       }
     }
 
-    function updateScarf(dt, t) {
-      const anchorX = player.x - player.facing * 2.5;
-      const anchorY = player.y - 38;
-      player.scarf[0].x = anchorX;
-      player.scarf[0].y = anchorY;
+    function updateScarfGeneric(scarfArr, anchorX, anchorY, facing, dt, t) {
+      scarfArr[0].x = anchorX;
+      scarfArr[0].y = anchorY;
 
-      const windX = -player.facing * 38 + Math.sin(t * 2.4) * 24;
+      const windX = -facing * 38 + Math.sin(t * 2.4) * 24;
       const windY = Math.cos(t * 3.6) * 14 - 5;
 
       for (let i = 1; i < SCARF_NODES; i++) {
-        const node = player.scarf[i];
+        const node = scarfArr[i];
         const vx = (node.x - node.oldX) * 0.86;
         const vy = (node.y - node.oldY) * 0.86;
         node.oldX = node.x;
@@ -1765,11 +2571,11 @@
 
       const segLen = 4.2;
       for (let iter = 0; iter < 3; iter++) {
-        player.scarf[0].x = anchorX;
-        player.scarf[0].y = anchorY;
+        scarfArr[0].x = anchorX;
+        scarfArr[0].y = anchorY;
         for (let i = 1; i < SCARF_NODES; i++) {
-          const prev = player.scarf[i - 1];
-          const curr = player.scarf[i];
+          const prev = scarfArr[i - 1];
+          const curr = scarfArr[i];
           const dx = curr.x - prev.x;
           const dy = curr.y - prev.y;
           const dist = Math.hypot(dx, dy) || 0.001;
@@ -1782,24 +2588,24 @@
       }
     }
 
-    function drawFemaleWanderer(sx, sy, t) {
+    function drawFemaleWandererAt(sx, sy, refCamX, screenOffsetRatio, charState, lean, t) {
       ctx.save();
-      const scarfGrad = ctx.createLinearGradient(sx, sy - 42, sx - player.facing * 78, sy - 20);
+      const scarfGrad = ctx.createLinearGradient(sx, sy - 42, sx - charState.facing * 78, sy - 20);
       scarfGrad.addColorStop(0, '#e86f58');
       scarfGrad.addColorStop(1, '#f4a261');
       ctx.fillStyle = scarfGrad;
 
       ctx.beginPath();
       for (let i = 0; i < SCARF_NODES; i++) {
-        const px = player.scarf[i].x - camX + W * 0.42;
-        const py = player.scarf[i].y;
+        const px = charState.scarf[i].x - refCamX + W * screenOffsetRatio;
+        const py = charState.scarf[i].y;
         const halfW = 3.5 * (1 - i / (SCARF_NODES * 1.2));
         if (i === 0) ctx.moveTo(px, py - halfW);
         else ctx.lineTo(px, py - halfW);
       }
       for (let i = SCARF_NODES - 1; i >= 0; i--) {
-        const px = player.scarf[i].x - camX + W * 0.42;
-        const py = player.scarf[i].y;
+        const px = charState.scarf[i].x - refCamX + W * screenOffsetRatio;
+        const py = charState.scarf[i].y;
         const halfW = 3.5 * (1 - i / (SCARF_NODES * 1.2));
         ctx.lineTo(px, py + halfW);
       }
@@ -1807,15 +2613,14 @@
       ctx.fill();
       ctx.restore();
 
-      const lean = player.grounded ? getSlopeAngle(player.x) * 0.42 : -player.vy * 0.00045 * player.facing;
-      const moving = Math.abs(player.vx) > 8;
-      const stride = moving && player.grounded ? Math.sin(player.stride) : 0;
-      const bob = moving && player.grounded ? Math.abs(Math.cos(player.stride)) * 2.1 : 0;
+      const moving = Math.abs(charState.vx) > 8;
+      const stride = moving && charState.grounded ? Math.sin(charState.stride) : 0;
+      const bob = moving && charState.grounded ? Math.abs(Math.cos(charState.stride)) * 2.1 : 0;
 
       ctx.save();
       ctx.translate(sx, sy - bob);
       ctx.rotate(lean);
-      ctx.scale(player.facing, 1);
+      ctx.scale(charState.facing, 1);
 
       const sil = '#0b101d';
       ctx.fillStyle = sil;
@@ -1897,7 +2702,7 @@
             const prompt = st[lang].prompt;
             ctx.font = '400 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
             const pillW = ctx.measureText(prompt).width + 18;
-            ctx.fillStyle = 'rgba(15, 22, 36, 0.68)';
+            ctx.fillStyle = 'rgba(15, 22, 36, 0.72)';
             ctx.beginPath();
             if (ctx.roundRect) {
               ctx.roundRect(-pillW * 0.5, -46, pillW, 20, 10);
@@ -1905,7 +2710,7 @@
               ctx.rect(-pillW * 0.5, -46, pillW, 20);
             }
             ctx.fill();
-            ctx.strokeStyle = 'rgba(255, 212, 150, 0.44)';
+            ctx.strokeStyle = 'rgba(255, 212, 150, 0.48)';
             ctx.lineWidth = 1;
             ctx.stroke();
 
@@ -1928,8 +2733,508 @@
     }
 
     // =========================================================================
-    // 10. MAIN 60FPS ANIMATION LOOP
+    // 11. PROTOTYPE A: GROUND HORIZONTAL SILHOUETTE PAVILION ('PAVILION')
     // =========================================================================
+    function updateAndRenderPavilion(dt, t) {
+      const st = STATIONS[pavilionState.stationIdx];
+      const stData = st[lang];
+      const floorY = H * 0.78;
+
+      const goLeft = keys['ArrowLeft'] || keys['a'] || keys['A'];
+      const goRight = keys['ArrowRight'] || keys['d'] || keys['D'];
+      const speed = 300;
+
+      if (goLeft) {
+        pavilionState.vx = -speed;
+        pavilionState.facing = -1;
+      } else if (goRight) {
+        pavilionState.vx = speed;
+        pavilionState.facing = 1;
+      } else if (pavilionState.targetX !== null) {
+        const diff = pavilionState.targetX - pavilionState.px;
+        if (Math.abs(diff) > 5) {
+          pavilionState.facing = diff > 0 ? 1 : -1;
+          pavilionState.vx = pavilionState.facing * Math.min(speed, Math.abs(diff) * 5.0);
+        } else {
+          pavilionState.px = pavilionState.targetX;
+          pavilionState.vx = 0;
+          pavilionState.targetX = null;
+        }
+      } else {
+        pavilionState.vx *= 0.82;
+        if (Math.abs(pavilionState.vx) < 4) pavilionState.vx = 0;
+      }
+
+      pavilionState.px = Math.max(70, Math.min(pavilionState.length - 100, pavilionState.px + pavilionState.vx * dt));
+
+      // Walk to far-left daylight archway to exit seamlessly back to valley
+      if (pavilionState.px <= 88 && pavilionState.vx < -40) {
+        returnToWorld();
+        return;
+      }
+
+      if (!pavilionState.grounded) {
+        pavilionState.vy += 1200 * dt;
+        pavilionState.py += pavilionState.vy * dt;
+        if (pavilionState.py >= floorY) {
+          pavilionState.py = floorY;
+          pavilionState.vy = 0;
+          pavilionState.grounded = true;
+        }
+      } else {
+        pavilionState.py = floorY;
+      }
+
+      if (Math.abs(pavilionState.vx) > 12 && pavilionState.grounded) {
+        pavilionState.stride += dt * 13;
+      }
+
+      pavilionState.camX += (pavilionState.px - pavilionState.camX) * Math.min(1, dt * 6.5);
+      updateScarfGeneric(
+        pavilionState.scarf,
+        pavilionState.px - pavilionState.facing * 2.5,
+        pavilionState.py - 38,
+        pavilionState.facing,
+        dt,
+        t
+      );
+
+      // Background Interior Gradient & Atmospheric Beams
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0.0, '#0d1422');
+      bgGrad.addColorStop(0.55, '#162136');
+      bgGrad.addColorStop(1.0, '#090e18');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Distant Architectural Ribbing (Parallax)
+      const ac = st.accent;
+      ctx.strokeStyle = rgbStr(ac, 0.08);
+      ctx.lineWidth = 1.5;
+      for (let i = 0; i < 14; i++) {
+        const ribX = ((i * 190 - pavilionState.camX * 0.45) % (W + 300) + (W + 300)) % (W + 300) - 150;
+        ctx.beginPath();
+        ctx.moveTo(ribX, H * 0.12);
+        ctx.lineTo(ribX, floorY);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(ribX + 95, H * 0.24, 95, Math.PI, 0);
+        ctx.stroke();
+      }
+
+      // Motif-specific subtle background geometry
+      if (st.motif === 'gis') {
+        ctx.strokeStyle = rgbStr(ac, 0.12);
+        ctx.lineWidth = 1;
+        for (let c = 0; c < 5; c++) {
+          ctx.beginPath();
+          ctx.ellipse(W * 0.55 - pavilionState.camX * 0.12, H * 0.44, 140 + c * 65, 42 + c * 18, -0.08, 0, TWO_PI);
+          ctx.stroke();
+        }
+      } else if (st.motif === 'forest') {
+        for (let b = 0; b < 4; b++) {
+          const bx = W * (0.28 + b * 0.18) - pavilionState.camX * 0.18;
+          const beam = ctx.createLinearGradient(bx, 0, bx + 60, floorY);
+          beam.addColorStop(0, rgbStr(ac, 0.14));
+          beam.addColorStop(1, rgbStr(ac, 0));
+          ctx.fillStyle = beam;
+          ctx.beginPath();
+          ctx.moveTo(bx - 18, 0);
+          ctx.lineTo(bx + 26, 0);
+          ctx.lineTo(bx + 110, floorY);
+          ctx.lineTo(bx + 20, floorY);
+          ctx.closePath();
+          ctx.fill();
+        }
+      }
+
+      pavilionHitBoxes.length = 0;
+
+      // Far-Left Daylight Exit Archway
+      const exitSx = 95 - pavilionState.camX + W * 0.36;
+      if (exitSx > -160 && exitSx < W + 160) {
+        const portalGlow = ctx.createRadialGradient(exitSx, floorY - 70, 6, exitSx, floorY - 70, 120);
+        portalGlow.addColorStop(0, 'rgba(255, 224, 174, 0.42)');
+        portalGlow.addColorStop(1, 'rgba(255, 224, 174, 0)');
+        ctx.fillStyle = portalGlow;
+        ctx.beginPath();
+        ctx.arc(exitSx, floorY - 70, 120, 0, TWO_PI);
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(255, 232, 198, 0.22)';
+        ctx.beginPath();
+        ctx.moveTo(exitSx - 28, floorY);
+        ctx.lineTo(exitSx - 28, floorY - 95);
+        ctx.arc(exitSx, floorY - 95, 28, Math.PI, 0);
+        ctx.lineTo(exitSx + 28, floorY);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(255, 224, 174, 0.65)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.font = '500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#ffe4b8';
+        ctx.fillText(lang === 'zh' ? '← 雾海出口' : '← Valley Exit', exitSx, floorY - 134);
+
+        pavilionHitBoxes.push({
+          type: 'exit',
+          px: 95,
+          x1: exitSx - 38,
+          x2: exitSx + 38,
+          y1: floorY - 140,
+          y2: floorY + 10
+        });
+      }
+
+      // Exhibition Pedestals along the Pavilion Corridor
+      const exhibits = stData.exhibits || [];
+      let closestExIdx = -1;
+      let closestDist = 140;
+
+      exhibits.forEach((ex, i) => {
+        const exPx = 480 + i * 380;
+        const dist = Math.abs(pavilionState.px - exPx);
+        if (dist < closestDist) {
+          closestDist = dist;
+          closestExIdx = i;
+        }
+      });
+
+      if (closestExIdx !== -1 && closestExIdx !== pavilionState.nearExhibitIdx) {
+        pavilionState.nearExhibitIdx = closestExIdx;
+        openDrawer('pavilion', pavilionState.stationIdx, closestExIdx);
+      } else if (closestExIdx === -1) {
+        pavilionState.nearExhibitIdx = -1;
+      }
+
+      exhibits.forEach((ex, i) => {
+        const exPx = 480 + i * 380;
+        const sx = exPx - pavilionState.camX + W * 0.36;
+        if (sx < -220 || sx > W + 220) return;
+
+        const isNear = pavilionState.nearExhibitIdx === i;
+
+        // Soft Overhead Spotlight Cone
+        const cone = ctx.createLinearGradient(sx, H * 0.14, sx, floorY);
+        cone.addColorStop(0, rgbStr(ac, isNear ? 0.28 : 0.10));
+        cone.addColorStop(1, rgbStr(ac, 0));
+        ctx.fillStyle = cone;
+        ctx.beginPath();
+        ctx.moveTo(sx - 12, H * 0.14);
+        ctx.lineTo(sx + 12, H * 0.14);
+        ctx.lineTo(sx + 92, floorY);
+        ctx.lineTo(sx - 92, floorY);
+        ctx.closePath();
+        ctx.fill();
+
+        // Architectural Silhouette Plinth
+        ctx.fillStyle = '#090e19';
+        ctx.fillRect(sx - 24, floorY - 54, 48, 54);
+        ctx.fillRect(sx - 32, floorY - 60, 64, 6);
+
+        // Floating Holographic / Frosted Display Frame above Pedestal
+        const frameW = 210;
+        const frameH = 112;
+        const frameX = sx - frameW * 0.5;
+        const frameY = floorY - 210 + Math.sin(t * 2 + i) * 3;
+
+        ctx.fillStyle = isNear ? 'rgba(18, 28, 46, 0.84)' : 'rgba(14, 21, 36, 0.58)';
+        ctx.strokeStyle = isNear ? rgbStr(ac, 0.85) : rgbStr(ac, 0.32);
+        ctx.lineWidth = isNear ? 1.5 : 1;
+        ctx.beginPath();
+        if (ctx.roundRect) {
+          ctx.roundRect(frameX, frameY, frameW, frameH, 12);
+        } else {
+          ctx.rect(frameX, frameY, frameW, frameH);
+        }
+        ctx.fill();
+        ctx.stroke();
+
+        // Exhibit Typography inside Frame
+        ctx.textAlign = 'left';
+        ctx.font = '600 9.5px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillStyle = rgbStr(ac, 0.95);
+        ctx.fillText(ex.code, frameX + 14, frameY + 20);
+
+        ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+        ctx.fillStyle = '#fffaf2';
+        const shortTitle = ex.title.length > 18 ? ex.title.slice(0, 18) + '…' : ex.title;
+        ctx.fillText(shortTitle, frameX + 14, frameY + 40);
+
+        ctx.font = '400 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+        ctx.fillStyle = 'rgba(240, 235, 226, 0.82)';
+        const line1 = ex.summary.slice(0, 20);
+        const line2 = ex.summary.slice(20, 40) + (ex.summary.length > 40 ? '…' : '');
+        ctx.fillText(line1, frameX + 14, frameY + 62);
+        ctx.fillText(line2, frameX + 14, frameY + 78);
+
+        ctx.font = '500 10px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+        ctx.fillStyle = rgbStr(ac, 0.92);
+        ctx.fillText(`✦ ${ex.metric}`, frameX + 14, frameY + 98);
+
+        pavilionHitBoxes.push({
+          type: 'exhibit',
+          exIdx: i,
+          px: exPx,
+          x1: frameX,
+          x2: frameX + frameW,
+          y1: frameY,
+          y2: floorY
+        });
+      });
+
+      // Pavilion Floor & Subtle Horizon Rim
+      ctx.fillStyle = '#070b14';
+      ctx.fillRect(0, floorY, W, H - floorY);
+      ctx.strokeStyle = rgbStr(ac, 0.45);
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(0, floorY);
+      ctx.lineTo(W, floorY);
+      ctx.stroke();
+
+      // Female Wanderer inside the Pavilion
+      const charScreenX = pavilionState.px - pavilionState.camX + W * 0.36;
+      const lean = pavilionState.grounded ? 0 : -pavilionState.vy * 0.00045 * pavilionState.facing;
+      drawFemaleWandererAt(charScreenX, pavilionState.py, pavilionState.camX, 0.36, pavilionState, lean, t);
+    }
+
+    // =========================================================================
+    // 12. PROTOTYPE B: CELESTIAL ASTROLABE OBSERVATORY ('ASTROLABE')
+    // =========================================================================
+    function updateAndRenderAstrolabe(dt, t) {
+      const star = CONSTELLATIONS[astrolabeState.starIdx];
+      const starData = star[lang];
+      const frags = starData.fragments || [];
+
+      // Smooth spring rotation
+      astrolabeState.ringRotation += (astrolabeState.targetRotation - astrolabeState.ringRotation) * Math.min(1, dt * 8.5);
+
+      // Deep Celestial Observatory Background
+      const domeGrad = ctx.createRadialGradient(W * 0.42, H * 0.5, 20, W * 0.42, H * 0.5, Math.max(W, H) * 0.75);
+      domeGrad.addColorStop(0.0, '#16243d');
+      domeGrad.addColorStop(0.55, '#0c1424');
+      domeGrad.addColorStop(1.0, '#060a14');
+      ctx.fillStyle = domeGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Faint Background Starfield
+      ctx.fillStyle = '#f8fafc';
+      for (let i = 0; i < 85; i++) {
+        const sx = (i * 293) % W;
+        const sy = (i * 157) % H;
+        const twinkle = 0.2 + 0.8 * (0.5 + 0.5 * Math.sin(t * 1.9 + i));
+        ctx.globalAlpha = twinkle * 0.45;
+        ctx.beginPath();
+        ctx.arc(sx, sy, i % 6 === 0 ? 1.5 : 0.9, 0, TWO_PI);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      const cx = W < 700 ? W * 0.5 : W * 0.38;
+      const cy = W < 700 ? H * 0.38 : H * 0.51;
+      const baseR = Math.min(W, H) * (W < 700 ? 0.25 : 0.32);
+      const r1 = baseR * 0.62;
+      const r2 = baseR * 0.96;
+
+      // Outer Astrolabe Ecliptic Degree Ring
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      ctx.strokeStyle = 'rgba(186, 230, 253, 0.22)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(0, 0, r2 + 24, 0, TWO_PI);
+      ctx.stroke();
+
+      // Degree ticks
+      for (let deg = 0; deg < 72; deg++) {
+        const a = (deg / 72) * TWO_PI + astrolabeState.ringRotation * 0.25;
+        const inner = deg % 6 === 0 ? r2 + 14 : r2 + 19;
+        const outer = r2 + 24;
+        ctx.strokeStyle = deg % 6 === 0 ? 'rgba(255, 224, 174, 0.55)' : 'rgba(186, 230, 253, 0.22)';
+        ctx.lineWidth = deg % 6 === 0 ? 1.3 : 0.8;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * inner, Math.sin(a) * inner);
+        ctx.lineTo(Math.cos(a) * outer, Math.sin(a) * outer);
+        ctx.stroke();
+      }
+
+      // Concentric Orbital Rings 1 & 2
+      [r1, r2].forEach((rad, idx) => {
+        ctx.strokeStyle = idx === 0 ? 'rgba(186, 230, 253, 0.34)' : 'rgba(255, 216, 162, 0.28)';
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([4, 6]);
+        ctx.beginPath();
+        ctx.arc(0, 0, rad, 0, TWO_PI);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      });
+
+      // Top Observation Reticle (Focus Alignment Pointer at -PI/2)
+      const retY = -(r2 + 24);
+      ctx.strokeStyle = '#ffd496';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(0, retY - 12);
+      ctx.lineTo(0, retY + 14);
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffd496';
+      ctx.beginPath();
+      ctx.moveTo(0, retY + 16);
+      ctx.lineTo(-5, retY + 8);
+      ctx.lineTo(5, retY + 8);
+      ctx.closePath();
+      ctx.fill();
+
+      // Central Primary Star & Constellation Title
+      const coreGlow = ctx.createRadialGradient(0, 0, 4, 0, 0, 56);
+      coreGlow.addColorStop(0, 'rgba(224, 242, 254, 0.65)');
+      coreGlow.addColorStop(0.5, 'rgba(186, 230, 253, 0.16)');
+      coreGlow.addColorStop(1, 'rgba(186, 230, 253, 0)');
+      ctx.fillStyle = coreGlow;
+      ctx.beginPath();
+      ctx.arc(0, 0, 56, 0, TWO_PI);
+      ctx.fill();
+
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(-16, 0);
+      ctx.lineTo(16, 0);
+      ctx.moveTo(0, -16);
+      ctx.lineTo(0, 16);
+      ctx.stroke();
+
+      ctx.font = '600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#f0f9ff';
+      ctx.fillText(starData.title, 0, 32);
+
+      ctx.font = '400 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+      ctx.fillStyle = 'rgba(186, 230, 253, 0.82)';
+      ctx.fillText(starData.subtitle, 0, 48);
+
+      // Compute Fragment Node Positions & Auto-Focus Nearest to Top Reticle (-PI/2)
+      astrolabeHitBoxes.length = 0;
+      const nodeCoords = [];
+      let bestFragIdx = 0;
+      let bestAngleDiff = Infinity;
+
+      frags.forEach((fg, i) => {
+        const rad = fg.ring === 1 ? r1 : r2;
+        const theta = -Math.PI * 0.5 + fg.angle + astrolabeState.ringRotation;
+        const nx = Math.cos(theta) * rad;
+        const ny = Math.sin(theta) * rad;
+        nodeCoords.push({ nx, ny, fg, i });
+
+        // Angular distance to top reticle (-PI/2)
+        let diff = ((theta + Math.PI * 0.5 + Math.PI) % TWO_PI) - Math.PI;
+        if (diff < -Math.PI) diff += TWO_PI;
+        if (Math.abs(diff) < bestAngleDiff) {
+          bestAngleDiff = Math.abs(diff);
+          bestFragIdx = i;
+        }
+      });
+
+      if (bestFragIdx !== astrolabeState.focusedFragIdx) {
+        astrolabeState.focusedFragIdx = bestFragIdx;
+        openDrawer('astrolabe', astrolabeState.starIdx, bestFragIdx);
+      }
+
+      // Draw Constellation Lines connecting fragments
+      ctx.strokeStyle = 'rgba(186, 230, 253, 0.28)';
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      nodeCoords.forEach((nc, idx) => {
+        if (idx === 0) ctx.moveTo(nc.nx, nc.ny);
+        else ctx.lineTo(nc.nx, nc.ny);
+      });
+      if (nodeCoords.length > 2) ctx.closePath();
+      ctx.stroke();
+
+      // Draw Interactive Orbital Fragment Nodes
+      nodeCoords.forEach(({ nx, ny, fg, i }) => {
+        const isFocused = astrolabeState.focusedFragIdx === i;
+
+        const nGlow = ctx.createRadialGradient(nx, ny, 2, nx, ny, isFocused ? 28 : 18);
+        nGlow.addColorStop(0, isFocused ? 'rgba(255, 224, 174, 0.85)' : 'rgba(186, 230, 253, 0.65)');
+        nGlow.addColorStop(1, 'rgba(186, 230, 253, 0)');
+        ctx.fillStyle = nGlow;
+        ctx.beginPath();
+        ctx.arc(nx, ny, isFocused ? 28 : 18, 0, TWO_PI);
+        ctx.fill();
+
+        if (isFocused) {
+          ctx.strokeStyle = '#ffd496';
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.arc(nx, ny, 14, 0, TWO_PI);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = isFocused ? '#ffd496' : '#e0f2fe';
+        ctx.beginPath();
+        ctx.arc(nx, ny, isFocused ? 5.2 : 3.8, 0, TWO_PI);
+        ctx.fill();
+
+        ctx.font = isFocused
+          ? '600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif'
+          : '400 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = isFocused ? '#fffaf0' : 'rgba(224, 242, 254, 0.82)';
+        ctx.fillText(fg.name, nx, ny - 16);
+
+        astrolabeHitBoxes.push({
+          fragIdx: i,
+          baseAngle: fg.angle,
+          sx: cx + nx,
+          sy: cy + ny,
+          r: 26
+        });
+      });
+
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // 13. TRANSITION VEIL OVERLAY & MAIN 60FPS ANIMATION LOOP
+    // =========================================================================
+    function updateAndDrawTransition(dt) {
+      if (!transition.active) return;
+
+      transition.progress += dt / transition.duration;
+      if (transition.progress >= 0.5 && !transition.swapped) {
+        transition.swapped = true;
+        if (transition.onMidpoint) transition.onMidpoint();
+      }
+      if (transition.progress >= 1) {
+        transition.active = false;
+        transition.progress = 0;
+        return;
+      }
+
+      // Bell-curve mist/starlight veil opacity peaking at midpoint (0.5)
+      const alpha = Math.sin(transition.progress * Math.PI);
+      const isSky = transition.type === 'ascend' || transition.type === 'descend';
+
+      const veilGrad = ctx.createRadialGradient(W * 0.5, H * 0.5, 20, W * 0.5, H * 0.5, Math.max(W, H) * 0.8);
+      if (isSky) {
+        veilGrad.addColorStop(0, `rgba(18, 30, 52, ${alpha * 0.96})`);
+        veilGrad.addColorStop(1, `rgba(8, 13, 24, ${alpha})`);
+      } else {
+        veilGrad.addColorStop(0, `rgba(235, 198, 158, ${alpha * 0.92})`);
+        veilGrad.addColorStop(1, `rgba(22, 32, 48, ${alpha * 0.98})`);
+      }
+      ctx.fillStyle = veilGrad;
+      ctx.fillRect(0, 0, W, H);
+    }
+
     let prevTime = performance.now();
 
     function tick(now) {
@@ -1937,109 +3242,145 @@
       prevTime = now;
       const t = now * 0.001;
 
-      const goLeft = keys['ArrowLeft'] || keys['a'] || keys['A'];
-      const goRight = keys['ArrowRight'] || keys['d'] || keys['D'];
-      const runSpeed = 315;
+      if (viewMode === 'WORLD') {
+        const goLeft = keys['ArrowLeft'] || keys['a'] || keys['A'];
+        const goRight = keys['ArrowRight'] || keys['d'] || keys['D'];
+        const runSpeed = 315;
 
-      if (goLeft) {
-        player.vx = -runSpeed;
-        player.facing = -1;
-      } else if (goRight) {
-        player.vx = runSpeed;
-        player.facing = 1;
-      } else if (player.targetX !== null) {
-        const diff = player.targetX - player.x;
-        if (Math.abs(diff) > 6) {
-          player.facing = diff > 0 ? 1 : -1;
-          player.vx = player.facing * Math.min(runSpeed, Math.abs(diff) * 5.2);
+        if (goLeft) {
+          player.vx = -runSpeed;
+          player.facing = -1;
+        } else if (goRight) {
+          player.vx = runSpeed;
+          player.facing = 1;
+        } else if (player.targetX !== null) {
+          const diff = player.targetX - player.x;
+          if (Math.abs(diff) > 6) {
+            player.facing = diff > 0 ? 1 : -1;
+            player.vx = player.facing * Math.min(runSpeed, Math.abs(diff) * 5.2);
+          } else {
+            player.x = player.targetX;
+            player.vx = 0;
+            player.targetX = null;
+            if (player.openOnArriveIdx !== -1) {
+              const arriveIdx = player.openOnArriveIdx;
+              player.openOnArriveIdx = -1;
+              openDrawer('ground', arriveIdx);
+            }
+          }
         } else {
-          player.x = player.targetX;
-          player.vx = 0;
-          player.targetX = null;
-          if (player.openOnArriveIdx !== -1) {
-            const arriveIdx = player.openOnArriveIdx;
-            player.openOnArriveIdx = -1;
-            selectLandmark('ground', arriveIdx);
+          player.vx *= 0.82;
+          if (Math.abs(player.vx) < 4) player.vx = 0;
+        }
+
+        const stepDx = player.vx * dt;
+        player.x += stepDx;
+
+        // Smooth continuous 4-phase Dawn -> Noon -> Dusk -> Night progression
+        cycleProgress = (cycleProgress + Math.abs(stepDx) / 2200 + dt * 0.012) % 4;
+        const atm = getBlendedAtmosphere(cycleProgress);
+        updatePhaseButton(atm.dominantIdx);
+
+        // Zero-snap coordinate wrapping across 0 / WORLD_LEN
+        if (player.x >= WORLD_LEN || player.x < 0) {
+          const shift = -Math.floor(player.x / WORLD_LEN) * WORLD_LEN;
+          player.x += shift;
+          camX += shift;
+          if (player.targetX !== null) player.targetX += shift;
+          for (let i = 0; i < SCARF_NODES; i++) {
+            player.scarf[i].x += shift;
+            player.scarf[i].oldX += shift;
           }
         }
-      } else {
-        player.vx *= 0.82;
-        if (Math.abs(player.vx) < 4) player.vx = 0;
-      }
 
-      const stepDx = player.vx * dt;
-      player.x += stepDx;
-
-      // Advance Dawn -> Noon -> Dusk -> Night cycle smoothly via distance walked + slow time drift
-      cycleProgress = (cycleProgress + Math.abs(stepDx) / 2200 + dt * 0.012) % 4;
-      const atm = getBlendedAtmosphere(cycleProgress);
-      updatePhaseButton(atm.dominantIdx);
-
-      // Zero-snap coordinate wrapping across 0 / WORLD_LEN
-      if (player.x >= WORLD_LEN || player.x < 0) {
-        const shift = -Math.floor(player.x / WORLD_LEN) * WORLD_LEN;
-        player.x += shift;
-        camX += shift;
-        if (player.targetX !== null) player.targetX += shift;
-        for (let i = 0; i < SCARF_NODES; i++) {
-          player.scarf[i].x += shift;
-          player.scarf[i].oldX += shift;
-        }
-      }
-
-      // Vertical jump & slope following
-      const groundY = getSlopeY(player.x);
-      if (!player.grounded) {
-        player.vy += 1200 * dt;
-        player.y += player.vy * dt;
-        if (player.y >= groundY) {
+        const groundY = getSlopeY(player.x);
+        if (!player.grounded) {
+          player.vy += 1200 * dt;
+          player.y += player.vy * dt;
+          if (player.y >= groundY) {
+            player.y = groundY;
+            player.vy = 0;
+            player.grounded = true;
+          }
+        } else {
           player.y = groundY;
-          player.vy = 0;
-          player.grounded = true;
         }
-      } else {
-        player.y = groundY;
-      }
 
-      if (Math.abs(player.vx) > 12 && player.grounded) {
-        player.stride += dt * 13;
-      }
-
-      camX += (player.x - camX) * Math.min(1, dt * 6.5);
-
-      let closestIdx = -1;
-      let closestDist = 115;
-      STATIONS.forEach((st, idx) => {
-        const d = Math.abs(shortestWorldDelta(player.x, st.worldX));
-        if (d < closestDist) {
-          closestDist = d;
-          closestIdx = idx;
+        if (Math.abs(player.vx) > 12 && player.grounded) {
+          player.stride += dt * 13;
         }
-      });
-      nearbyGroundIdx = closestIdx;
-      if (nearbyGroundIdx !== -1 && !discoveredGround.has(nearbyGroundIdx)) {
-        discoveredGround.add(nearbyGroundIdx);
-        updateDiscoveryHUD();
+
+        camX += (player.x - camX) * Math.min(1, dt * 6.5);
+
+        let closestIdx = -1;
+        let closestDist = 115;
+        STATIONS.forEach((st, idx) => {
+          const d = Math.abs(shortestWorldDelta(player.x, st.worldX));
+          if (d < closestDist) {
+            closestDist = d;
+            closestIdx = idx;
+          }
+        });
+        nearbyGroundIdx = closestIdx;
+        if (nearbyGroundIdx !== -1 && !discoveredGround.has(nearbyGroundIdx)) {
+          discoveredGround.add(nearbyGroundIdx);
+          updateDiscoveryHUD();
+        }
+
+        for (let i = 0; i < clickRipples.length; i++) {
+          clickRipples[i].age += dt;
+        }
+        updateScarfGeneric(
+          player.scarf,
+          player.x - player.facing * 2.5,
+          player.y - 38,
+          player.facing,
+          dt,
+          t
+        );
+
+        drawSkyCelestialsAndConstellations(t, atm);
+        drawParallaxRidges(atm);
+        drawBirdsMistAndSpores(t, atm);
+        drawForegroundMeadow(t, atm);
+        drawClickRipples();
+        drawStationsAndLabels(t);
+
+        const playerScreenX = player.x - camX + W * 0.42;
+        const lean = player.grounded
+          ? getSlopeAngle(player.x) * 0.42
+          : -player.vy * 0.00045 * player.facing;
+        drawFemaleWandererAt(playerScreenX, player.y, camX, 0.42, player, lean, t);
+      } else if (viewMode === 'PAVILION') {
+        updateAndRenderPavilion(dt, t);
+      } else if (viewMode === 'ASTROLABE') {
+        updateAndRenderAstrolabe(dt, t);
       }
 
-      for (let i = 0; i < clickRipples.length; i++) {
-        clickRipples[i].age += dt;
-      }
-      updateScarf(dt, t);
-
-      drawSkyCelestialsAndConstellations(t, atm);
-      drawParallaxRidges(atm);
-      drawBirdsMistAndSpores(t, atm);
-      drawForegroundMeadow(t, atm);
-      drawClickRipples();
-      drawStationsAndLabels(t);
-
-      const playerScreenX = player.x - camX + W * 0.42;
-      drawFemaleWanderer(playerScreenX, player.y, t);
-
+      updateAndDrawTransition(dt);
       requestAnimationFrame(tick);
     }
 
+    const guide = document.getElementById('guide');
+    const guideButton = document.getElementById('guide-button');
+    guideButton.onclick = ()=>guide.showModal();
+    function syncGuideLanguage() {
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      const button=document.getElementById('lang-toggle');
+      button.textContent = lang === 'zh' ? 'EN' : '中文';
+      const names={email:['个人邮箱','Personal email'],schoolEmail:['学校邮箱','CUHK email'],mainland:['内地电话','Mainland phone'],hongkong:['香港电话','Hong Kong phone'],wechat:['微信','WeChat']};
+      guide.querySelectorAll('[data-copy]').forEach(el=>el.textContent=names[el.dataset.copy][lang==='zh'?0:1]);
+      guideButton.textContent = lang === 'zh' ? '关于 / 项目' : 'About / Projects';
+      document.getElementById('guide-intro').textContent = lang === 'zh' ? '我在港中大读地理与资源管理。我和朋友做过学生行李托运，在 Anker 做过开店用的系统和工具，也在学校做活动宣传和空间分析。' : 'I study Geography and Resource Management at CUHK. I co-founded a student luggage service, built tools for opening stores at Anker, and worked on campus publicity and spatial analysis at CUHK.';
+      document.getElementById('guide-links').replaceChildren(...STATIONS.map(st=>{
+        const link=document.createElement('a');
+        link.href=projectURL(st.project);
+        link.textContent=st[lang].title;
+        return link;
+      }));
+    }
+    syncGuideLanguage();
+    syncTopHUDForMode();
     requestAnimationFrame(tick);
   </script>
 </body>
