@@ -489,7 +489,7 @@
     #guide-profile strong{color:#ffe1ac}
     #guide dl+ a{font-size:14px}
   #exhibit-reader{width:min(1140px,96vw);border-color:#927a59;border-radius:5px;box-shadow:0 24px 120px #040912bb}#exhibit-reader::backdrop{background:#07101bc9;backdrop-filter:blur(5px)}#exhibit-reader>header{height:84px;padding:0 clamp(18px,4vw,48px);background:linear-gradient(110deg,#37404a,#152132 68%);border-bottom:1px solid #aa977155}.reader-heading{display:grid;gap:4px}.reader-heading small{font-size:11px;letter-spacing:.15em;color:#e1c49a}.reader-heading strong{font:500 clamp(18px,3vw,27px) Georgia,"Songti SC",serif}#exhibit-frame{height:calc(100% - 84px)}@media(max-width:660px){#exhibit-reader{width:100vw;height:96dvh;max-width:100vw;max-height:96dvh}}
-#exhibit-reader>header{height:46px;background:#16212e;border:0}#exhibit-frame{height:calc(100% - 46px)}#exhibit-title{display:none}#exhibit-reader{background:#16212e}#exhibit-reader .reader-heading small{color:#e0c8a3}</style>
+#exhibit-reader>header{height:46px;background:#16212e;border:0}#exhibit-frame{height:calc(100% - 46px)}#exhibit-title{display:none}#exhibit-reader{background:#16212e}#exhibit-reader .reader-heading small{color:#e0c8a3}#exhibit-reader{width:100vw;height:100dvh;max-width:none;max-height:none;background:transparent;border:0;box-shadow:none;border-radius:0}#exhibit-reader>header{display:none}#exhibit-frame{height:100%}</style>
 </head>
 <body>
   <canvas id="world-canvas" tabindex="0"></canvas>
@@ -1373,7 +1373,7 @@
       document.getElementById('exhibit-title').textContent = title;
       document.getElementById('reader-label').textContent = lang === 'zh' ? '雾海展厅  /  项目阅读角' : 'SEA OF FOG  /  READING ROOM';
       exhibitFrame.title = title;
-      exhibitFrame.src = 'projects.html?embed=1&edition=reading-room&lang=' + lang + '#' + station.project;
+      exhibitFrame.src = 'specimens.html?lang=' + lang + '#' + station.project;
       exhibitReader.showModal();
     }
     exhibitButton.onclick = () => showExhibitContent(pavilionState.stationIdx);
@@ -3423,7 +3423,8 @@
 
     const guide = document.getElementById('guide');
     const guideButton = document.getElementById('guide-button');
-    guideButton.onclick = ()=>guide.showModal();
+    guideButton.onclick = () => {exhibitFrame.title = lang==='zh'?'关于我':'About Anne';exhibitFrame.src='specimens.html?lang='+lang+'#about';exhibitReader.showModal();};
+    window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===exhibitFrame.contentWindow&&e.data==='close-fog-exhibit'&&exhibitReader.open)exhibitReader.close()});
     function syncGuideLanguage() {
       document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
       const button=document.getElementById('lang-toggle');
