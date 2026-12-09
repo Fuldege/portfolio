@@ -29,9 +29,39 @@ main.wrap{max-width:1180px;padding:clamp(20px,4vw,54px)}
 .exhibit-page>:first-child{margin-top:0}.detail>div:empty{display:none}.exhibit-page p{line-height:1.85}
 .reading-steps{grid-column:2;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #83909855;padding:18px 0}.reading-steps button{border-radius:3px}.reading-steps button:disabled{visibility:hidden}
 @media(max-width:660px){.detail{display:block}.exhibit-tabs{position:static;display:flex;overflow-x:auto;border-left:0;margin-bottom:20px}.exhibit-tabs button{flex:none;max-width:75vw;border-bottom:1px solid #566171}.exhibit-tabs button::before{left:5px}.exhibit-page{padding:16px 0}.reading-steps{margin-top:16px}}
+
+/* Window bay, brass pendant and desk seen from the gallery. */
+body{background:#111c2a}
+main.wrap{max-width:1080px;padding:0 clamp(14px,4vw,50px) 40px;position:relative;isolation:isolate}
+.window-bay{height:clamp(138px,23vh,210px);position:relative;overflow:hidden;z-index:-1;background:linear-gradient(#17263b,#526575 76%,#a5a99f);border-bottom:7px solid #3a302d}
+.window-bay:before,.window-bay:after{content:"";position:absolute;inset:0;background:#5d6c74;clip-path:polygon(0 69%,8% 61%,14% 66%,26% 38%,33% 55%,38% 50%,52% 77%,69% 43%,77% 59%,89% 30%,100% 58%,100% 100%,0 100%)}
+.window-bay:after{transform:translateY(20%) scaleX(-1);background:linear-gradient(#364657,#75818a)}
+.window-frame{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 58% 90%,#dae1d85c,transparent 45%);box-shadow:inset 0 15px 55px #0b15247a}
+.window-frame:before,.window-frame:after{content:"";position:absolute;width:34%;height:200%;top:-5%;border:7px solid #172231;border-radius:50% 50% 0 0;box-shadow:0 0 0 1px #78808855}
+.window-frame:before{left:2%}.window-frame:after{right:5%}
+.desk-light{position:absolute;top:0;left:22%;width:2px;height:32%;background:#ad9674;z-index:2}
+.desk-light:before{content:"";position:absolute;left:-34px;bottom:-15px;width:70px;height:25px;background:linear-gradient(110deg,#565043,#a88a58 55%,#4c4338);clip-path:polygon(36% 0,64% 0,100% 90%,96% 100%,4% 100%,0 90%)}
+.desk-light:after{content:"";position:absolute;top:calc(100% + 12px);left:-78px;width:156px;height:100px;background:linear-gradient(#ffe1a966,transparent);clip-path:polygon(29% 0,71% 0,100% 100%,0 100%)}
+.shelf-books{position:absolute;bottom:0;right:8%;z-index:2;width:76px;height:8px;background:#82654d;border:2px solid #554638;box-shadow:4px -8px #b0a58a,-2px -15px #514d49}
+.detail{margin:0 auto;position:relative;padding:clamp(19px,3.8vw,48px);gap:0 clamp(22px,4vw,50px);grid-template-columns:minmax(154px,25%) minmax(0,1fr);background:linear-gradient(90deg,#d2c5a9,#e7dec8 23%,#c6baa0 28%,#e9dfc8 31%,#f3ead6 65%,#e7ddc6);border-radius:4px 10px 8px 5px;color:#342e28;box-shadow:0 3px #c7bca4,0 6px #746755,0 10px #353b40,0 18px 32px #070d1799}
+.detail .exhibit-tabs{grid-row:2;position:static;border-color:#9b886c}
+.detail .exhibit-tabs button{color:#554b40;padding-block:9px}
+.detail .exhibit-tabs button[aria-pressed=true]{background:#75512c12;color:#783e27;font-weight:650}
+.detail .exhibit-tabs button:before{background:#aa9879}
+.detail .exhibit-tabs button[aria-pressed=true]:before{background:#8d5035;box-shadow:0 0 0 3px #be966544}
+.detail .exhibit-page{color:#342e28;border:0;margin:0;padding:0 0 24px}
+.detail :is(h1,h2,h3,strong,dt){color:#332b25}
+.detail h1{font-size:clamp(29px,4vw,44px)}
+.detail :is(small,figcaption){color:#655a4c}.detail a{color:#70432e}
+.detail button,.detail .detail-links a{color:#423426;border-color:#a79981;background:#ffffff1c}
+.detail button:hover,.detail button:focus-visible{background:#c9af8360}
+.detail .reading-steps{grid-row:3;color:#554b40;border-color:#ab9b80}
+.detail fieldset,.detail details{border-color:#aa9a80}
+.detail .exhibit-page input,.detail .exhibit-page select,.detail .exhibit-page textarea{color-scheme:light}
+@media(max-width:660px){.window-bay{height:102px}.detail{background:linear-gradient(100deg,#ded2b9,#f2e9d6 14%,#ece2ce);padding:19px 15px}.detail .exhibit-tabs{margin:0 0 22px}.detail .exhibit-tabs button{border-bottom-color:#af9f83}}
 </style></head><body>
 <header><nav class="wrap"><a class="brand" href="index.html"><span class="star">✦</span> ANNE’S WORLD</a><div class="nav-actions"><button type="button" id="language-switch" class="language-switch"></button><button type="button" id="contact-open" class="contact-open" aria-haspopup="dialog" data-copy="contact">联系方式</button></div></nav></header>
-<main class="wrap">
+<div class="window-bay" aria-hidden="true"><i class="window-frame"></i><i class="desk-light"></i><i class="shelf-books"></i></div><main class="wrap">
 <article id="detail" class="detail" hidden></article>
 </main>
 <dialog id="project-dialog" aria-labelledby="project-title">
