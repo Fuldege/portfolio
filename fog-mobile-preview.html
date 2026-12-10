@@ -1,0 +1,220 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c1423"><title>Anne’s World · 雾海手记</title>
+<style>
+:root{color-scheme:dark;--ink:#e9e3d3;--dim:#bbb6aa;--gold:#e8cb8d;--bg:#0c1423;--line:#c8aa6b48;--serif:Georgia,"Songti SC","Noto Serif CJK SC",serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans)}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit}button:not([disabled]),a{cursor:pointer}a{color:var(--gold)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f6d693;outline-offset:4px}button[disabled]{opacity:.5}.hidden,[hidden]{display:none!important}
+header.top{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:70px;padding:calc(8px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 8px max(18px,env(safe-area-inset-left,0px));background:#0b1321;position:relative;z-index:5;border-bottom:1px solid var(--line)}
+.logo{background:none;border:0;text-align:left;line-height:1.2;padding:5px 0}.logo b{font:600 12px/1 var(--serif);letter-spacing:.18em;color:var(--gold);display:block}.logo small{display:block;margin-top:7px;font-size:11px;letter-spacing:.12em;color:var(--dim)}.tools{display:flex;align-items:center;gap:6px}.tools button,.line-btn{min-height:44px;min-width:44px;padding:7px 12px;border:1px solid var(--line);border-radius:3px;background:#ffffff06;color:var(--ink)}
+main{min-height:80vh;min-height:80svh;padding-bottom:calc(85px + env(safe-area-inset-bottom,0px))}.scene-head{max-width:850px;margin:auto;padding:18px clamp(16px,5vw,50px) 0;display:flex;justify-content:space-between;align-items:center;gap:12px}.scene-head .line-btn{min-width:0;display:inline-flex;align-items:center;text-decoration:none}.index{color:var(--gold);letter-spacing:.2em;font:11px var(--sans);text-align:right}
+.frame{max-width:850px;margin:auto;padding:5px clamp(16px,5vw,50px) 35px}.eyebrow{font:11px/1.5 var(--sans);letter-spacing:.22em;color:var(--gold);margin:0 0 8px}.frame h1{font:500 clamp(30px,7vw,58px)/1.12 var(--serif);margin:10px 0 17px}.frame p{max-width:65ch}
+.world{min-height:485px;height:62vh;height:63svh;max-height:725px;position:relative;overflow:hidden;isolation:isolate;background:#18243d}.landscape{position:absolute;inset:0;width:100%;height:100%;transform:translateX(var(--shift,0px)) scale(1.14);transition:transform 420ms ease;pointer-events:none}.world:after{position:absolute;inset:0;content:"";background:linear-gradient(0deg,#0c1423 0%,transparent 22%,transparent 69%,#0c142361);pointer-events:none;z-index:-1}
+.wtitle{position:absolute;top:clamp(25px,7vh,70px);left:clamp(18px,7vw,90px);margin:0;pointer-events:none}.wtitle h1{font:400 clamp(35px,8vw,78px)/1.07 var(--serif);margin:7px 0 8px;letter-spacing:.005em}.wtitle p:last-child{font:12px var(--sans);color:var(--dim);letter-spacing:.045em;margin:13px 0}
+.zone{position:absolute;min-width:110px;min-height:44px;text-align:center;text-decoration:none;font-size:12px;color:#fff1ce;isolation:isolate}.zone span{display:block;filter:drop-shadow(0 0 10px #f8ce8b);font-size:16px;line-height:19px}.zone b{display:inline-block;background:#091220d9;border:1px solid #e7c78e65;padding:4px 9px;font-weight:550}.zone.anker{left:13%;top:64%}.zone.stars{right:8%;top:38%}.zone:focus-visible,.zone:hover{color:#fff}.hero-guide{position:absolute;bottom:22px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--dim);font-size:11px}.hero-guide button{padding:0 9px}
+.route-list{max-width:850px;margin:auto;padding:0 18px 28px}.rlabel{text-transform:uppercase;font:11px var(--sans);letter-spacing:.2em;color:var(--gold);margin:8px 0}.route-list a{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-height:58px;padding:16px 3px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}.route-list a:last-child{border-bottom:1px solid var(--line)}.route-list a strong{font:500 23px/1.2 var(--serif)}.route-list a small{color:var(--gold);text-align:right}.route-list.only{margin-top:38px}
+nav.dock{position:fixed;z-index:6;left:0;right:0;bottom:0;display:flex;justify-content:center;background:#0a1220f5;gap:0;padding:0 max(5px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(5px,env(safe-area-inset-left,0px));border-top:1px solid var(--line)}.dock a{color:var(--dim);width:min(170px,33.3vw);min-height:63px;display:grid;align-content:center;justify-items:center;line-height:1.1;gap:5px;font-size:12px;text-decoration:none}.dock a span{font-size:16px}.dock a[aria-current=page]{color:var(--gold);background:#d0aa5610}.notice{position:fixed;bottom:calc(70px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:10;background:#1e2b3b;color:var(--ink);padding:8px 15px;border:1px solid var(--line);border-radius:4px}
+@media(min-width:780px){.world{min-height:600px}.zone.anker{left:28%}.zone.stars{right:22%}.hero-guide{left:6vw;right:6vw}.route-list{padding-left:clamp(20px,5vw,50px);padding-right:clamp(20px,5vw,50px)}}@media(max-width:370px){.tools button{padding-inline:7px}.world{min-height:430px}.zone b{font-size:11px}.tools{gap:4px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+.ak{padding-top:16px;max-width:670px;margin:auto;min-width:0}.ak h1{overflow-wrap:break-word}.ak h2{font:500 clamp(23px,5.5vw,35px)/1.18 var(--serif);margin:9px 0 9px}.ak p{margin:0 0 16px}.ak-intro{font:500 clamp(16px,3vw,22px)/1.5 var(--serif);color:var(--gold)}.ak-plan{margin:17px 0 23px;background:linear-gradient(140deg,#192c3e,#112035);border:1px solid var(--line);padding:8px}.ak-plan svg{width:100%;display:block}.ak-plan figcaption,.ak-case .ak-step-caption,.ak-role span,.ak-status{color:var(--gold);font:600 11px/1.4 var(--sans);letter-spacing:.08em}.ak-plan figcaption{padding:6px}.ak-act{border:1px solid var(--line);color:var(--ink);background:#192737;min-height:46px;padding:8px 13px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;line-height:1.35;font-weight:600;overflow-wrap:anywhere}.ak-act.primary{display:flex;background:#dec18b;color:#142030;border-color:#f7d199;width:100%;justify-content:space-between;padding-inline:15px}.ak-act.primary:hover{background:#f1d299}.ak-act:disabled{opacity:.55}.ak-back,.ak-reset{display:inline-flex;min-height:44px;align-items:center;color:var(--gold);text-underline-offset:3px}.ak-back{margin-bottom:10px}.ak-reset{border:0;background:none;text-decoration:underline;padding:0}.ak-status{display:flex;justify-content:space-between;align-items:center;gap:8px;border-block:1px solid var(--line);padding:8px 0}.ak-status strong{white-space:nowrap;font-variant-numeric:tabular-nums}.ak-phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0 19px;gap:3px;text-align:center;color:var(--dim);font-size:11px}.ak-phases span{display:block;padding:3px 0;border-top:2px solid #c8aa6b38;overflow-wrap:anywhere}.ak-phases [aria-current]{border-color:var(--gold);color:var(--gold)}.ak-case{padding:clamp(12px,4vw,26px);border:1px solid var(--line);background:radial-gradient(ellipse at top right,#27394d,#142131 72%);box-shadow:inset 0 0 0 3px #131c29}.ak-step-caption{display:flex;justify-content:space-between;gap:12px}.ak-role{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:9px;margin:15px 0 13px;padding:9px 0;border-block:1px solid var(--line)}.ak-role span,.ak-role strong{display:block}.ak-role strong{font-size:17px}.ak-choices{border:1px solid var(--line);padding:3px 9px;margin:0 0 12px;min-width:0}.ak-choices legend{color:var(--gold);padding:0 4px;font-size:12px}.ak-choices label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.ak-choices input{accent-color:#dec18b;width:18px;height:18px;flex:none;margin:3px}.ak-alts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ak-context{color:var(--dim);font-size:12px}.ak-stamp{display:inline-block;border:1px solid var(--gold);font:small-caps 600 13px var(--serif);color:var(--gold);letter-spacing:.085em;padding:4px 7px}.ak-trail{margin-top:12px;border-block:1px solid var(--line);font-size:13px}.ak-trail summary{padding:11px 0;min-height:44px;color:var(--gold);cursor:pointer}.ak-trail ol{padding:0 0 0 1.4rem}.ak-trail li{padding:4px 0}.ak-trail small{display:block;color:var(--dim)}@media(min-width:700px){.ak-act.primary{max-width:360px}}
+
+.fog-stars>.eyebrow{margin-top:24px}.fog-stars-instruction{color:var(--dim);margin:0 0 17px}.fog-sky-dial{width:min(100%,430px);aspect-ratio:1;position:relative;margin:0 auto;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}.fog-sky-face{width:100%;height:100%;display:block;position:absolute;inset:0;filter:drop-shadow(0 9px 21px #0008);pointer-events:none}.fog-sky-pin{position:absolute;transform:translate(-50%,-50%);min-width:52px;min-height:50px;display:grid;align-content:center;justify-items:center;gap:0;padding:2px 4px;border:1px solid transparent;border-radius:4px;color:#f5e4bc;background:none;font:600 11px/1.15 var(--sans);white-space:nowrap;touch-action:inherit}.fog-pin-light{font-size:23px;line-height:24px;color:#f2d49a;text-shadow:0 0 15px #f1d092}.fog-pin-name{background:#0b1325e8;padding:2px 3px;border-radius:2px}.fog-sky-pin[aria-pressed=true]{background:#bea06322;border-color:#e5c588}.fog-sky-controls{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;justify-items:center;gap:10px;max-width:360px;margin:4px auto 18px;color:var(--dim);font:10px/1.2 var(--sans);letter-spacing:.07em;text-align:center}.fog-sky-controls button{width:46px;height:46px;border:1px solid var(--line);background:#192233;color:var(--gold);font:24px/1 var(--serif);border-radius:50%}.fog-sky-reading{max-width:620px;margin:0 auto;display:flex;align-items:center;gap:clamp(10px,4vw,23px);padding:16px 0;border-block:1px solid var(--line)}.fog-sky-reading:not(:has(svg)){justify-content:center;color:var(--dim);font-size:13px}.fog-sky-reading h2{font:500 clamp(23px,5vw,35px)/1.15 var(--serif);margin:0 0 5px}.fog-sky-reading p:not(.eyebrow){margin:2px 0;color:var(--ink);font-size:14px}.fog-sky-sketch{width:clamp(58px,20vw,106px);flex:none}.fog-sky-clear{display:inline-flex;align-items:center;min-height:44px;font-size:13px}.fog-sky-reading .eyebrow{letter-spacing:.11em}@media(max-width:360px){.fog-sky-pin{min-width:47px;padding-inline:2px;font-size:10px}.fog-sky-dial{width:100%}}@media(prefers-reduced-motion:reduce){.fog-sky-face{filter:none}}
+
+</style></head><body>
+<header class="top"><button id="homeLogo" class="logo"><b>ANNE’S WORLD</b><small id="edition"></small></button><div class="tools"><button id="modeBtn"></button><button id="langBtn"></button><button id="shareBtn"></button></div></header>
+<main id="main"></main><nav class="dock" id="dock"></nav><p class="notice" id="notice" role="status" hidden></p>
+<template id="landscape"><svg class="landscape" viewBox="0 0 640 650" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#10192d"/><stop offset=".57" stop-color="#344055"/><stop offset="1" stop-color="#857265"/></linearGradient>
+<radialGradient id="moonlight"><stop stop-color="#e7c79a" stop-opacity=".35"/><stop offset="1" stop-color="#fae0aa" stop-opacity="0"/></radialGradient>
+<linearGradient id="beam" x2="1" y2="0"><stop stop-color="#e4c181" stop-opacity=".44"/><stop offset="1" stop-color="#e4c181" stop-opacity="0"/></linearGradient>
+</defs><path fill="url(#sky)" d="M0 0h640v650H0z"/><circle cx="371" cy="304" r="146" fill="url(#moonlight)"/><circle cx="371" cy="304" r="33" fill="#eddec0"/><g id="skygrain"></g>
+<path fill="#343e50" d="M0 366Q115 308 222 361T408 372Q566 338 640 332V650H0Z"/>
+<path fill="#293548" d="M0 404Q128 391 192 375Q298 339 396 399Q512 444 640 376V650H0Z"/>
+<path fill="#777985" opacity=".25" d="M0 430Q171 385 339 414T640 417V431Q474 461 308 436T0 448Z"/>
+<path fill="#243147" d="M0 470Q142 468 287 416T640 450V650H0Z"/>
+<path fill="#a2a0a0" opacity=".14" d="M0 490Q123 476 224 455T411 435Q467 434 640 464V476Q510 447 413 456Q256 480 0 505Z"/>
+<path fill="#152034" d="M0 544Q135 560 241 500Q357 430 476 516T640 523V650H0Z"/>
+<path fill="none" stroke="#b69a63" opacity=".62" stroke-width="1.2" d="M0 544Q135 560 241 500Q357 430 476 516T640 523"/>
+<path fill="#101a2a" d="M0 587Q168 543 275 589Q453 617 640 555V650H0Z"/>
+<path d="M236 500l7-53h15l7 38-28 15Zm5-53 10-13 9 13z" fill="#111a2b"/><path d="M246 446h11v9h-11z" fill="#e4b86c"/><path d="M253 448l158-40v40l-158 6z" fill="url(#beam)"/>
+<g id="wayfarer" transform="translate(203 513)"><path d="M4 4 2 16m7-13 3 12M1 4Q6-8 10 4L13 10H-1Z" fill="#88766e" stroke="#cbb49d" stroke-width=".8"/><circle cx="6" cy="-5" r="3" fill="#e8c8ad"/><path d="M6-1q-8-4-13 1 6-1 9 2" fill="none" stroke="#c78d65" stroke-width="2"/></g>
+</svg></template>
+<script>window.FogModules={};</script>
+<script>(() => {
+  const STEPS = [
+    [['区域提报','Regional submission'],['区域团队','Regional team'],['把示例铺位的可见性和可达性记录下来，再提交落位报告。','Record visibility and access for the sample location, then send the site report.'],['提交落位报告','Submit site report']],
+    [['零售初审','Initial retail review'],['零售代表','Retail lead'],['先审核铺位，再进入商务测算。','Review the site before requesting the commercial inputs.'],['初审通过','Pass initial review']],
+    [['落位审批','Site approval'],['总部','Headquarters'],['审核区域提交的铺位条件，放行后才补 P&L。','Review the location. Business terms and P&L come after this sign-off.'],['通过落位','Approve location']],
+    [['商务测算','Commercial inputs'],['区域团队','Regional team'],['确认示例租赁条件和单店损益测算均已准备。','Confirm that the sample lease terms and site-level profit and loss forecast are both ready.'],['提交商务测算','Submit commercial inputs']],
+    [['零售再审','Second retail review'],['零售代表','Retail lead'],['核对补齐的投资材料，然后发起财务、工程联审。','Check the investment package and send it to Finance and Engineering.'],['送交专业联审','Request specialist reviews']],
+    [['财务建议','Finance advice'],['财务','Finance'],['依据单店损益测算，记录财务风险意见。','Record a risk opinion based on the store’s P&L forecast.'],['记录财务建议','Record finance advice']],
+    [['工程建议','Engineering advice'],['工程','Engineering'],['依据示例工程条件，记录落地风险意见。','Record delivery risks against the fictional site conditions.'],['记录工程建议','Record engineering advice']],
+    [['商务联审','Commercial decision'],['总部','Headquarters'],['财务和工程意见都已记录。可放行，也可退回区域补做测算。','Both specialist opinions are recorded. Clear the review or send it back for revised inputs.'],['通过联审','Clear commercial review']],
+    [['立项报告','Approval reports'],['区域团队','Regional team'],['完整版供审批，脱敏版供立项通知。两份都准备好才能送审。','The full report is for reviewers; the redacted report is for the announcement. Both are required.'],['提交两份报告','Submit both reports']],
+    [['会前确认','Pre-meeting check'],['区域确认','Regional reviewer'],['核对立项材料是否齐备。','Confirm that the approval packet is complete.'],['确认会前材料','Confirm meeting packet']],
+    [['上会审批','Meeting submission'],['总部','Headquarters'],['同意提交会议审议，不等同于批准开店。','Send the packet to the meeting. This is not yet a store approval.'],['批准上会','Approve meeting submission']],
+    [['立项决策','Final decision'],['总部','Headquarters'],['决定是否批准立项；也可以退回补齐立项报告。','Approve the project, request more information, or decline.'],['批准立项','Approve project']],
+    [['总部移交','Dispatch handover'],['总部','Headquarters'],['将批准材料和后续事项交给下游团队。','Send the approved materials and open items to the receiving team.'],['确认移交','Confirm dispatch']],
+    [['接收确认','Handover receipt'],['交接接收方','Receiving team'],['核对材料到齐，完成双方交接。','Confirm receipt of the packet and close the handover.'],['确认接收','Confirm receipt']]
+  ];
+  const EMPTY = () => ({at:0,actor:'',ticks:[],risk:'',log:[],round:1,done:false,base:false});
+  const key = 'fog-mobile-anker-demo-v1';
+  let memo=EMPTY();
+  try { const value=JSON.parse(localStorage.getItem(key)||'null'); if(value && Number.isInteger(value.at) && value.at>=0 && value.at<STEPS.length && Array.isArray(value.log) && Array.isArray(value.ticks)) memo=value; } catch {}
+  function save() { try { localStorage.setItem(key,JSON.stringify(memo)); } catch {} }
+  const stageURL = n => 'anker/step-'+String(n+1).padStart(2,'0');
+  const phases = [0,3,8,12];
+  const photo = ID => '<svg class="ak-diagram" viewBox="0 0 420 156" role="img" aria-labelledby="ak-map-title"><title id="ak-map-title">'+ID+'</title><defs><pattern id="ak-grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0v12" fill="none" stroke="#c9b37a" stroke-opacity=".17"/></pattern></defs><rect width="420" height="156" fill="url(#ak-grid)"/><path d="M0 131H420M0 36H420M25 0V156M395 0V156" stroke="#8e9ba5" stroke-width=".5" opacity=".8"/><path d="M70 33h274v87H70z M122 33v87m69-87v87m76-87v87M70 72h274" fill="none" stroke="#8e9ba5" stroke-width=".8" opacity=".8"/><path d="M191 72h76v48h-76z" fill="#deb87232" stroke="#f4d092"/><path d="M206 87h46v18h-46zM208 110h42" fill="none" stroke="#f4d092" stroke-width=".8"/><path d="M177 145h44l9-14v-12m0 0-4 7m4-7 4 7" fill="none" stroke="#f4d092" stroke-dasharray="3 3"/><circle cx="357" cy="56" r="16" stroke="#d5b476" fill="none"/><path d="M357 44v24m-12-12h24" stroke="#d5b476"/><path d="M356 44l1-4 1 4z" fill="#f4d092"/></svg>';
+  window.FogModules.anker = function (mount,{lang,sub,go,cap}) {
+    const t = pair => pair[lang==='en'?1:0], h = (cn,en)=>cap(cn,en);
+    const isFlow = sub==='flow' || sub==='complete' || /^step-\d{2}$/.test(sub);
+    if(!isFlow){
+      mount.innerHTML = '<article class="ak"><p class="eyebrow">FIELD STATION 01 / RETAIL</p><h1>Anker Innovations</h1><p class="ak-intro">'+h('全球直营门店筹备与开店工具','Tools for opening directly operated retail stores')+'</p><figure class="ak-plan">'+photo(h('虚构示例门店的蓝图','Blueprint of a fictional sample store'))+'<figcaption>'+h('图版 01 · 虚构门店，仅供互动演示','PLATE 01 · FICTIONAL LOCATION / INTERACTIVE DEMO')+'</figcaption></figure><p>'+h('我搭建了建店立项工具，把区域提报、总部审批到最终交接串起来，并做了角色视图、审批流程和填报模板。','I built a store approval tool connecting regional submissions, headquarters approvals and the final handover, including role views, approval steps and submission templates.')+'</p><p>'+h('这个演示用虚构门店带你走一遍流程：切换角色、准备材料、处理退回，再完成交接。','Try the workflow with a fictional store: switch roles, prepare materials, handle returns and confirm the handover.')+'</p><a class="ak-act primary" href="#anker/flow">'+(memo.log.length||memo.at||memo.done?h('继续建店演示','Resume demo'):h('进入建店演示','Enter the demo'))+' <span aria-hidden="true">→</span></a></article>';
+      return;
+    }
+    const linkNumber = /^step-\d{2}$/.test(sub) ? Number(sub.slice(5))-1 : -1;
+    const showCompleted = sub==='complete' && !memo.done;
+    if (linkNumber>=0 && linkNumber<STEPS.length && (memo.at!==linkNumber||memo.done)) {
+      memo={...EMPTY(),at:linkNumber,base:linkNumber>0}; save();
+    }
+    if (showCompleted) {
+      mount.innerHTML='<article class="ak"><a class="ak-back" href="#anker">'+h('← 返回 Anker 展台','← Back to Anker station')+'</a><p class="eyebrow">FIELD STATION 01 / RETAIL</p><h1>'+h('交接已完成','Handover complete')+'</h1><p>'+h('这是流程末节的示例链接。此设备没有读到原会话的操作记录。','This link opens the final stage as an example. The original session’s activity is not on this device.')+'</p><a class="ak-act primary" href="#anker/step-01">'+h('从区域提报开始','Start from regional submission')+'</a></article>';
+      mount.querySelector('.ak-act').addEventListener('click',()=>{memo=EMPTY();save()});
+      return;
+    }
+    if(sub==='flow' && typeof history!=='undefined' && typeof location!=='undefined') {
+      const url=new URL(location.href);url.hash=memo.done?'anker/complete':stageURL(memo.at);history.replaceState(null,'',url);
+    }
+    const render=()=>{
+      const at=memo.at, step=STEPS[at], actor=t(step[1]), correct=memo.actor===step[1][1];
+      const materials=at===3?[['租赁条件','Lease terms'],['单店损益测算（P&L）','Store P&L forecast']]:at===8?[['完整版立项报告','Full approval report'],['脱敏版立项报告','Redacted report']]:null;
+      const needsRisk=at===5||at===6, gated=!correct||(materials&&memo.ticks.length<2)||(needsRisk&&!memo.risk);
+      const phase = phases.filter(n=>n<=at).length-1, show= memo.done ? STEPS.length : at+1;
+      const log = memo.log.length ? memo.log.map(([i,type,extra])=>'<li><span>'+t(STEPS[i][1])+' · '+t(STEPS[i][0])+'</span><small>'+({pass:h('已确认','Confirmed'),return:h('已退回','Returned'),decline:h('未通过','Declined')})[type]+(extra?' · '+h(...extra):'')+'</small></li>').join('') : '<li>'+h('本机暂无实际操作记录。','No activity recorded on this device.')+'</li>';
+      const risks=[['低风险','Low risk'],['中风险','Medium risk'],['高风险','High risk']];
+      mount.innerHTML='<article class="ak"><a class="ak-back" href="#anker">'+h('← 返回 Anker 展台','← Back to Anker station')+'</a><p class="eyebrow">LIVE SIMULATION / DEMO ONLY</p><h1>'+h('建店立项演示','Store approval demo')+'</h1><div class="ak-status"><span>'+h('虚构门店 · 商场体验店','FICTIONAL SITE · MALL EXPERIENCE STORE')+'</span><strong>'+String(show).padStart(2,'0')+' / '+STEPS.length+'</strong></div><div class="ak-phases" aria-label="'+h('流程阶段','Workflow phases')+'">'+[['落位','Site'],['商务','Business'],['立项','Approval'],['交接','Handover']].map((p,i)=>'<span '+(i===phase?'aria-current="step"':'')+'>'+t(p)+'</span>').join('')+'</div>'+
+        (memo.base?'<p class="ak-context">'+h('由分享链接直接进入示例步骤；此前的示例前置阶段视为完成，原设备的操作记录不会转移。','Opened an example step from a shared link. Earlier example stages are treated as complete; activity from the other device is not transferred.')+'</p>':'')+
+        (memo.done?'<div class="ak-case"><p class="ak-stamp">'+h('流程已结束','WORKFLOW CLOSED')+'</p><h2>'+ (memo.done==='declined'?h('立项未获批准','Project not approved'):h('双方已确认交接','Handover confirmed by both teams'))+'</h2><p>'+h('这是模拟结果，不会提交任何真实资料。','This was a simulation. No real materials were submitted.')+'</p></div>':
+        '<div class="ak-case"><div class="ak-step-caption"><span>'+h('当前环节','CURRENT STAGE')+'</span><span>'+h('第 '+memo.round+' 轮','ROUND '+memo.round)+'</span></div><h2>'+t(step[0])+'</h2><p>'+t(step[2])+'</p><div class="ak-role"><div><span>'+h('负责角色','RESPONSIBLE ROLE')+'</span><strong>'+actor+'</strong></div><button class="ak-act" data-ak="actor" '+(correct?'disabled':'')+'>'+(correct?h('已切换','Role active'):h('切换角色','Switch role'))+'</button></div>'+
+        (correct && materials?'<fieldset class="ak-choices"><legend>'+h('准备材料','Prepare materials')+'</legend>'+materials.map((p,i)=>'<label><input type="checkbox" data-mat="'+i+'" '+(memo.ticks.includes(i)?'checked':'')+'>'+t(p)+'</label>').join('')+'</fieldset>':'')+
+        (correct && needsRisk?'<fieldset class="ak-choices"><legend>'+h('示例风险等级','Example risk level')+'</legend>'+risks.map((p,i)=>'<label><input name="ak-risk" type="radio" data-risk="'+i+'" '+(memo.risk===String(i)?'checked':'')+'>'+t(p)+'</label>').join('')+'</fieldset>':'')+
+        '<button class="ak-act primary" data-ak="pass" '+(gated?'disabled':'')+'>'+t(step[3])+' <span aria-hidden="true">→</span></button>'+((at===7||at===11)&&correct?'<div class="ak-alts"><button class="ak-act" data-ak="return">'+(at===7?h('退回补商务测算','Return commercial inputs'):h('退回补立项报告','Request more information'))+'</button>'+(at===11?'<button class="ak-act" data-ak="decline">'+h('不批准','Decline')+'</button>':'')+'</div>':'')+'</div>')+
+        '<details class="ak-trail"><summary>'+h('查看本机操作流水','View activity on this device')+' · '+memo.log.length+'</summary><ol>'+log+'</ol></details><button class="ak-reset" data-ak="reset">'+h('重新演示','Restart demo')+'</button></article>';
+      const pass=mount.querySelector('[data-ak="pass"]');
+      if(!memo.done){
+        mount.querySelector('[data-ak="actor"]').onclick=()=>{memo.actor=step[1][1];save();render();(mount.querySelector('fieldset input')||mount.querySelector('[data-ak="pass"]'))?.focus()};
+        function updateGate(){pass.disabled=memo.actor!==step[1][1]||(materials&&memo.ticks.length<2)||(needsRisk&&!memo.risk);save()}
+        mount.querySelectorAll('[data-mat]').forEach(el=>el.onchange=()=>{const i=Number(el.dataset.mat);memo.ticks=el.checked?[...new Set([...memo.ticks,i])]:memo.ticks.filter(x=>x!==i);updateGate()});
+        mount.querySelectorAll('[data-risk]').forEach(el=>el.onchange=()=>{memo.risk=el.dataset.risk;updateGate()});
+        function advance(type){
+          if(!correct || (type==='pass'&&pass.disabled))return;
+          const extra=needsRisk&&memo.risk!==''?risks[Number(memo.risk)]:type==='return'?(at===7?['补一版保守情景 P&L','Add a conservative P&L scenario']:['补开店计划','Add the store opening plan']):null;
+          memo.log.push([at,type,extra]);memo.ticks=[];memo.risk='';
+          if(type==='decline'||(type==='pass'&&at===STEPS.length-1)){memo.done=type==='decline'?'declined':'closed';save();go('anker/complete');return}
+          memo.at=type==='return'?(at===7?3:8):at+1;if(type==='return')memo.round++;
+          save();go(stageURL(memo.at));
+        }
+        pass.onclick=()=>advance('pass');
+        const b=mount.querySelector('[data-ak="return"]'), d=mount.querySelector('[data-ak="decline"]');
+        if(b)b.onclick=()=>advance('return'); if(d)d.onclick=()=>advance('decline');
+      }
+      mount.querySelector('[data-ak="reset"]').onclick=()=>{memo=EMPTY();save();go(stageURL(0))};
+    };
+    render();
+  };
+})();
+</script><script>(()=>{
+'use strict';
+const catalog=[
+ {id:'libra',zh:'天秤座',en:'Libra', y:'黄道 · 秤衡',e:'ZODIAC · THE SCALES',d:'从秤盘的两端读这枚星标。旋转刻度，看看它和相邻星标在这张展图上怎样换位。',f:'Read this marker from the two ends of a balance. Turn the dial to watch it change places with the neighbouring markers on this chart.', points:[[21,32],[45,19],[72,36],[56,55],[53,73]],path:'M21 32l24-13 27 17-16 19-3 18'},
+ {id:'orion',zh:'猎户座',en:'Orion',y:'腰带 · 三连星',e:'FIGURE · THE BELT',d:'猎户座最容易辨认的是腰间近乎排成一线的三颗星；这张小底片把那一笔留在中间。',f:'Three almost evenly lined-up stars form Orion’s recognisable belt. The plate keeps that small stroke at its centre.',points:[[24,15],[73,18],[36,41],[47,46],[58,50],[23,73],[73,76]],path:'M24 15l12 26-13 32m50-55L58 50l15 26M36 41l11 5 11 4'},
+ {id:'carina',zh:'船底座',en:'Carina',y:'南天 · 船的龙骨',e:'SOUTHERN SKY · THE KEEL',d:'Carina 的名字指船的龙骨。底片用一条斜折线刻下这个意象，而不是模拟星体的实时位置。',f:'Carina takes its name from a ship’s keel. The bend in this plate is an illustration, not a plot of live celestial positions.',points:[[17,32],[39,57],[60,61],[80,38]],path:'M17 32l22 25 21 4 20-23'},
+ {id:'lyra',zh:'天琴座',en:'Lyra',y:'轮廓 · 四边与一星',e:'OUTLINE · THE LYRE',d:'小小四边形旁有一颗明亮的星：那颗是织女星。星盘将两个入口分开，方便你近看。',f:'A bright point sits beside the small quadrilateral: Vega. This instrument gives it a separate marker so you can look closer.',points:[[20,19],[39,35],[65,40],[77,70],[50,65]],path:'M20 19l19 16 26 5 12 30-27-5-11-30'},
+ {id:'vega',zh:'织女星',en:'Vega',y:'单星 · 天琴座',e:'SINGLE STAR · LYRA',d:'织女星是天琴座的一颗恒星，不是独立的星座。这里把它单独点亮，保留雾海里的这处地标。',f:'Vega is a star in Lyra, not its own constellation. Here it has its own light, as it does in the landscape.',points:[[48,44]],path:'M48 27v34M31 44h34'},
+ {id:'canis-minor',zh:'小犬座',en:'Canis Minor',y:'双点 · 简单的轮廓',e:'TWO POINTS · THE LITTLE DOG',d:'小犬座常以两颗较亮的星勾勒。少一点线，也能成为清楚的标记。',f:'Canis Minor is often outlined with two brighter stars. Two points can make a surprisingly clear marker.',points:[[30,31],[74,64]],path:'M30 31l44 33'}
+];
+const ns='http://www.w3.org/2000/svg';
+let rotation=0;
+window.FogModules.stars=(mount,{lang,sub,go,cap})=>{
+ const chosen=catalog.find(x=>x.id===sub);
+ const label=x=>lang==='en'?x.en:x.zh;
+ const ring='<svg viewBox="0 0 360 360" role="presentation" class="fog-sky-face" xmlns="'+ns+'"><defs><radialGradient id="ast-sky"><stop stop-color="#1b293a"/><stop offset="1" stop-color="#0a1220"/></radialGradient><linearGradient id="ast-brass" x2="1" y2="1"><stop stop-color="#967548"/><stop offset=".26" stop-color="#dcc18a"/><stop offset=".54" stop-color="#7a603e"/><stop offset=".75" stop-color="#e0bd7a"/><stop offset="1" stop-color="#886a45"/></linearGradient></defs><circle cx="180" cy="180" r="172" fill="#0b1524" stroke="#b89b62" stroke-width=".5"/><circle cx="180" cy="180" r="163" fill="url(#ast-sky)" stroke="url(#ast-brass)" stroke-width="9"/><circle cx="180" cy="180" r="154" fill="none" stroke="#a98a55" stroke-width=".7"/><g class="fog-sky-spindle"><circle cx="180" cy="180" r="127" fill="none" stroke="#be9c6870"/><circle cx="180" cy="180" r="100" fill="none" stroke="#be9c6865" stroke-dasharray="2 7"/><circle cx="180" cy="180" r="62" fill="none" stroke="#be9c684b"/><path d="M180 42v275M43 180h274M84 84l192 192M276 84 84 276" stroke="#9d865344" stroke-width=".75"/><g class="fog-sky-ticks"></g></g><path d="M180 1l-7 13 7-3 7 3z" fill="#ead09c"/><circle cx="180" cy="180" r="42" fill="#0d1826" stroke="#92764a"/><path d="m180 146 6 27 28 7-28 6-6 28-6-28-28-6 28-7z" fill="#be9959" stroke="#edcd88" stroke-width=".6"/><circle cx="180" cy="180" r="7" fill="#09121e" stroke="#eed098"/></svg>';
+ mount.innerHTML='<div class="fog-stars"><p class="eyebrow">'+cap('雾海观测室 / 仪器 02','FIELD OBSERVATORY / INSTRUMENT 02')+'</p><h1>'+cap('星盘观测镜','Astrolabe')+'</h1><p class="fog-stars-instruction">'+cap('横拖转动黄铜星盘，轻点星标打开底片。','Drag the brass dial sideways; tap a marker to open its plate.')+'</p><div class="fog-sky-dial" aria-label="'+cap('可旋转星盘','Rotating astrolabe')+'">'+ring+catalog.map((x,i)=>'<button class="fog-sky-pin" type="button" data-fog-star="'+x.id+'" aria-pressed="'+(x===chosen)+'"><span aria-hidden="true" class="fog-pin-light">'+(i===4?'✦':'✧')+'</span><span class="fog-pin-name">'+label(x)+'</span></button>').join('')+'</div><div class="fog-sky-controls"><button type="button" data-turn="-1" aria-label="'+cap('向左旋转星盘','Rotate left')+'">‹</button><span>'+cap('展图示意 · 非实时星图','SCHEMATIC · NOT A LIVE SKY MAP')+'</span><button type="button" data-turn="1" aria-label="'+cap('向右旋转星盘','Rotate right')+'">›</button></div><div class="fog-sky-reading" aria-live="polite">'+(chosen?'<svg class="fog-sky-sketch" viewBox="0 0 100 88" role="img" aria-label="'+cap('示意轮廓','Illustrative outline')+'"><path d="'+chosen.path+'" fill="none" stroke="#c8aa6b" stroke-width=".8"/>'+chosen.points.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="2" fill="#f5d5a2"/>').join('')+'</svg><div><p class="eyebrow">'+cap(chosen.y,chosen.e)+'</p><h2>'+label(chosen)+'</h2><p>'+cap(chosen.d,chosen.f)+'</p><a href="#stars" class="fog-sky-clear">'+cap('收起这张底片','Close this plate')+'</a></div>':'<p>'+cap('仪器上有六个可以打开的星标。','There are six markers to open on the instrument.')+'</p>')+'</div></div>';
+ const dial=mount.querySelector('.fog-sky-dial'), spindle=dial.querySelector('.fog-sky-spindle'),ticks=dial.querySelector('.fog-sky-ticks'),buttons=[...dial.querySelectorAll('.fog-sky-pin')];
+ for(let i=0;i<72;i++){
+  const tick=document.createElementNS(ns,'line');
+  tick.setAttribute('x1','180');tick.setAttribute('x2','180');tick.setAttribute('y1',i%6===0?'30':'33');tick.setAttribute('y2',i%6===0?'42':'39');
+  tick.setAttribute('stroke',i%6===0?'#e9c990':'#b99c67');tick.setAttribute('opacity',i%6===0?'1':'.63');tick.setAttribute('transform','rotate('+(i*5)+' 180 180)');ticks.append(tick);
+ }
+ function paint(value){
+  const r=(value+360)%360;
+  spindle.setAttribute('transform','rotate('+r+' 180 180)');
+  buttons.forEach((node,i)=>{
+   const a=(i*60-90+r)*Math.PI/180;
+   node.style.left=(50+34*Math.cos(a))+'%';node.style.top=(50+34*Math.sin(a))+'%';
+  });
+ }
+ const rotate=by=>{rotation+=by;paint(rotation)};
+ paint(rotation);
+ let drag=null,suppressUntil=0;
+ dial.addEventListener('pointerdown',event=>{
+  if(!event.isPrimary||(event.pointerType==='mouse'&&event.button!==0))return;
+  drag={id:event.pointerId,x:event.clientX,y:event.clientY,start:rotation,active:false};
+ });
+ dial.addEventListener('pointermove',event=>{
+  if(!drag||event.pointerId!==drag.id)return;
+  const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
+  if(!drag.active&&Math.abs(dy)>11&&Math.abs(dy)>Math.abs(dx)){drag=null;return;}
+  if(!drag.active&&Math.abs(dx)>9&&Math.abs(dx)>Math.abs(dy)*1.15){drag.active=true;try{dial.setPointerCapture(event.pointerId)}catch{}}
+  if(drag.active){rotation=drag.start+dx*.81;paint(rotation);}
+ });
+ function stop(event){if(!drag||event.pointerId!==drag.id)return;if(drag.active)suppressUntil=Date.now()+400;drag=null;}
+ dial.addEventListener('pointerup',stop);dial.addEventListener('pointercancel',stop);dial.addEventListener('pointerleave',event=>{if(!drag?.active)stop(event)});
+ dial.addEventListener('click',event=>{
+  const b=event.target.closest('[data-fog-star]');
+  if(b&&(event.detail===0||Date.now()>suppressUntil))go('stars/'+b.dataset.fogStar);
+ });
+ dial.addEventListener('keydown',event=>{
+  if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();rotate(event.key==='ArrowLeft'?-30:30);}
+ });
+ mount.querySelectorAll('[data-turn]').forEach(b=>b.addEventListener('click',()=>rotate(30*Number(b.dataset.turn))));
+ if(chosen){
+  const reading=mount.querySelector('.fog-sky-reading'), selected=buttons.find(b=>b.dataset.fogStar===chosen.id);
+  reading.id='fog-star-plate';selected.setAttribute('aria-controls',reading.id);
+ }
+};
+})();
+</script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s), main=$('#main'), dock=$('#dock'), note=$('#notice');
+let lang=new URL(location.href).searchParams.get('lang')||(()=>{try{return localStorage.getItem('fog-preview-lang')}catch{return ''}})()||'zh';lang=lang==='en'?'en':'zh';
+let route='', lastMode='world', sceneMount=null, clean=null, toastId, worldPan=0;
+const cap=(z,e)=>lang==='en'?e:z;
+function valid(path){return /^(world|stations|anker(?:\/[a-z0-9-]+)?|stars(?:\/[a-z0-9-]+)?)$/.test(path)?path:'world'}
+function current(){return valid(location.hash.slice(1))}
+function go(path){path=valid(path);if(path===current()){draw();return}location.hash=path}
+function toast(s){note.textContent=s;note.hidden=false;clearTimeout(toastId);toastId=setTimeout(()=>note.hidden=true,2600)}
+function headline(i){const back=lastMode==='stations'?'#stations':'#world';return '<div class="scene-head"><a class="line-btn" href="'+back+'">'+cap('← 收回雾海','← Back to the fog')+'</a><div class="index">'+i+'</div></div>'}
+function rails(){return '<section class="route-list"><p class="rlabel">'+cap('两条开放路线','Two open routes')+'</p><a href="#anker"><strong>Anker Innovations</strong><small>'+cap('建店立项 →','Store approvals →')+'</small></a><a href="#stars"><strong>'+cap('星盘观测镜','Astrolabe')+'</strong><small>'+cap('六个星名 →','Six sky markers →')+'</small></a></section>'}
+function drawWorld(){main.innerHTML='<section class="world" aria-label="'+cap('雾海场景','Sea of Fog scene')+'">'+$('#landscape').innerHTML+'<div class="wtitle"><p class="eyebrow">'+cap('移动预览 · 第一个夜晚','TOUCH PREVIEW · FIRST NIGHT')+'</p><h1>'+cap('漫游者<br>与雾海','Wanderer above<br>the Sea of Fog')+'</h1><p>'+cap('点亮灯塔，或顺着星光往上走。','Follow the lighthouse, or look up.')+'</p></div><a class="zone anker" href="#anker"><span>◆</span><b>Anker Innovations</b></a><a class="zone stars" href="#stars"><span>✦</span><b>'+cap('星盘观测镜','Astrolabe')+'</b></a><div class="hero-guide"><span>'+cap('横滑移动视线 · 点地标进站','Swipe to look around · Tap to enter')+'</span><div><button class="line-btn look" data-step="-1" aria-label="'+cap('向左看','Look left')+'">‹</button> <button class="line-btn look" data-step="1" aria-label="'+cap('向右看','Look right')+'">›</button></div></div></section>'+rails();
+ const g=$('#skygrain'), svgNS='http://www.w3.org/2000/svg';for(let i=0;i<95;i++){let e=document.createElementNS(svgNS,'circle');e.setAttribute('cx',(i*173.53)%640);e.setAttribute('cy',10+(i*47.9)%315);e.setAttribute('r',i%17===0?1.75:i%3===0?1:.59);e.setAttribute('fill',i%17===0?'#efe0ba':'#d5cbad');e.setAttribute('opacity',String(.16+((i*13)%55)/100));g.append(e);}
+ const stage=$('.world');stage.style.touchAction='pan-y pinch-zoom';let start=null;function shift(step){worldPan=Math.max(-2,Math.min(2,worldPan+step));stage.style.setProperty('--shift',(-worldPan*18)+'px');$('#wayfarer').setAttribute('transform','translate('+(203+worldPan*17)+' '+(513-worldPan*7)+')');}shift(0);
+ stage.addEventListener('pointerdown',e=>{if(!e.target.closest('button,a'))start=[e.clientX,e.clientY]});
+ stage.addEventListener('pointerup',e=>{if(start&&Math.abs(e.clientX-start[0])>31&&Math.abs(e.clientX-start[0])>Math.abs(e.clientY-start[1])*1.2)shift(Math.sign(start[0]-e.clientX));start=null});stage.addEventListener('pointercancel',()=>start=null);
+ stage.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>shift(Number(b.dataset.step))));
+}
+function draw(){
+ if(typeof clean==='function')clean();clean=null; const r=current(), old=route; route=r;const [section,sub]=r.split('/');
+ document.documentElement.lang=lang==='zh'?'zh-CN':'en'; $('#edition').textContent=cap('雾海 · 触控预览','SEA OF FOG · TOUCH EDITION'); $('#langBtn').textContent=cap('EN','中文');$('#shareBtn').textContent=cap('分享','Share');
+ $('#modeBtn').textContent=section==='stations'?cap('回漫游','Explore'):cap('直达','Index');$('#homeLogo').ariaLabel=cap('雾海首页','Sea of Fog home');
+ const nav=[['#world','⌁',cap('漫游','Explore')],['#stations','◇',cap('站点','Stations')],['#stars','✧',cap('星盘','Stars')]];
+ dock.setAttribute('aria-label',cap('底部导航','Main navigation'));dock.innerHTML=nav.map(([href,ico,label])=>'<a href="'+href+'" '+((href==='#'+section||(section==='anker'&&href==='#stations'))?'aria-current="page"':'')+'><span aria-hidden="true">'+ico+'</span>'+label+'</a>').join('');
+ if(section==='world'){lastMode='world';drawWorld()}else if(section==='stations'){lastMode='stations';main.innerHTML='<div class="frame"><p class="eyebrow">ANNE’S WORLD / FIELD INDEX</p><h1>'+cap('直接进站','Choose a station')+'</h1><p>'+cap('不必走路，直接打开你想看的作品或星盘。','Skip the walk and go straight to a project or to the sky.')+'</p></div>'+rails()}else{
+ main.innerHTML=headline(section==='anker'?'01 / RETAIL':'02 / SKY')+'<section class="frame" id="sceneMount"></section>';
+ sceneMount=$('#sceneMount');const render=window.FogModules[section];if(render)clean=render(sceneMount,{lang,sub:sub||'',go,cap});else sceneMount.textContent=cap('预览暂不可用','Preview unavailable');
+ }
+ if(old.split('/')[0]!==section){window.scrollTo(0,0);const h=main.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
+}
+$('#homeLogo').onclick=()=>go('world'); $('#modeBtn').onclick=()=>go(current()==='stations'?'world':'stations');
+$('#langBtn').onclick=()=>{lang=cap('en','zh');try{localStorage.setItem('fog-preview-lang',lang)}catch{}const q=new URL(location.href);q.searchParams.set('lang',lang);history.replaceState(null,'',q);draw()};
+$('#shareBtn').onclick=async()=>{const url=new URL(location.href);url.searchParams.set('lang',lang);url.hash=current();try{if(navigator.share){await navigator.share({title:document.title,url:String(url)});return}if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(String(url));toast(cap('已复制当前站点链接','Current route copied'));return}}catch(e){if(e.name==='AbortError')return}window.prompt(cap('复制这个链接，在其他设备打开同一站。','Copy this link to open the same stop on another device.'),String(url))};
+window.addEventListener('hashchange',draw);draw();
+})();
+</script></body></html>
