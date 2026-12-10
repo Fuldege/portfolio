@@ -181,12 +181,6 @@
     display: flex; align-items: center; justify-content: space-between;
     padding-top: 12px; margin-top: 10px; border-top: 1px solid var(--gold-faint); font-size: 12px;
   }
-  .next-station-link {
-    color: var(--gold); background: none; border: none; cursor: pointer;
-    letter-spacing: 0.12em; display: inline-flex; align-items: center; gap: 6px;
-    font-size: 12px; transition: transform 0.22s ease;
-  }
-  .next-station-link:hover { transform: translateX(4px); }
 
   /* 底部黄铜刻度拨盘 */
   .brass-dial-wrap {
@@ -262,7 +256,6 @@
 
         <div class="specimen-footer-nav">
           <span id="dioramaTip" style="color: var(--text-sub); font-size: 11px;">移动鼠标观察玻璃折射 · 拨动下方刻度切换档案</span>
-          <button class="next-station-link" id="btnNextStation">下一站 →</button>
         </div>
       </div>
     </div>
@@ -453,7 +446,6 @@
   function renderSlide(animate = true) {
     const en = dioramaLang === "en";
     const slide = currentItem.slides[currentSlideIdx];
-    const itemIdx = SPECIMEN_ITEMS.findIndex(i => i.id === currentItem.id);
 
     const updateDOM = () => {
       specimenBox.classList.remove("plate-expanded");
@@ -503,10 +495,6 @@
       const tags = en ? slide.tagsEn : slide.tagsZh;
       document.getElementById("slideTags").innerHTML = (tags || []).map(t => `<span class="slide-tag">${t}</span>`).join("");
 
-      const nextItem = SPECIMEN_ITEMS[(itemIdx + 1) % SPECIMEN_ITEMS.length];
-      document.getElementById("btnNextStation").textContent = en
-        ? `Next · ${nextItem.titleEn} →`
-        : `下一站 · ${nextItem.titleZh} →`;
 
       dialTrack.innerHTML = currentItem.slides.map((s, idx) => `
         <button class="dial-node ${idx === currentSlideIdx ? "active" : ""}" data-idx="${idx}">
@@ -616,11 +604,6 @@
   document.getElementById("dioramaBackWorld").addEventListener("click", closeSpecimenDetail);
   document.getElementById("dioramaClose").addEventListener("click", closeSpecimenDetail);
 
-  document.getElementById("btnNextStation").addEventListener("click", () => {
-    const idx = SPECIMEN_ITEMS.findIndex(i => i.id === currentItem.id);
-    const nextItem = SPECIMEN_ITEMS[(idx + 1) % SPECIMEN_ITEMS.length];
-    openSpecimenDetail(nextItem.id, 0);
-  });
   dioramaLang = new URLSearchParams(location.search).get("lang")==="en"?"en":"zh";
   const aliases={anker:"anker-retail",writing:"writing-visuals",oalmr:"campus-life",research:"geography-gis"};
   const project=location.hash.slice(1);
