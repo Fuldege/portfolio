@@ -1,0 +1,1055 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Anne’s World · 星象暗房预览</title><style>*{box-sizing:border-box}body{margin:0;background:#080c15}button:focus-visible,a:focus-visible{outline:2px solid #f4d99e;outline-offset:3px}</style></head><body><!-- ==================== 1. 暗房标本台 CSS ==================== -->
+<style>
+  :root {
+    --gold: #e6c68b;
+    --gold-dim: rgba(230, 198, 139, 0.34);
+    --gold-faint: rgba(230, 198, 139, 0.14);
+    --text-main: #f3efe6;
+    --text-sub: rgba(235, 228, 214, 0.72);
+    --serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  }
+
+  .diorama-overlay {
+    position: fixed; inset: 0; z-index: 55;
+    background: radial-gradient(ellipse at 50% 42%, rgba(15, 22, 38, 0.82) 0%, rgba(5, 8, 15, 0.97) 100%);
+    backdrop-filter: blur(18px);
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    padding: 20px 28px 16px;
+    opacity: 0; pointer-events: none; transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    font-family: var(--sans); color: var(--text-main);
+  }
+  .diorama-overlay.open { opacity: 1; pointer-events: auto; }
+
+  .diorama-topbar {
+    width: 100%; max-width: 1140px; display: flex; align-items: center; justify-content: space-between; z-index: 3;
+  }
+  .diorama-crumb { font-size: 11.5px; letter-spacing: 0.22em; color: var(--gold); }
+  .diorama-top-btns { display: flex; gap: 10px; align-items: center; }
+  .diorama-pill-btn {
+    background: rgba(12, 16, 28, 0.58); border: 1px solid var(--gold-dim); color: var(--text-main);
+    padding: 6px 14px; border-radius: 999px; font-size: 12px; letter-spacing: 0.08em; cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  .diorama-pill-btn:hover { border-color: var(--gold); background: rgba(230, 198, 139, 0.16); }
+
+  /* 中央 3D 倾斜标本匣 */
+  .diorama-stage {
+    perspective: 1400px; width: 100%; max-width: 1080px; flex: 1;
+    display: flex; align-items: center; justify-content: center; position: relative; margin: 10px 0;
+  }
+  .specimen-box {
+    width: 100%; height: min(540px, 68vh);
+    background: linear-gradient(145deg, rgba(18, 24, 38, 0.90) 0%, rgba(9, 13, 22, 0.95) 100%);
+    border: 1px solid rgba(230, 198, 139, 0.32); border-radius: 6px;
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.78), inset 0 0 40px rgba(230, 198, 139, 0.04);
+    display: grid; grid-template-columns: 0.92fr 1.38fr;
+    overflow: hidden; position: relative; transform-style: preserve-3d;
+    transition: transform 0.18s ease-out, opacity 0.28s ease;
+  }
+  .specimen-box.switching { opacity: 0.15; transform: scale(0.97) rotateY(3.5deg) !important; }
+  .specimen-box::before, .specimen-box::after {
+    content: ""; position: absolute; width: 14px; height: 14px;
+    border-color: var(--gold); border-style: solid; pointer-events: none; z-index: 4; opacity: 0.75;
+  }
+  .specimen-box::before { top: 10px; left: 10px; border-width: 1px 0 0 1px; }
+  .specimen-box::after { bottom: 10px; right: 10px; border-width: 0 1px 1px 0; }
+
+  /* 左侧底片/光绘板 */
+  .specimen-visual {
+    position: relative; background: #070a12; overflow: hidden;
+    border-right: 1px solid var(--gold-faint);
+    display: flex; flex-direction: column; justify-content: space-between; padding: 22px;
+  }
+  .specimen-art-canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.92; }
+  .specimen-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+  .specimen-visual-vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to top, rgba(7, 10, 18, 0.95) 0%, rgba(7, 10, 18, 0.18) 54%, rgba(7, 10, 18, 0.52) 100%);
+  }
+  .zoom-plate-btn {
+    position: relative; z-index: 2; align-self: flex-end;
+    background: rgba(10, 14, 24, 0.68); border: 1px solid var(--gold-dim); color: var(--gold);
+    padding: 5px 11px; border-radius: 999px; font-size: 11px; letter-spacing: 0.1em; cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .zoom-plate-btn:hover { background: var(--gold); color: #090d16; }
+
+  .specimen-plate-meta { position: relative; z-index: 2; }
+  .plate-code { font-size: 10.5px; letter-spacing: 0.24em; color: var(--gold); margin-bottom: 6px; }
+  .plate-metric {
+    font-family: var(--serif); font-size: 26px; color: #fff; letter-spacing: 0.04em;
+    text-shadow: 0 2px 16px rgba(230, 198, 139, 0.35);
+  }
+  .plate-metric-sub { font-size: 12px; color: var(--text-sub); margin-top: 4px; line-height: 1.5; }
+
+  /* 右侧完整档案与交互沙盘视窗 */
+  .specimen-info {
+    padding: 26px 32px 20px; display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; z-index: 2; overflow: hidden;
+  }
+  .specimen-scroll-area { overflow-y: auto; padding-right: 8px; flex: 1; }
+  .specimen-scroll-area::-webkit-scrollbar { width: 3px; }
+  .specimen-scroll-area::-webkit-scrollbar-thumb { background: var(--gold-dim); }
+
+  .slide-index { font-size: 11px; letter-spacing: 0.22em; color: var(--gold); margin-bottom: 8px; }
+  .slide-title { font-family: var(--serif); font-size: 23px; font-weight: 500; line-height: 1.32; margin-bottom: 10px; }
+  .slide-body { font-size: 13.5px; line-height: 1.82; color: rgba(243, 239, 230, 0.88); margin-bottom: 14px; }
+
+  /* 结构化条目网格 */
+  .slide-cards { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 14px; }
+  .slide-card-item {
+    padding: 10px 13px; background: rgba(255, 255, 255, 0.025);
+    border-left: 2px solid var(--gold-dim); border-radius: 2px;
+  }
+  .slide-card-head { font-size: 12px; color: var(--gold); font-weight: 500; margin-bottom: 3px; letter-spacing: 0.06em; }
+  .slide-card-desc { font-size: 12.5px; line-height: 1.65; color: var(--text-sub); }
+
+  /* 内置交互沙盘（叶片抽卡 / HKonnect 流程 / Anker 13步审批流） */
+  .sandbox-box {
+    margin: 10px 0 14px; padding: 13px 15px;
+    background: rgba(230, 198, 139, 0.045); border: 1px solid var(--gold-dim); border-radius: 4px;
+  }
+  .sandbox-header {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px;
+    font-size: 11px; letter-spacing: 0.14em; color: var(--gold);
+  }
+  .sandbox-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .sandbox-tab {
+    background: rgba(10, 14, 24, 0.65); border: 1px solid var(--gold-dim); color: var(--text-sub);
+    padding: 4px 10px; font-size: 11px; letter-spacing: 0.06em; cursor: pointer; transition: all 0.2s ease;
+  }
+  .sandbox-tab.active { background: var(--gold); color: #0b0f19; border-color: var(--gold); font-weight: 600; }
+  .sandbox-output { font-size: 12.5px; line-height: 1.72; color: var(--text-main); }
+  .sandbox-action-btn {
+    margin-top: 9px; background: rgba(230, 198, 139, 0.14); border: 1px solid var(--gold);
+    color: var(--gold); padding: 5px 12px; font-size: 11.5px; letter-spacing: 0.1em; cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .sandbox-action-btn:hover { background: var(--gold); color: #090d16; }
+
+  /* Anker 立项审批状态机专属微件 */
+  .anker-sim-meta {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; font-size: 11px; color: var(--gold);
+  }
+  .anker-sim-badge { padding: 2px 8px; border: 1px solid var(--gold-dim); background: rgba(10,14,24,0.6); }
+  .anker-sim-controls { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+  .anker-log {
+    margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--gold-faint);
+    font-size: 11.5px; color: var(--text-sub); max-height: 76px; overflow-y: auto;
+  }
+
+  /* 真实外链直达按钮（不再跳旧 projects.html） */
+  .external-links-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .ext-link-btn {
+    display: inline-flex; align-items: center; gap: 5px; padding: 6px 13px;
+    border: 1px solid var(--gold); background: rgba(230, 198, 139, 0.12);
+    color: var(--gold); font-size: 12px; text-decoration: none; letter-spacing: 0.08em;
+    transition: all 0.2s ease;
+  }
+  .ext-link-btn:hover { background: var(--gold); color: #090d16; }
+
+  .slide-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .slide-tag {
+    font-size: 11px; padding: 3px 9px; border: 1px solid var(--gold-dim);
+    color: var(--gold); background: rgba(230, 198, 139, 0.05);
+  }
+
+  .specimen-footer-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 12px; margin-top: 10px; border-top: 1px solid var(--gold-faint); font-size: 12px;
+  }
+  .next-station-link {
+    color: var(--gold); background: none; border: none; cursor: pointer;
+    letter-spacing: 0.12em; display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; transition: transform 0.25s ease;
+  }
+  .next-station-link:hover { transform: translateX(4px); }
+
+  /* 底部半圆黄铜刻度拨盘 */
+  .brass-dial-wrap {
+    width: 100%; max-width: 840px; display: flex; flex-direction: column; align-items: center;
+    position: relative; z-index: 3; user-select: none;
+  }
+  .dial-track {
+    width: 100%; display: flex; align-items: center; justify-content: space-between;
+    position: relative; padding: 8px 14px;
+    border-top: 1px solid var(--gold-dim);
+    background: radial-gradient(ellipse at top, rgba(230, 198, 139, 0.14) 0%, transparent 72%);
+  }
+  .dial-node {
+    background: none; border: none; cursor: pointer; display: flex; flex-direction: column;
+    align-items: center; gap: 5px; color: var(--text-sub); transition: all 0.25s ease; padding: 4px 6px;
+  }
+  .dial-pip {
+    width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--gold-dim);
+    background: #0b0f19; transition: all 0.25s ease;
+  }
+  .dial-node.active .dial-pip {
+    width: 12px; height: 12px; background: var(--gold); border-color: #fff;
+    box-shadow: 0 0 14px var(--gold);
+  }
+  .dial-node.active { color: var(--gold); }
+  .dial-label { font-size: 11px; letter-spacing: 0.08em; }
+  .dial-hint { font-size: 10.5px; letter-spacing: 0.14em; color: rgba(235, 228, 214, 0.45); }
+
+  /* 暗房底片灯箱 */
+  .plate-lightbox {
+    position: fixed; inset: 0; z-index: 80; background: rgba(4, 6, 12, 0.94);
+    backdrop-filter: blur(20px); display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 28px; opacity: 0; pointer-events: none; transition: opacity 0.35s ease;
+  }
+  .plate-lightbox.open { opacity: 1; pointer-events: auto; }
+  .lightbox-frame {
+    max-width: min(860px, 92vw); max-height: 76vh; border: 1px solid var(--gold-dim);
+    box-shadow: 0 24px 80px rgba(0,0,0,0.85); overflow: hidden; background: #080c16;
+  }
+  .lightbox-caption { margin-top: 14px; font-size: 12.5px; letter-spacing: 0.14em; color: var(--gold); }
+
+  @media (max-width: 840px) {
+    .specimen-box { grid-template-columns: 1fr; height: 72vh; }
+    .specimen-visual { min-height: 155px; border-right: none; border-bottom: 1px solid var(--gold-faint); }
+    .specimen-info { padding: 18px 20px; }
+    .slide-title { font-size: 19px; }
+  }
+</style>
+
+<!-- ==================== 2. 暗房标本台 HTML ==================== -->
+<div class="diorama-overlay" id="dioramaOverlay">
+  <div class="diorama-topbar">
+    <div class="diorama-crumb" id="dioramaCrumb">DARKROOM SPECIMEN · 01 / 06</div>
+    <div class="diorama-top-btns">
+      <button class="diorama-pill-btn" id="dioramaLangBtn">中 / EN</button>
+      <button class="diorama-pill-btn" id="dioramaClose">× 收起标本台</button>
+    </div>
+  </div>
+
+  <div class="diorama-stage" id="dioramaStage">
+    <div class="specimen-box" id="specimenBox">
+      <div class="specimen-visual">
+        <canvas class="specimen-art-canvas" id="specimenArtCanvas" width="480" height="520"></canvas>
+        <img class="specimen-photo" id="specimenPhoto" alt="Specimen Plate" />
+        <div class="specimen-visual-vignette"></div>
+        <button class="zoom-plate-btn" id="btnZoomPlate">⤢ 放大底片观测</button>
+        <div class="specimen-plate-meta">
+          <div class="plate-code" id="plateCode">PLATE I · ARCHIVE</div>
+          <div class="plate-metric" id="plateMetric">Title</div>
+          <div class="plate-metric-sub" id="plateMetricSub">Subtitle</div>
+        </div>
+      </div>
+
+      <div class="specimen-info">
+        <div class="specimen-scroll-area" id="specimenScrollArea">
+          <div class="slide-index" id="slideIndex">01 / 04 · ARCHIVE PLATE</div>
+          <h3 class="slide-title" id="slideTitle">章节标题</h3>
+          <p class="slide-body" id="slideBody">详细内容</p>
+          <div class="slide-cards" id="slideCards"></div>
+          <div class="sandbox-box" id="sandboxBox" style="display:none;"></div>
+          <div class="external-links-row" id="externalLinksRow"></div>
+          <div class="slide-tags" id="slideTags"></div>
+        </div>
+
+        <div class="specimen-footer-nav">
+          <span id="dioramaTip" style="color: var(--text-sub); font-size: 11px;">移动鼠标观察折射 · 拨动下方黄铜刻度切换档案</span>
+          <button class="next-station-link" id="btnNextStation">下一站 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="brass-dial-wrap">
+    <div class="dial-track" id="dialTrack"></div>
+    <div class="dial-hint" id="dialHint">点击刻度 / 滚轮 / ← → 键拨动黄铜观测盘</div>
+  </div>
+</div>
+
+<div class="plate-lightbox" id="plateLightbox">
+  <button type="button" class="diorama-pill-btn" id="closePlate" aria-label="Close image preview" style="position:absolute;top:18px;right:18px;font-size:22px">×</button><div class="lightbox-frame" id="lightboxFrame"></div>
+  <div class="lightbox-caption" id="lightboxCaption">点击任意空白处收起底片</div>
+</div>
+
+<!-- ==================== 3. 全量一体化数据与交互逻辑 ==================== -->
+<script>
+  let dioramaLang = "zh"; // "zh" | "en"
+
+  const SPECIMEN_ITEMS = [
+    /* -----------------------------------------------------------------------
+       01. THE VALUE TREE（完整收录原站 + projects.html#value-tree 全部资料与交互）
+       ----------------------------------------------------------------------- */
+    {
+      id: "value-tree",
+      categoryZh: "雾海展厅 · 01 / 06",
+      categoryEn: "GALLERY · 01 / 06",
+      titleZh: "The Value Tree · 价值之树",
+      titleEn: "The Value Tree",
+      slides: [
+        {
+          dialZh: "01 缘起与理念", dialEn: "01 Origins",
+          code: "PLATE I · FROM TRAGEDY TO COMEDY",
+          metricZh: "公地喜剧", metricEn: "Comedy of the Commons",
+          metricSubZh: "从一块写着「愧疚」的石头出发", metricSubEn: "Starting from a stone marked 'Guilt'",
+          imageUrl: "",
+          titleZh: "一件以树木生态为主题的互动公共艺术装置",
+          titleEn: "An interactive installation about tree ecology",
+          bodyZh: "我们从一块写着「愧疚」的石头开始讨论人对环境问题的感受，最后选了日常随处可见的树来做装置。Hardin 在 1968 年用「公地悲剧」讨论共同资源怎样被个人的短期利益消耗；我们借「公地喜剧」追问，如果人愿意关心、分享和反思，身边的自然资源可以怎样被共同照料？",
+          bodyEn: "A stone marked 'guilt' started a discussion about how people feel about environmental problems. Hardin's 1968 essay described how short-term individual interests deplete a shared resource; our installation explored a 'comedy of the commons'—asking how care, sharing and reflection might help communities look after shared natural spaces.",
+          cards: [
+            {
+              headZh: "我的角色 · 研究与内容转译", headEn: "My Contribution · Research & Content",
+              descZh: "参与地理与生态知识研究、树木科学内容设计和装置结构策划，也把学术研究转写成观众能在展览现场读懂的叶片卡片。",
+              descEn: "Contributed geographical and ecological research, wrote science content for the exhibition, and helped plan the structure."
+            }
+          ],
+          tagsZh: ["公共艺术装置", "公地喜剧", "生态叙事"],
+          tagsEn: ["Public Art", "Comedy of the Commons", "Ecology"],
+          palette: ["#2d4a3e", "#e6c68b"]
+        },
+        {
+          dialZh: "02 材质与结构", dialEn: "02 Structure",
+          code: "PLATE II · CARDBOARD & PAPERBARK",
+          metricZh: "瓦楞纸板 × 树皮", metricEn: "Cardboard & Bark",
+          metricSubZh: "香港本地采集白千层树皮 · 窗前光影", metricSubEn: "Locally collected Melaleuca paperbark",
+          imageUrl: "",
+          titleZh: "用废弃纸箱搭起树干，贴上白千层树皮",
+          titleEn: "Cardboard trunk & Melaleuca paperbark",
+          bodyZh: "我们用废弃纸箱搭起树干和根系，贴上香港本地采集的白千层树皮，把叶片悬挂在枝条周围。我们把装置摆在窗前，让观众透过悬挂的叶片看到窗外的自然。",
+          bodyEn: "We built the trunk and roots from discarded cardboard, covered them with paperbark collected in Hong Kong, and hung leaves around the branches by a window so visitors could see the landscape through the hanging leaves.",
+          cards: [
+            { headZh: "展览现场 · 窗前的树与悬挂叶片", headEn: "Exhibition Site · Tree by the Window", descZh: "自然光线穿过半透明叶片与树皮肌理，连接室内展厅与室外草木。", descEn: "Daylight filters through hanging leaves, linking the indoor gallery with outdoor greenery." },
+            { headZh: "白千层树皮细节", headEn: "Detail of Paperbark", descZh: "保留天然层叠剥落的树皮纹理，与回收瓦楞纸板形成触觉对照。", descEn: "Preserves natural layered paperbark textures contrasted against reclaimed cardboard." }
+          ],
+          tagsZh: ["瓦楞纸板", "白千层树皮", "可持续材料"],
+          tagsEn: ["Cardboard", "Paperbark", "Sustainable Materials"],
+          palette: ["#3f5e4d", "#f0d59c"]
+        },
+        {
+          dialZh: "03 三种叶片交互", dialEn: "03 Leaf System",
+          code: "PLATE III · INTERACTIVE LEAVES",
+          metricZh: "绿 · 彩 · 透明叶", metricEn: "3-Leaf Interaction",
+          metricSubZh: "认识生态 · 观察行动 · 手写留言", metricSubEn: "Learn · Act · Reflect",
+          imageUrl: "",
+          titleZh: "The Value Tree 的三种叶片互动设计",
+          titleEn: "How visitors used The Value Tree",
+          bodyZh: "装置上挂着三种叶片：绿叶是生态知识卡，彩叶是观察任务（配合可打印卡片与线上随机任务转盘，把体验带去公园继续），透明叶片用来写下愿望、感谢或承诺。",
+          bodyEn: "The installation had three kinds of leaves: green leaves for ecology facts, colourful leaves for tree observation tasks (extended with printable cards and an online task spinner), and transparent leaves for handwritten pledges.",
+          sandboxType: "value-tree-leaves",
+          tagsZh: ["三种叶片互动", "任务抽卡器", "观众共创"],
+          tagsEn: ["3-Leaf System", "Task Spinner", "Visitor Pledges"],
+          palette: ["#223831", "#d9b46f"]
+        }
+      ]
+    },
+
+    /* -----------------------------------------------------------------------
+       02. 写作与影像（完整收录原站 + 真实 B站 / 小红书主页直达）
+       ----------------------------------------------------------------------- */
+    {
+      id: "writing-visuals",
+      categoryZh: "雾海展厅 · 02 / 06",
+      categoryEn: "GALLERY · 02 / 06",
+      titleZh: "写作与影像",
+      titleEn: "Writing & Film",
+      slides: [
+        {
+          dialZh: "01 随笔与观察", dialEn: "01 Essays",
+          code: "ARCHIVE I · XIAOHONGSHU",
+          metricZh: "小红书手记", metricEn: "Xiaohongshu Notes",
+          metricSubZh: "议题随笔 × 旅行观察", metricSubEn: "Essays & Travel Observations",
+          imageUrl: "",
+          titleZh: "随笔与旅行观察",
+          titleEn: "Essays & Travel Observations",
+          bodyZh: "我在小红书写随笔和旅行观察，记录不同城市的空间细节、日常切片与关注的社会文化议题。",
+          bodyEn: "I publish travel observations and essays on Xiaohongshu, capturing urban details and personal reflections.",
+          links: [
+            { labelZh: "阅读小红书主页 ↗", labelEn: "Visit Xiaohongshu Profile ↗", url: "https://www.xiaohongshu.com/user/profile/5f65e2f00000000001000d32" }
+          ],
+          tagsZh: ["议题随笔", "旅行观察", "文字手记"],
+          tagsEn: ["Essays", "Travel Notes", "Writing"],
+          palette: ["#4a354f", "#e6c68b"]
+        },
+        {
+          dialZh: "02 影视剪辑", dialEn: "02 Video Edits",
+          code: "ARCHIVE II · BILIBILI MONTAGE",
+          metricZh: "B 站影视剪辑", metricEn: "Bilibili Edits",
+          metricSubZh: "视听节奏重构 × 角色弧光", metricSubEn: "Cinematic Edits & Storytelling",
+          imageUrl: "",
+          titleZh: "影视剪辑作品",
+          titleEn: "Film & Video Edits",
+          bodyZh: "我在 B 站分享自己制作的影视剪辑，探索画面转场、台词留白与音乐情绪之间的叙事张力。",
+          bodyEn: "I share my film and television video edits on Bilibili, exploring rhythm, transitions and emotional pacing.",
+          links: [
+            { labelZh: "访问 B 站主页 ↗", labelEn: "Visit Bilibili Channel ↗", url: "https://space.bilibili.com/19484656" }
+          ],
+          tagsZh: ["B站影视剪辑", "视听语言", "二次创作"],
+          tagsEn: ["Video Edits", "Bilibili", "Montage"],
+          palette: ["#2e3a59", "#f2c6a0"]
+        },
+        {
+          dialZh: "03 歌单策展", dialEn: "03 Playlists",
+          code: "ARCHIVE III · CURATED SOUND",
+          metricZh: "私人情绪歌单", metricEn: "Curated Playlists",
+          metricSubZh: "华语流行 × 欧美流行声场整理", metricSubEn: "Mandopop & Global Pop Soundscapes",
+          imageUrl: "",
+          titleZh: "整理与分享自己听的歌",
+          titleEn: "Curating & Sharing Playlists",
+          bodyZh: "按心境、季节与旅途场景整理并分享自己常听的歌单，串联徐佳莹、苏打绿、Ariana Grande、Taylor Swift、邓紫棋与 IVE 等声音频率。",
+          bodyEn: "I compile and share playlists organized by mood, season and travel memories.",
+          links: [
+            { labelZh: "在 B 站查看歌单与动态 ↗", labelEn: "Explore on Bilibili ↗", url: "https://space.bilibili.com/19484656" }
+          ],
+          tagsZh: ["歌单整理", "声音记忆", "日常切片"],
+          tagsEn: ["Playlists", "Soundscape", "Curations"],
+          palette: ["#3d2c3e", "#e6c68b"]
+        }
+      ]
+    },
+
+    /* -----------------------------------------------------------------------
+       03. 校园经历 · CUHK（完整收录 OALMR 150+篇、剧社、600人迎新营、M Sing、暑期研习营）
+       ----------------------------------------------------------------------- */
+    {
+      id: "campus-life",
+      categoryZh: "雾海展厅 · 03 / 06",
+      categoryEn: "GALLERY · 03 / 06",
+      titleZh: "校园经历 · CUHK",
+      titleEn: "Campus Life · CUHK",
+      slides: [
+        {
+          dialZh: "01 学术交流处", dialEn: "01 OALMR",
+          code: "STAGE I · @OALMR_CUHK",
+          metricZh: "150+ 篇双语内容", metricEn: "150+ Bilingual Posts",
+          metricSubZh: "Instagram & 微信运营 × 招募海报设计", metricSubEn: "Instagram, WeChat & Recruitment Posters",
+          imageUrl: "",
+          titleZh: "香港中文大学学术交流处（内地及地区）",
+          titleEn: "CUHK Office of Academic Links (Mainland & Regional)",
+          bodyZh: "负责官方 Instagram（@oalmr_cuhk）运营，发布交流项目、报名信息与截止日期；并为学生交流项目制作中英文招募海报、社媒帖文与邮件宣传物料。",
+          bodyEn: "Ran @oalmr_cuhk on Instagram and created bilingual recruitment posters, social posts and emailers for student exchange programmes.",
+          cards: [
+            { headZh: "冬季学生交流活动海报", headEn: "Student Winter Interflow Programmes", descZh: "使用目的地实拍照片做主视觉，将多个项目的招募信息清晰排进一张双语海报。", descEn: "Used destination photographs as key visuals, organizing multi-programme details into a single bilingual poster." },
+            { headZh: "华南农业大学农耕文化节", headEn: "SCAU Farming Culture Festival", descZh: "设计项目招募海报，吸引港中大同学报名参与跨校农耕文化交流体验。", descEn: "Designed the recruitment poster for South China Agricultural University's Farming Culture Festival." },
+            { headZh: "2024 年暑期 · 内地暑期高校学生研习营", headEn: "Summer 2024 · Mainland Study Camp", descZh: "担任 OALMR 带组学生导师，负责研习营期间的小组带领与跨校交流协调。", descEn: "Served as a student tutor leading a student group during the office's summer study camp." }
+          ],
+          links: [
+            { labelZh: "查看 @oalmr_cuhk Instagram ↗", labelEn: "Visit @oalmr_cuhk Instagram ↗", url: "https://www.instagram.com/oalmr_cuhk/" }
+          ],
+          tagsZh: ["Instagram 运营", "双语海报", "学生导师"],
+          tagsEn: ["Instagram", "Bilingual Posters", "Student Tutor"],
+          palette: ["#3a2d4c", "#e6c68b"]
+        },
+        {
+          dialZh: "02 普通话剧社", dialEn: "02 Drama Society",
+          code: "STAGE II · 2023.10 – 2024.10",
+          metricZh: "物料与宣发统筹", metricEn: "Design & Publicity Lead",
+          metricSubZh: "演出宣传物料 × 剧目周边 × 双平台宣发", metricSubEn: "Show Merchandise, Xiaohongshu & WeChat",
+          imageUrl: "",
+          titleZh: "香港中文大学普通话剧社",
+          titleEn: "CUHK Mandarin Drama Society",
+          bodyZh: "担任物料设计及宣发统筹，负责演出海报、场刊宣传物料与剧目周边设计，统筹小红书与微信双平台宣发，从视觉制作全程跟进到内容发布。",
+          bodyEn: "Designed performance publicity materials and show merchandise, coordinating Xiaohongshu and WeChat campaigns from artwork creation to release.",
+          tagsZh: ["剧目周边设计", "演出视觉", "小红书 & 微信宣发"],
+          tagsEn: ["Merchandise", "Stage Publicity", "Campaign Lead"],
+          palette: ["#4a2c36", "#f0d399"]
+        },
+        {
+          dialZh: "03 迎新与 M Sing", dialEn: "03 Orientation & M Sing",
+          code: "STAGE III · 600-PERSON CAMP & STAGE",
+          metricZh: "600 人迎新营", metricEn: "600-Student Camp",
+          metricSubZh: "帆布袋 · 胸针 · 新生手册 & 歌唱大赛技术指导", metricSubEn: "Orientation Materials & M Sing Technical Advisor",
+          imageUrl: "",
+          titleZh: "内地生迎新营 & M Sing 校园歌手大赛",
+          titleEn: "Mainland Student Orientation & M Sing Contest",
+          bodyZh: "在大型校园活动中兼具物料统筹、视觉影像拍摄与现场执行经验。",
+          bodyEn: "Combined physical merchandise production, promotional filming and live event execution across major campus events.",
+          cards: [
+            { headZh: "2024.01–2024.11 · 香港中文大学内地生迎新营", headEn: "Jan–Nov 2024 · CUHK Mainland Orientation Camp", descZh: "参与约 600 人的迎新营筹备与执行，负责帆布袋、胸针和新生手册的制作与供应商跟进，并协调各组流程和场地。", descEn: "Helped deliver an orientation camp for ~600 participants; coordinated tote bags, pins, handbook production, suppliers and venue workflows." },
+            { headZh: "2023–2024 · M Sing 校园歌手大赛（技术指导）", headEn: "2023–2024 · M Sing Campus Singing Contest", descZh: "担任内地本科生联合会技术指导，拍摄宣传片和宣传照，负责现场视频录制，并参与比赛当天的现场执行。", descEn: "Technical advisor for Mainland Undergraduate Association; shot promo videos/photos, recorded live performances and supported show-day operations." }
+          ],
+          tagsZh: ["600人大型活动", "周边供应链", "现场影像执行"],
+          tagsEn: ["600-Person Event", "Production", "Live Filming"],
+          palette: ["#263654", "#e6c68b"]
+        }
+      ]
+    },
+
+    /* -----------------------------------------------------------------------
+       04. HKONNECT（完整收录 4步流程 + 网站估价交互 + 官网直达）
+       ----------------------------------------------------------------------- */
+    {
+      id: "hkonnect",
+      categoryZh: "雾海展厅 · 04 / 06",
+      categoryEn: "GALLERY · 04 / 06",
+      titleZh: "HKonnect · 校园创业",
+      titleEn: "HKonnect",
+      slides: [
+        {
+          dialZh: "01 创业概览", dialEn: "01 Overview",
+          code: "FLOW I · CROSS-BORDER VENTURE",
+          metricZh: "100+ 客户服务", metricEn: "100+ Students Served",
+          metricSubZh: "联合创始人 · 香港到内地学生行李托运", metricSubEn: "Co-Founder · HK to Mainland Luggage Shipping",
+          imageUrl: "",
+          titleZh: "和朋友共同创办 HKonnect 跨境行李托运",
+          titleEn: "Co-founding HKonnect Student Luggage Service",
+          bodyZh: "我和朋友一起做了 HKonnect，帮在香港读书的同学把行李寄回内地。我独立搭建并上线了官网，也负责微信客服沟通以及香港取件、跨境运输与内地配送协调，团队累计服务了 100 多位客户。",
+          bodyEn: "I co-founded HKonnect to help students in Hong Kong ship their belongings to mainland China. I built the website, handled WeChat customer inquiries, and coordinated pickup and delivery for over 100 students.",
+          links: [
+            { labelZh: "访问 HKonnect 官方网站 ↗", labelEn: "Visit HKonnect Official Website ↗", url: "https://fuldege.github.io/hkonnect/" }
+          ],
+          tagsZh: ["共同创办", "100+ 客户", "跨境物流"],
+          tagsEn: ["Co-Founded", "100+ Orders", "Cross-Border"],
+          palette: ["#253c4d", "#e6c68b"]
+        },
+        {
+          dialZh: "02 四步配送链路", dialEn: "02 Delivery Flow",
+          code: "FLOW II · END-TO-END JOURNEY",
+          metricZh: "门到门四步闭环", metricEn: "4-Step Door-to-Door",
+          metricSubZh: "网页估价 → 上门取件 → 跨境清关 → 京东派送", metricSubEn: "Quote → Pickup → Border → JD Logistics",
+          imageUrl: "",
+          titleZh: "取件与跨境配送全流程",
+          titleEn: "Pickup and Cross-Border Delivery Journey",
+          bodyZh: "将复杂的跨境行李寄递拆解为透明的四个节点，并在官网内置交互式费用估算器与常见问题指引：",
+          bodyEn: "Structured cross-border luggage shipping into four transparent stages backed by an online rate estimator:",
+          sandboxType: "hkonnect-flow",
+          tagsZh: ["官网搭建", "费用估价器", "京东物流派送"],
+          tagsEn: ["Web Portal", "Rate Calculator", "JD Logistics"],
+          palette: ["#1e3242", "#9bd1e5"]
+        },
+        {
+          dialZh: "03 官网与客服调度", dialEn: "03 Ops & Support",
+          code: "FLOW III · WEB & WECHAT OPS",
+          metricZh: "0 → 1 官网上线", metricEn: "0 → 1 Website Live",
+          metricSubZh: "地区价目表 × 微信1对1确认 × 交接协调", metricSubEn: "Regional Rates × WeChat Support × Handoffs",
+          imageUrl: "",
+          titleZh: "官网产品设计与一线运营履约",
+          titleEn: "Website Design & Customer Operations",
+          bodyZh: "把服务流程、按地区划分的价目表、FAQ 和预约方式整合进同一个网站；通过微信解答费用、包装与时效问题，核对取件地区、重量与日期后协调车队上门与内地派送交接。",
+          bodyEn: "Unified service steps, regional rate tables, FAQs and booking into one portal while managing WeChat inquiries and pickup/border handoffs.",
+          links: [
+            { labelZh: "打开 HKonnect 官网体验估价 ↗", labelEn: "Open HKonnect Portal ↗", url: "https://fuldege.github.io/hkonnect/" }
+          ],
+          tagsZh: ["产品部署", "微信客服", "调度协调"],
+          tagsEn: ["Deployment", "Customer Support", "Coordination"],
+          palette: ["#2c3e50", "#e6c68b"]
+        }
+      ]
+    },
+
+    /* -----------------------------------------------------------------------
+       05. ANKER INNOVATIONS（完整收录五大模块 + 完整交互式建店立项审批全流程演示）
+       ----------------------------------------------------------------------- */
+    {
+      id: "anker-retail",
+      categoryZh: "雾海展厅 · 05 / 06",
+      categoryEn: "GALLERY · 05 / 06",
+      titleZh: "Anker Innovations",
+      titleEn: "Anker Innovations",
+      slides: [
+        {
+          dialZh: "01 立项与 WBS", dialEn: "01 Approval & WBS",
+          code: "SYSTEM I · STORE OPENING TOOLS",
+          metricZh: "建店立项 & WBS", metricEn: "Approval & WBS",
+          metricSubZh: "全球直营零售组 · 深圳实习", metricSubEn: "Global Direct Retail Internship · Shenzhen",
+          imageUrl: "",
+          titleZh: "建店立项审批系统 & 开店 WBS 进度看板",
+          titleEn: "Store Approval System & Opening WBS Tracker",
+          bodyZh: "我在全球直营零售团队搭建开店核心工具。建店立项系统是我主要负责的项目：梳理从区域提报、总部审批到最终交接的完整链路，设计角色视图、审批流和填报模板（初版已开放试用）。",
+          bodyEn: "Built core store-opening tools for Anker's global direct retail team. Led the store approval system from regional submission through HQ review and handover, alongside the daily-synced opening WBS tracker.",
+          cards: [
+            { headZh: "建店立项审批系统（主责）", headEn: "Store Approval System (Lead)", descZh: "区域先提报选址材料，落位通过后再补商务条件和单店 P&L；财务与工程分别给出风险意见，总部做立项决策，同一家店的材料与审批记录沉淀在一处。", descEn: "Regional teams submit site materials first, then leasing terms and store P&L; finance and engineering record risk input before HQ approval." },
+            { headZh: "开店 WBS 与总部进度看板", headEn: "Store Opening WBS & HQ Tracker", descZh: "拆分开店前置与并行任务，搭建总部总表原型与每日自动同步机制，区域更新单店表后总部可在一张表看清预计开业日期、阶段与卡点。", descEn: "Broke down sequential and parallel store tasks with a daily sync across store, regional and HQ trackers." }
+          ],
+          tagsZh: ["建店立项系统", "开店 WBS", "跨角色审批流"],
+          tagsEn: ["Store Approval", "Opening WBS", "Role Views"],
+          palette: ["#1b365d", "#6ec4e8"]
+        },
+        {
+          dialZh: "02 AI 落位评估", dialEn: "02 AI Site Eval",
+          code: "SYSTEM II · AI ASSESSMENT WORKFLOW",
+          metricZh: "AI 铺位落位评估", metricEn: "AI Site Assessment",
+          metricSubZh: "城市商圈分级 × 客流/可见性/可达性评估", metricSubEn: "City Tiering × Traffic, Visibility & Access",
+          imageUrl: "",
+          titleZh: "城市战略扫描与 AI 铺位落位评估流程",
+          titleEn: "City Strategy Scan & AI Site Assessment Workflow",
+          bodyZh: "参与测试城市战略规划工具并撰写城市与商圈分级草案；在铺位层面重构落位评估规范与区域填报模板，解决‘看得见但走不过去’、扶梯动线与客流汇合判断问题。",
+          bodyEn: "Tested city strategy tools, drafted city/trade-area ranking criteria, and reworked unit-level site assessment forms covering passing traffic, visibility and accessibility.",
+          cards: [
+            { headZh: "四步 AI 落位评估管线", headEn: "4-Step AI Assessment Pipeline", descZh: "区域填报（图纸/照片/动线数据）→ 核对材料完整性（缺项时输出分值区间）→ 生成结构化落位报告 → 人工复核确认。", descEn: "Regional form input → Plan & photo check (returning a score range when data is missing) → AI site report → Human review." }
+          ],
+          tagsZh: ["AI 工作流", "零售选址策略", "落位评估规范"],
+          tagsEn: ["AI Workflow", "Site Assessment", "Retail Strategy"],
+          palette: ["#162c49", "#e6c68b"]
+        },
+        {
+          dialZh: "03 场景选品与 NPS", dialEn: "03 Assortment & NPS",
+          code: "SYSTEM III · ASSORTMENT & BI",
+          metricZh: "场景选品 & NPS", metricEn: "Display & NPS BI",
+          metricSubZh: "平面图陈列工作台 v1 × 英德双语 NPS 周报", metricSubEn: "Floor-Plan Assortment v1 × EN/DE NPS Weekly",
+          imageUrl: "",
+          titleZh: "场景选品工作台 v1 & 全球零售管理看板",
+          titleEn: "In-Store Display Planning v1 & Global Retail NPS",
+          bodyZh: "上线场景选品工作台初版，并推进全球零售管理看板与门店双语 NPS 周报体系建设。",
+          bodyEn: "Launched v1 of the floor-plan display planning tool and built the bilingual store NPS reporting dashboard.",
+          cards: [
+            { headZh: "场景选品工作台 v1（四步工作流）", headEn: "Display Planning Tool v1", descZh: "上传门店平面图 → 划分陈列场景区 → 从商品库导入并分配 SKU → 一键生成汇报页面供总部评审。", descEn: "Upload floor plan → Outline display zones → Assign catalogue products → Generate review page." },
+            { headZh: "全球零售看板 & 英德双语 NPS 周报", headEn: "Global Dashboard & EN/DE NPS Weekly", descZh: "盘点指标数据源并补齐国家、店型等点位字段；配置英语与德语门店问卷，搭建次日自动更新的周报看板。", descEn: "Mapped data sources, completed store format fields, configured English & German surveys and built next-day weekly NPS dashboards." }
+          ],
+          tagsZh: ["场景选品工作台", "全球零售看板", "英德双语 NPS"],
+          tagsEn: ["Assortment Tool", "Retail BI", "EN/DE NPS"],
+          palette: ["#203a5c", "#a3d8f4"]
+        },
+        {
+          dialZh: "04 立项流程演示", dialEn: "04 Live Demo",
+          code: "SYSTEM IV · INTERACTIVE APPROVAL SIMULATOR",
+          metricZh: "建店立项演示", metricEn: "Approval Simulator",
+          metricSubZh: "可交互走完区域 → 财务/工程 → 总部 → 交接全流程", metricSubEn: "Interactive Multi-Role Store Approval Walkthrough",
+          imageUrl: "",
+          titleZh: "建店立项流程交互演示（示例门店 · 商场体验店）",
+          titleEn: "Store Approval Process Demo (Mall Experience Store)",
+          bodyZh: "用一家虚构的商场体验店走一遍完整立项流：支持区域提报、零售初审、落位审批、补商务与单店 P&L、财务/工程并行风控建议、双版本立项报告（完整版+脱敏版）、上会审批与双方交接确认。",
+          bodyEn: "Walk a fictional mall experience store through site submission, commercial P&L, parallel finance & engineering risk advice, dual approval reports, final decision and handover.",
+          sandboxType: "anker-simulator",
+          tagsZh: ["交互演示", "多角色审批流", "状态机原型"],
+          tagsEn: ["Interactive Demo", "Approval Workflow", "Prototype"],
+          palette: ["#152642", "#e6c68b"]
+        }
+      ]
+    },
+
+    /* -----------------------------------------------------------------------
+       06. 地理研究与空间分析（完整收录 Science of Remote Sensing 论文、DOI、GIS 与田野）
+       ----------------------------------------------------------------------- */
+    {
+      id: "geography-gis",
+      categoryZh: "雾海展厅 · 06 / 06",
+      categoryEn: "GALLERY · 06 / 06",
+      titleZh: "地理研究与空间分析",
+      titleEn: "Geography & Spatial Analysis",
+      slides: [
+        {
+          dialZh: "01 卫星 CO₂ 论文", dialEn: "01 CO₂ Paper",
+          code: "RESEARCH I · SCIENCE OF REMOTE SENSING (2026)",
+          metricZh: "共同作者论文发表", metricEn: "Co-Authored Paper",
+          metricSubZh: "Science of Remote Sensing · Vol. 14 (2026), 100544", metricSubEn: "Zherong Wu, Youran Fu, Xiaoming Sun, Jing Li et al.",
+          imageUrl: "",
+          titleZh: "Satellite-informed forward estimation of anthropogenic CO₂ emissions during inventory reporting lags",
+          titleEn: "Satellite-informed forward estimation of anthropogenic CO₂ emissions during inventory reporting lags",
+          bodyZh: "研究利用卫星观测信息，在官方排放清单尚未发布的滞后期前瞻估算人为二氧化碳排放。发表于 Science of Remote Sensing 14 (2026), 100544（作者：Zherong Wu, Youran Fu, Xiaoming Sun, Jing Li, Yi Zheng, Fangxu Deng, Mei-Po Kwan）。",
+          bodyEn: "Uses satellite observations to estimate anthropogenic CO₂ emissions during official inventory reporting lags. Published in Science of Remote Sensing 14 (2026), 100544 (Co-author: Jing Li).",
+          links: [
+            { labelZh: "查看论文 DOI (10.1016/j.srs.2026.100544) ↗", labelEn: "Read Paper via DOI ↗", url: "https://doi.org/10.1016/j.srs.2026.100544" }
+          ],
+          tagsZh: ["Science of Remote Sensing", "共同作者", "卫星碳排放估算"],
+          tagsEn: ["Publication", "Co-author", "CO₂ Estimation"],
+          palette: ["#1c3d3b", "#8fd3c7"]
+        },
+        {
+          dialZh: "02 GIS 与空间编程", dialEn: "02 GIS & Python",
+          code: "RESEARCH II · ARCGIS, QGIS & PYTHON",
+          metricZh: "GIS × 空间编程", metricEn: "GIS & Geospatial Code",
+          metricSubZh: "ArcGIS Pro · QGIS · NDVI · Python 空间建模", metricSubEn: "ArcGIS, QGIS, NDVI & Python Spatial Pipelines",
+          imageUrl: "",
+          titleZh: "GIS 地图可视化与地理空间编程",
+          titleEn: "GIS Map Visualisation & Geospatial Programming",
+          bodyZh: "在香港中文大学主修地理与资源管理，专注 GIS、空间数据可视化与地理空间编程。",
+          bodyEn: "Studying Geography and Resource Management at CUHK with a focus on GIS, spatial visualisation and geospatial programming.",
+          cards: [
+            { headZh: "GIS 与地图可视化（ArcGIS / QGIS / NDVI）", headEn: "GIS & Map Visualisation", descZh: "使用 ArcGIS 与 QGIS 处理和呈现多源空间数据，参与归一化植被指数（NDVI）遥感分析与专题制图。", descEn: "Processed and visualised spatial datasets in ArcGIS and QGIS, including Normalized Difference Vegetation Index (NDVI) analysis." },
+            { headZh: "地理空间编程（Python）", headEn: "Geospatial Programming (Python)", descZh: "使用 Python 清理、组织与分析大规模空间数据集，构建可复现的统计建模与可视化流程。", descEn: "Used Python to clean, organise and analyse spatial datasets for reproducible research outputs." }
+          ],
+          tagsZh: ["ArcGIS / QGIS", "NDVI 分析", "Python 空间数据"],
+          tagsEn: ["ArcGIS / QGIS", "NDVI", "Python Spatial"],
+          palette: ["#223843", "#e6c68b"]
+        },
+        {
+          dialZh: "03 地理田野调查", dialEn: "03 Fieldwork",
+          code: "RESEARCH III · 2025 FIELD SURVEY",
+          metricZh: "环境与社区旅游", metricEn: "Community Tourism",
+          metricSubZh: "现场采样 × 半结构访谈 × GIS 综合可视化", metricSubEn: "Field Sampling × Interviews × GIS Synthesis",
+          imageUrl: "",
+          titleZh: "环境与社区旅游主题地理田野调查（2025）",
+          titleEn: "Environment & Community Tourism Fieldwork (2025)",
+          bodyZh: "2025 年参与环境与社区旅游主题地理调查。我们结合现场环境采样、地方社区深度访谈与 GIS 空间分析，把定性观察与定量资料整合成系统研究报告与可视化图表。",
+          bodyEn: "Contributed to 2025 field studies on the environment and community tourism, combining field sampling, interviews and GIS analysis into integrated reports and visualisations.",
+          tagsZh: ["地理田野调查", "定性定量结合", "研究报告"],
+          tagsEn: ["Fieldwork", "Mixed Methods", "Visualisation"],
+          palette: ["#3d3527", "#e6c68b"]
+        }
+      ]
+    }
+  ];
+
+  // ==================== 核心状态与渲染 ====================
+  const dioramaOverlay = document.getElementById("dioramaOverlay");
+  const specimenBox = document.getElementById("specimenBox");
+  const dialTrack = document.getElementById("dialTrack");
+  const artCanvas = document.getElementById("specimenArtCanvas");
+  const artCtx = artCanvas.getContext("2d");
+  const specimenPhoto = document.getElementById("specimenPhoto");
+
+  let currentItem = SPECIMEN_ITEMS[0];
+  let currentSlideIdx = 0;
+
+  // The Value Tree 任务抽卡池
+  const VALUE_TREE_TASKS = {
+    zh: [
+      "站在同一棵树下两分钟，记下它为身边的人带来了什么。",
+      "从不同方向观察一棵树，看看哪一侧能给路人提供阴凉。",
+      "找一棵路过很多次的树，写下一个今天才注意到的细节。"
+    ],
+    en: [
+      "Spend two minutes beneath a tree. Note one thing it provides for the people around it.",
+      "Look at a tree from different angles. Which side provides shade for people walking by?",
+      "Find a tree you pass often. Write down one detail you only noticed today."
+    ]
+  };
+  let leafTabIdx = 0;
+  let leafTaskIdx = 0;
+
+  // Anker 建店立项审批流状态机（完整还原原站步骤）
+  const ANKER_STEPS = [
+    { roleZh: "区域团队", roleEn: "Regional team", stageZh: "区域提报", stageEn: "Regional submission", descZh: "提交落位报告，说明铺位位置、可见性和可达性。", descEn: "Submit a site report covering location, visibility and access.", btnZh: "提交落位报告", btnEn: "Submit the site report" },
+    { roleZh: "零售代表", roleEn: "Retail lead", stageZh: "零售初审", stageEn: "Initial retail review", descZh: "初审只看铺位。落位通过后再补商务条件和 P&L。", descEn: "Review the site first. Lease terms and P&L are required after site approval.", btnZh: "初审通过", btnEn: "Pass initial review" },
+    { roleZh: "总部", roleEn: "Headquarters", stageZh: "落位审批", stageEn: "Site approval", descZh: "总部审批落位。通过后进入商务测算。", descEn: "Headquarters reviews the site. Approved sites proceed to commercial assessment.", btnZh: "通过落位", btnEn: "Approve the location" },
+    { roleZh: "区域团队", roleEn: "Regional team", stageZh: "补商务测算", stageEn: "Commercial inputs", descZh: "补充租赁条件和单店损益测算（P&L）。", descEn: "Once the site clears review, add leasing terms and a store-level P&L forecast.", btnZh: "提交商务条件与 P&L", btnEn: "Submit leasing terms and P&L" },
+    { roleZh: "零售代表", roleEn: "Retail lead", stageZh: "零售再审", stageEn: "Second retail review", descZh: "复核补齐的商务条件和单店投资材料，再交专业联审。", descEn: "Check commercial and investment materials before specialist review.", btnZh: "送交专业联审", btnEn: "Send to specialist review" },
+    { roleZh: "财务", roleEn: "Finance", stageZh: "财务建议", stageEn: "Finance advice", descZh: "根据商务条件和 P&L，记录对投资风险的建议（示例：基准预测覆盖固定成本）。", descEn: "Record investment risk advice (e.g., base forecast covers fixed costs).", btnZh: "记录财务风险建议（低风险）", btnEn: "Record finance advice (Low risk)" },
+    { roleZh: "工程", roleEn: "Engineering", stageZh: "工程建议", stageEn: "Engineering advice", descZh: "从工程角度记录铺位条件和实施风险（示例：初步踏勘未见重大限制）。", descEn: "Record site constraints and engineering risks (e.g., no major constraints).", btnZh: "记录工程风险建议（低风险）", btnEn: "Record engineering advice (Low risk)" },
+    { roleZh: "总部", roleEn: "Headquarters", stageZh: "商务联审决策", stageEn: "Commercial review decision", descZh: "财务和工程的意见齐备后，由总部决定通过或退回。", descEn: "Finance and engineering have both given input. Headquarters clears the proposal.", btnZh: "GO · 通过联审", btnEn: "GO · Clear commercial review" },
+    { roleZh: "区域团队", roleEn: "Regional team", stageZh: "立项报告", stageEn: "Project approval reports", descZh: "完整版用于审批，脱敏版用于立项通知。两份齐备才能进入下一步。", descEn: "Full report for reviewers & redacted version for announcement. Both required.", btnZh: "提交两份立项报告", btnEn: "Submit both reports" },
+    { roleZh: "区域确认", roleEn: "Regional reviewer", stageZh: "区域会前确认", stageEn: "Regional pre-meeting check", descZh: "区域确认两份报告齐备，再由总部决定是否上会。", descEn: "Regional reviewer confirms the package is complete before HQ review.", btnZh: "确认会前材料", btnEn: "Confirm meeting materials" },
+    { roleZh: "总部", roleEn: "Headquarters", stageZh: "总部上会审批", stageEn: "Meeting submission approval", descZh: "总部先审批上会材料，下一环节作出立项决策。", descEn: "Headquarters clears the package for meeting review.", btnZh: "批准提交会议审议", btnEn: "Approve meeting submission" },
+    { roleZh: "总部", roleEn: "Headquarters", stageZh: "最终立项决策", stageEn: "Final approval decision", descZh: "总部作出最终立项批准决策。", descEn: "Headquarters makes the final project approval decision.", btnZh: "GO · 批准立项", btnEn: "GO · Approve the project" },
+    { roleZh: "总部", roleEn: "Headquarters", stageZh: "总部交接确认", stageEn: "Headquarters handover", descZh: "立项已批准。总部确认移交材料和后续事项。", descEn: "Project approved. Headquarters confirms dispatch of materials.", btnZh: "总部确认移交", btnEn: "Confirm dispatch" },
+    { roleZh: "交接接收方", roleEn: "Receiving team", stageZh: "接收方交接确认", stageEn: "Receiving team handover", descZh: "接收方确认收到材料，双方确认后立项流程结束。", descEn: "Receiving team confirms receipt. Handover closes once both confirm.", btnZh: "接收方确认接收", btnEn: "Confirm receipt" }
+  ];
+  let ankerStepIdx = 0;
+  let ankerLogs = [];
+
+  function drawProceduralPlate(slide, idx) {
+    const w = artCanvas.width;
+    const h = artCanvas.height;
+    const [c1, c2] = slide.palette || ["#1e2b45", "#e6c68b"];
+    const grad = artCtx.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, "#080c15");
+    grad.addColorStop(0.55, c1);
+    grad.addColorStop(1, "#0a0e19");
+    artCtx.fillStyle = grad;
+    artCtx.fillRect(0, 0, w, h);
+
+    artCtx.strokeStyle = "rgba(230, 198, 139, 0.22)";
+    artCtx.lineWidth = 1;
+    for (let r = 52; r <= 196; r += 36) {
+      artCtx.beginPath();
+      artCtx.arc(w * 0.5, h * 0.42, r, 0, Math.PI * 2);
+      artCtx.stroke();
+    }
+
+    const glow = artCtx.createRadialGradient(w * 0.5, h * 0.42, 6, w * 0.5, h * 0.42, 130);
+    glow.addColorStop(0, c2);
+    glow.addColorStop(1, "transparent");
+    artCtx.fillStyle = glow;
+    artCtx.globalAlpha = 0.34;
+    artCtx.beginPath();
+    artCtx.arc(w * 0.5, h * 0.42, 130, 0, Math.PI * 2);
+    artCtx.fill();
+    artCtx.globalAlpha = 1;
+
+    artCtx.fillStyle = "rgba(7, 10, 18, 0.88)";
+    artCtx.beginPath();
+    artCtx.moveTo(0, h);
+    for (let x = 0; x <= w; x += 10) {
+      const y = h * 0.68 + Math.sin(x * 0.016 + idx * 1.2) * 18 + Math.cos(x * 0.032) * 8;
+      artCtx.lineTo(x, y);
+    }
+    artCtx.lineTo(w, h);
+    artCtx.closePath();
+    artCtx.fill();
+  }
+
+  function renderSandbox(type) {
+    const box = document.getElementById("sandboxBox");
+    const en = dioramaLang === "en";
+    if (!type) { box.style.display = "none"; return; }
+    box.style.display = "block";
+
+    if (type === "value-tree-leaves") {
+      const tabs = en
+        ? ["Green · Learn", "Colour · Act", "Clear · Reflect"]
+        : ["绿叶 · 认识", "彩叶 · 行动", "透明叶 · 留言"];
+      const bodies = en
+        ? [
+            "Tree ecology cards: short ecology facts read beside the installation to understand what trees do for urban environments.",
+            `Tree observation activity: "${VALUE_TREE_TASKS.en[leafTaskIdx]}"`,
+            "Visitor messages: choose a value learned from a tree (care or listening), write a one-sentence story, and hang the leaf back."
+          ]
+        : [
+            "树木生态知识卡：让观众在树旁阅读树木在城市微气候与固碳中扮演的角色。",
+            `树木观察任务示例：「${VALUE_TREE_TASKS.zh[leafTaskIdx]}」`,
+            "观众留言：选一个从树身上学到的价值（如关怀或倾听），写成一句故事把透明叶片挂回树上。"
+          ];
+      box.innerHTML = `
+        <div class="sandbox-header"><span>${en ? "INTERACTIVE LEAF SPECIMEN" : "三种叶片互动演示"}</span></div>
+        <div class="sandbox-tabs">
+          ${tabs.map((t, i) => `<button class="sandbox-tab ${i === leafTabIdx ? "active" : ""}" data-ltab="${i}">${t}</button>`).join("")}
+        </div>
+        <div class="sandbox-output">${bodies[leafTabIdx]}</div>
+        ${leafTabIdx === 1 ? `<button class="sandbox-action-btn" id="btnDrawLeafTask">${en ? "Draw another activity" : "抽一条示例任务"}</button>` : ""}
+      `;
+      box.querySelectorAll("[data-ltab]").forEach(btn => {
+        btn.addEventListener("click", () => { leafTabIdx = Number(btn.dataset.ltab); renderSandbox("value-tree-leaves"); });
+      });
+      const drawBtn = document.getElementById("btnDrawLeafTask");
+      if (drawBtn) {
+        drawBtn.addEventListener("click", () => {
+          leafTaskIdx = (leafTaskIdx + 1) % VALUE_TREE_TASKS.zh.length;
+          renderSandbox("value-tree-leaves");
+        });
+      }
+    } else if (type === "hkonnect-flow") {
+      const steps = en
+        ? [
+            { label: "1. Estimate & book", text: "Estimate the cost online by pickup district, destination and luggage size, then confirm date & address on WeChat." },
+            { label: "2. Collect in HK", text: "Meet the customer at the campus/residence pickup point in Hong Kong and arrange transport to the border." },
+            { label: "3. Cross border", text: "Coordinate customs handoff as the luggage moves through the border to the mainland consolidation hub." },
+            { label: "4. Deliver to door", text: "JD Logistics handles final delivery across mainland China with full tracking visibility." }
+          ]
+        : [
+            { label: "1. 估价与预约", text: "在网页按取件区、寄送省份与行李重量/尺寸估算费用，再通过微信确认取件日期与地址。" },
+            { label: "2. 上门取件", text: "与客户在香港宿舍/约定取件点交接，核对单据并安排车辆前往口岸。" },
+            { label: "3. 跨境运输", text: "跟进行李过关清关及运抵内地集运点的交接。" },
+            { label: "4. 内地派送", text: "行李转交京东物流派送到家，客户可实时查询物流轨迹。" }
+          ];
+      const activeIdx = Number(box.dataset.hkIdx || 0);
+      box.innerHTML = `
+        <div class="sandbox-header"><span>${en ? "PICKUP & DELIVERY WORKFLOW" : "取件与配送四步链路"}</span></div>
+        <div class="sandbox-tabs">
+          ${steps.map((s, i) => `<button class="sandbox-tab ${i === activeIdx ? "active" : ""}" data-hk="${i}">${s.label}</button>`).join("")}
+        </div>
+        <div class="sandbox-output">${steps[activeIdx].text}</div>
+      `;
+      box.querySelectorAll("[data-hk]").forEach(btn => {
+        btn.addEventListener("click", () => { box.dataset.hkIdx = btn.dataset.hk; renderSandbox("hkonnect-flow"); });
+      });
+    } else if (type === "anker-simulator") {
+      const done = ankerStepIdx >= ANKER_STEPS.length;
+      const cur = ANKER_STEPS[Math.min(ankerStepIdx, ANKER_STEPS.length - 1)];
+      box.innerHTML = `
+        <div class="sandbox-header">
+          <span>${en ? "EXAMPLE · MALL EXPERIENCE STORE" : "示例门店 · 商场体验店"}</span>
+          <span>${Math.min(ankerStepIdx + 1, ANKER_STEPS.length)} / ${ANKER_STEPS.length}</span>
+        </div>
+        <div class="anker-sim-meta">
+          <span class="anker-sim-badge">${en ? "Role: " + cur.roleEn : "当前角色：" + cur.roleZh}</span>
+          <span class="anker-sim-badge">${en ? "Stage: " + cur.stageEn : "当前环节：" + cur.stageZh}</span>
+        </div>
+        <div class="sandbox-output">
+          ${done
+            ? (en ? "✓ Handover confirmed by both sides. Store approval lifecycle complete." : "✓ 双方交接已确认，建店立项审批全流程闭环完成。")
+            : (en ? cur.descEn : cur.descZh)}
+        </div>
+        <div class="anker-sim-controls">
+          ${!done ? `<button class="sandbox-action-btn" id="btnAnkerNext">${en ? cur.btnEn : cur.btnZh}</button>` : ""}
+          <button class="sandbox-tab" id="btnAnkerReset">${en ? "Start over" : "重新演示"}</button>
+        </div>
+        <div class="anker-log">
+          ${ankerLogs.length
+            ? ankerLogs.slice().reverse().map(l => `<div>• ${l}</div>`).join("")
+            : (en ? "No actions recorded yet. Click above to advance the approval flow." : "暂无操作流水，点击上方按钮推进审批流程。")}
+        </div>
+      `;
+      const nextBtn = document.getElementById("btnAnkerNext");
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          ankerLogs.push(en ? `[${cur.roleEn}] ${cur.stageEn} — Completed` : `[${cur.roleZh}] ${cur.stageZh} — 已完成`);
+          ankerStepIdx++;
+          renderSandbox("anker-simulator");
+        });
+      }
+      document.getElementById("btnAnkerReset").addEventListener("click", () => {
+        ankerStepIdx = 0;
+        ankerLogs = [];
+        renderSandbox("anker-simulator");
+      });
+    }
+  }
+
+  function renderSlide(animate = true) {
+    const en = dioramaLang === "en";
+    const slide = currentItem.slides[currentSlideIdx];
+    const itemIdx = SPECIMEN_ITEMS.findIndex(i => i.id === currentItem.id);
+
+    const updateDOM = () => {
+      document.getElementById("dioramaCrumb").textContent =
+        `${en ? currentItem.categoryEn : currentItem.categoryZh} · ${(en ? currentItem.titleEn : currentItem.titleZh).toUpperCase()}`;
+      document.getElementById("dioramaClose").textContent = en ? "× Close Specimen" : "× 收起标本台";
+      document.getElementById("btnZoomPlate").textContent = en ? "⤢ Inspect Plate" : "⤢ 放大底片观测";
+      document.getElementById("dioramaTip").textContent = en
+        ? "Move cursor for glass tilt · Turn brass dial below"
+        : "移动鼠标观察玻璃折射 · 拨动下方黄铜刻度切换档案";
+      document.getElementById("dialHint").textContent = en
+        ? "Click dial / Scroll / ← → keys to switch chapters"
+        : "点击刻度 / 滚轮 / ← → 键拨动黄铜观测盘";
+
+      document.getElementById("plateCode").textContent = slide.code;
+      document.getElementById("plateMetric").textContent = en ? slide.metricEn : slide.metricZh;
+      document.getElementById("plateMetricSub").textContent = en ? slide.metricSubEn : slide.metricSubZh;
+
+      if (slide.imageUrl) {
+        specimenPhoto.src = slide.imageUrl;
+        specimenPhoto.style.display = "block";
+      } else {
+        specimenPhoto.style.display = "none";
+        drawProceduralPlate(slide, currentSlideIdx);
+      }
+
+      document.getElementById("slideIndex").textContent =
+        `0${currentSlideIdx + 1} / 0${currentItem.slides.length} · ${en ? "ARCHIVE PLATE" : "完整项目档案"}`;
+      document.getElementById("slideTitle").textContent = en ? slide.titleEn : slide.titleZh;
+      document.getElementById("slideBody").textContent = en ? slide.bodyEn : slide.bodyZh;
+
+      // 渲染细节卡片
+      const cardsEl = document.getElementById("slideCards");
+      cardsEl.innerHTML = (slide.cards || []).map(c => `
+        <div class="slide-card-item">
+          <div class="slide-card-head">${en ? c.headEn : c.headZh}</div>
+          <div class="slide-card-desc">${en ? c.descEn : c.descZh}</div>
+        </div>
+      `).join("");
+
+      // 渲染内置交互沙盘
+      renderSandbox(slide.sandboxType);
+
+      // 渲染站外直达链接（不再跳旧 projects.html）
+      const linksEl = document.getElementById("externalLinksRow");
+      linksEl.innerHTML = (slide.links || []).map(lk => `
+        <a class="ext-link-btn" href="${lk.url}" target="_blank" rel="noopener">${en ? lk.labelEn : lk.labelZh}</a>
+      `).join("");
+
+      // 渲染标签
+      const tags = en ? slide.tagsEn : slide.tagsZh;
+      document.getElementById("slideTags").innerHTML = (tags || []).map(t => `<span class="slide-tag">${t}</span>`).join("");
+
+      // 下一站按钮
+      const nextItem = SPECIMEN_ITEMS[(itemIdx + 1) % SPECIMEN_ITEMS.length];
+      document.getElementById("btnNextStation").textContent = en
+        ? `Next · ${nextItem.titleEn} →`
+        : `下一站 · ${nextItem.titleZh} →`;
+
+      // 底部半圆黄铜刻度拨盘
+      dialTrack.innerHTML = currentItem.slides.map((s, idx) => `
+        <button class="dial-node ${idx === currentSlideIdx ? "active" : ""}" data-idx="${idx}">
+          <span class="dial-pip"></span>
+          <span class="dial-label">${en ? s.dialEn : s.dialZh}</span>
+        </button>
+      `).join("");
+
+      dialTrack.querySelectorAll(".dial-node").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentSlideIdx = Number(btn.dataset.idx);
+          document.getElementById("specimenScrollArea").scrollTop = 0;
+          renderSlide(true);
+        });
+      });
+    };
+
+    if (animate) {
+      specimenBox.classList.add("switching");
+      setTimeout(() => {
+        updateDOM();
+        specimenBox.classList.remove("switching");
+      }, 150);
+    } else {
+      updateDOM();
+    }
+  }
+
+  // 对外统一入口：替代所有原本跳转到 projects.html 的点击事件
+  window.openSpecimenDetail = function(stationId, startSlide = 0) {
+    currentItem = SPECIMEN_ITEMS.find(i => i.id === stationId) || SPECIMEN_ITEMS[0];
+    currentSlideIdx = Math.min(startSlide, currentItem.slides.length - 1);
+    dioramaOverlay.classList.add("open");
+    renderSlide(false);
+  };
+
+  window.closeSpecimenDetail = function() {
+    location.href = "index.html";
+  };
+
+  function stepSlide(delta) {
+    const len = currentItem.slides.length;
+    currentSlideIdx = (currentSlideIdx + delta + len) % len;
+    document.getElementById("specimenScrollArea").scrollTop = 0;
+    renderSlide(true);
+  }
+
+  // 3D 鼠标倾角视差
+  document.getElementById("dioramaStage").addEventListener("mousemove", (e) => {
+    if (window.innerWidth <= 840) return;
+    const rect = specimenBox.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    specimenBox.style.transform = `rotateY(${nx * 6}deg) rotateX(${-ny * 5}deg)`;
+  });
+  document.getElementById("dioramaStage").addEventListener("mouseleave", () => {
+    specimenBox.style.transform = "rotateY(0deg) rotateX(0deg)";
+  });
+
+  // 滚轮与方向键拨动刻度
+  let wheelLock = false;
+  dioramaOverlay.addEventListener("wheel", (e) => {
+    if (wheelLock || Math.abs(e.deltaY) < 25) return;
+    const scrollArea = e.target.closest(".specimen-scroll-area");
+    if (scrollArea && scrollArea.scrollHeight > scrollArea.clientHeight) return;
+    wheelLock = true;
+    stepSlide(e.deltaY > 0 ? 1 : -1);
+    setTimeout(() => { wheelLock = false; }, 320);
+  }, { passive: true });
+
+  window.addEventListener("keydown", (e) => {
+    if (!dioramaOverlay.classList.contains("open")) return;
+    if (e.key === "ArrowRight") stepSlide(1);
+    if (e.key === "ArrowLeft") stepSlide(-1);
+    if (e.key === "Escape") { if (lightbox.classList.contains("open")) lightbox.classList.remove("open"); else closeSpecimenDetail(); }
+  });
+
+  document.getElementById("dioramaLangBtn").addEventListener("click", () => {
+    dioramaLang = dioramaLang === "zh" ? "en" : "zh";
+    renderSlide(false);
+  });
+
+  document.getElementById("dioramaClose").addEventListener("click", closeSpecimenDetail);
+  document.getElementById("btnNextStation").addEventListener("click", () => {
+    const idx = SPECIMEN_ITEMS.findIndex(i => i.id === currentItem.id);
+    const nextItem = SPECIMEN_ITEMS[(idx + 1) % SPECIMEN_ITEMS.length];
+    openSpecimenDetail(nextItem.id, 0);
+  });
+
+  // 放大底片灯箱
+  const lightbox = document.getElementById("plateLightbox");
+  const lightboxFrame = document.getElementById("lightboxFrame");
+  document.getElementById("btnZoomPlate").addEventListener("click", () => {
+    const slide = currentItem.slides[currentSlideIdx];
+    const en = dioramaLang === "en";
+    if (slide.imageUrl) {
+      lightboxFrame.innerHTML = `<img src="${slide.imageUrl}" style="max-width:90vw;max-height:74vh;display:block;" />`;
+    } else {
+      const clone = document.createElement("canvas");
+      clone.width = artCanvas.width;
+      clone.height = artCanvas.height;
+      clone.style.width = "min(560px, 88vw)";
+      clone.style.height = "auto";
+      clone.style.display = "block";
+      clone.getContext("2d").drawImage(artCanvas, 0, 0);
+      lightboxFrame.innerHTML = "";
+      lightboxFrame.appendChild(clone);
+    }
+    document.getElementById("lightboxCaption").textContent =
+      `${slide.code} · ${en ? slide.titleEn : slide.titleZh}${en ? " (Click anywhere to close)" : "（点击任意处收起）"}`;
+    lightbox.classList.add("open");
+  });
+  lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+  const previewParams=new URLSearchParams(location.search);
+  dioramaLang=previewParams.get("lang")==="en"?"en":"zh";
+  const previewAlias={anker:"anker-retail",writing:"writing-visuals",oalmr:"campus-life",research:"geography-gis"};
+  const previewId=location.hash.slice(1);
+  openSpecimenDetail(previewAlias[previewId]||previewId);
+</script></body></html>
