@@ -78,9 +78,12 @@ nav.dock{position:fixed;z-index:6;left:0;right:0;bottom:0;display:flex;justify-c
       mount.querySelector('.ak-act').addEventListener('click',()=>{memo=EMPTY();save()});
       return;
     }
-    if(sub==='flow' && typeof history!=='undefined' && typeof location!=='undefined') {
-      const url=new URL(location.href);url.hash=memo.done?'anker/complete':stageURL(memo.at);history.replaceState(null,'',url);
-    }
+    const replaceCheckpoint = path => {
+      if(typeof history==='undefined'||typeof location==='undefined')return;
+      try { const url=new URL(location.href);url.hash=path;history.replaceState(null,'',url); } catch {}
+    };
+    if(sub==='flow')replaceCheckpoint(memo.done?'anker/complete':stageURL(memo.at));
+    const jump = path => { replaceCheckpoint(path);go(path); };
     const render=()=>{
       const at=memo.at, step=STEPS[at], actor=t(step[1]), correct=memo.actor===step[1][1];
       const materials=at===3?[['租赁条件','Lease terms'],['单店损益测算（P&L）','Store P&L forecast']]:at===8?[['完整版立项报告','Full approval report'],['脱敏版立项报告','Redacted report']]:null;
@@ -106,15 +109,15 @@ nav.dock{position:fixed;z-index:6;left:0;right:0;bottom:0;display:flex;justify-c
           if(!correct || (type==='pass'&&pass.disabled))return;
           const extra=needsRisk&&memo.risk!==''?risks[Number(memo.risk)]:type==='return'?(at===7?['补一版保守情景 P&L','Add a conservative P&L scenario']:['补开店计划','Add the store opening plan']):null;
           memo.log.push([at,type,extra]);memo.ticks=[];memo.risk='';
-          if(type==='decline'||(type==='pass'&&at===STEPS.length-1)){memo.done=type==='decline'?'declined':'closed';save();go('anker/complete');return}
+          if(type==='decline'||(type==='pass'&&at===STEPS.length-1)){memo.done=type==='decline'?'declined':'closed';save();jump('anker/complete');return}
           memo.at=type==='return'?(at===7?3:8):at+1;if(type==='return')memo.round++;
-          save();go(stageURL(memo.at));
+          save();jump(stageURL(memo.at));
         }
         pass.onclick=()=>advance('pass');
         const b=mount.querySelector('[data-ak="return"]'), d=mount.querySelector('[data-ak="decline"]');
         if(b)b.onclick=()=>advance('return'); if(d)d.onclick=()=>advance('decline');
       }
-      mount.querySelector('[data-ak="reset"]').onclick=()=>{memo=EMPTY();save();go(stageURL(0))};
+      mount.querySelector('[data-ak="reset"]').onclick=()=>{memo=EMPTY();save();jump(stageURL(0))};
     };
     render();
   };
@@ -130,7 +133,7 @@ const catalog=[
  {id:'canis-minor',zh:'小犬座',en:'Canis Minor',y:'双点 · 简单的轮廓',e:'TWO POINTS · THE LITTLE DOG',d:'小犬座常以两颗较亮的星勾勒。少一点线，也能成为清楚的标记。',f:'Canis Minor is often outlined with two brighter stars. Two points can make a surprisingly clear marker.',points:[[30,31],[74,64]],path:'M30 31l44 33'}
 ];
 const ns='http://www.w3.org/2000/svg';
-let rotation=0;
+let rotation=0, pendingPlate='';
 window.FogModules.stars=(mount,{lang,sub,go,cap})=>{
  const chosen=catalog.find(x=>x.id===sub);
  const label=x=>lang==='en'?x.en:x.zh;
@@ -168,7 +171,7 @@ window.FogModules.stars=(mount,{lang,sub,go,cap})=>{
  dial.addEventListener('pointerup',stop);dial.addEventListener('pointercancel',stop);dial.addEventListener('pointerleave',event=>{if(!drag?.active)stop(event)});
  dial.addEventListener('click',event=>{
   const b=event.target.closest('[data-fog-star]');
-  if(b&&(event.detail===0||Date.now()>suppressUntil))go('stars/'+b.dataset.fogStar);
+  if(b&&(event.detail===0||Date.now()>suppressUntil)){pendingPlate=b.dataset.fogStar;go('stars/'+pendingPlate);}
  });
  dial.addEventListener('keydown',event=>{
   if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();rotate(event.key==='ArrowLeft'?-30:30);}
@@ -177,6 +180,19 @@ window.FogModules.stars=(mount,{lang,sub,go,cap})=>{
  if(chosen){
   const reading=mount.querySelector('.fog-sky-reading'), selected=buttons.find(b=>b.dataset.fogStar===chosen.id);
   reading.id='fog-star-plate';selected.setAttribute('aria-controls',reading.id);
+  if(pendingPlate===chosen.id){
+   pendingPlate='';
+   requestAnimationFrame(()=>{
+    if(!reading.isConnected)return;
+    const title=reading.querySelector('h2');title.tabIndex=-1;title.focus({preventScroll:true});
+    const rect=reading.getBoundingClientRect();
+    const dock=document.querySelector('.dock');
+    const available=dock?.getBoundingClientRect().top??window.innerHeight;
+    if(rect.bottom>available-10){
+     window.scrollBy(0,rect.bottom-available+18);
+    }
+   });
+  }
  }
 };
 })();
