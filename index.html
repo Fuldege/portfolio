@@ -1406,8 +1406,13 @@
     let saved;
     try { saved = localStorage.getItem('anne-world-language'); } catch {}
     let lang = (params.get('lang') || saved) === 'en' ? 'en' : 'zh';
-    const publishedReaders = new Map([['oalmr','campus.html'],['hkonnect','hkonnect.html'],['anker','anker.html'],['research','research.html']]);
-    function projectURL(id) { if(lang==='zh' && publishedReaders.has(id)) return publishedReaders.get(id); return 'projects.html?lang=' + lang + '#' + id; }
+    function galleryURL(project) {
+      return 'gallery.html?p='+encodeURIComponent(project)+'&lang='+lang;
+    }
+    function projectURL(id) {
+      const project=id.split('/')[0];
+      return STATIONS.some(s=>s.project===project) ? galleryURL(project) : 'projects.html?lang='+lang+'#'+id;
+    }
     const oldRoute = location.hash.slice(1);
     if ([...STATIONS.map(s=>s.project),'retail'].includes(oldRoute.split('/')[0])) location.replace(projectURL(oldRoute));
 
@@ -1545,22 +1550,23 @@
     const exhibitReader = document.getElementById('exhibit-reader');
     const exhibitFrame = document.getElementById('exhibit-frame');
 
-    exhibitFrame.addEventListener('load', () => {
-      const doc = exhibitFrame.contentDocument;
-      if (!doc || ![...publishedReaders.values()].includes(doc.location.pathname.split('/').pop())) return;
-      doc.querySelectorAll('a[href="./?lang=zh"]').forEach(link => {
-        link.textContent = '← 返回展厅';
-        link.onclick = event => { event.preventDefault(); exhibitReader.close(); };
-      });
-      doc.addEventListener('keydown',event=>{if(event.key==='Escape') exhibitReader.close()});
+    exhibitFrame.addEventListener('load',()=>{
+      if(exhibitReader.open && exhibitReader.dataset.gallery==='1') exhibitFrame.contentWindow.focus();
+    });
+    exhibitReader.addEventListener('close',()=>{
+      delete exhibitReader.dataset.gallery;
+      exhibitFrame.removeAttribute('src');
     });
     function showExhibitContent(index) {
-      const station = STATIONS[index];
-      const title = station[lang].title;
-      document.getElementById('exhibit-title').textContent = title;
-      document.getElementById('reader-label').textContent = lang === 'zh' ? '雾海展厅  /  项目阅读角' : 'SEA OF FOG  /  READING ROOM';
-      exhibitFrame.title = title;
-      exhibitFrame.src = lang === 'zh' && publishedReaders.has(station.project) ? publishedReaders.get(station.project) : 'specimens.html?lang=' + lang + '#' + station.project;
+      if(exhibitReader.open)return;
+      const station=STATIONS[index];
+      closeDrawer();
+      for (const code of Object.keys(keys)) keys[code]=false;
+      player.targetX=null;
+      player.openOnArriveIdx=-1;
+      exhibitFrame.title=station[lang].title;
+      exhibitReader.dataset.gallery='1';
+      exhibitFrame.src=galleryURL(station.project);
       exhibitReader.showModal();
     }
     exhibitButton.onclick = () => showExhibitContent(pavilionState.stationIdx);
@@ -1605,24 +1611,7 @@
     function enterPavilion(stationIdx) {
       discoveredGround.add(stationIdx);
       updateDiscoveryHUD();
-      closeDrawer();
-      triggerTransition('zoom-in', () => {
-        viewMode = 'PAVILION';
-        pavilionState.stationIdx = stationIdx;
-        pavilionState.length = 480 + Math.max(0, STATIONS[stationIdx][lang].exhibits.length - 1) * 380 + 430;
-        pavilionState.px = 240;
-        pavilionState.py = H * 0.78;
-        pavilionState.vx = 0;
-        pavilionState.vy = 0;
-        pavilionState.facing = 1;
-        pavilionState.grounded = true;
-        pavilionState.targetX = null;
-        pavilionState.camX = 240;
-        pavilionState.nearExhibitIdx = 0;
-        pavilionState.scarf = createScarf(240, H * 0.78);
-        syncTopHUDForMode();
-        openDrawer('pavilion', stationIdx, 0);
-      });
+      showExhibitContent(stationIdx);
     }
 
     function enterAstrolabe(starIdx) {

@@ -1,0 +1,594 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>雾海展厅 · Anker Innovations · V3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 40% 40%,#172737,#070d18 66%,#050912);color:#f5efde;font:15px system-ui;--g:#e7c992;--line:#ae936855;--d:#9fb7c8}button{font:inherit;color:inherit;border:1px solid #dcc29366;background:#0b1320aa;cursor:pointer;border-radius:30px;padding:9px 17px;transition:.22s}button:hover,button.on,button:focus-visible{background:#e9c99222;color:var(--g);border-color:var(--g);box-shadow:0 0 18px #e8bd681a}button:focus-visible{outline:2px solid white}header,footer,nav,.row{display:flex;justify-content:space-between;align-items:center;gap:10px}header{height:10dvh;padding:0 3vw}small,header strong{font:12px system-ui;letter-spacing:.24em;color:var(--g)}main{width:91%;max-width:1600px;margin:2vh auto;height:71dvh;display:grid;grid-template-columns:52% 48%;border:1px solid #b29b70;border-radius:12px;overflow:hidden;background:linear-gradient(125deg,#25344366,#0b0f1b 86%);box-shadow:0 0 0 3px #c8a97620,0 30px 90px #0009}figure{margin:0;position:relative;background:radial-gradient(ellipse at 52% 44%,#345065,#112538 53%,#080f1d);border-right:1px solid var(--line);min-height:0;overflow:hidden;display:flex;flex-direction:column}figure:before{content:'';position:absolute;inset:0;background:repeating-radial-gradient(circle at 50% 43%,transparent 0 60px,#edc98a16 61px,transparent 62px);pointer-events:none}.plate{padding:22px 5% 0;z-index:1}#art{min-height:0;flex:1;z-index:1}svg{width:100%;height:100%;display:block;overflow:visible}#tools{padding:12px 5% 22px;background:linear-gradient(transparent,#060c18db);z-index:2;text-align:center;color:var(--g);line-height:1.65}#tools button{padding:6px 15px;font-size:14px;margin:3px}#tips{font-size:13px;color:#d6e4eb;margin-top:9px}article{min-height:0;padding:6% 8%;overflow:auto;scrollbar-width:thin;scrollbar-color:#bea77b66 transparent}h1,h2{font:normal clamp(25px,2.45vw,43px)/1.4 Georgia,"Songti SC","Noto Serif CJK SC",serif;margin:22px 0}p{font-size:clamp(15px,1.14vw,20px);line-height:2.05;color:#d2dae2;white-space:pre-line}nav{margin:5vh auto 0;width:76%;border-top:1px solid #af926599;gap:0}nav button{flex:1;padding:0;border:none;background:none;font-size:14px;color:#a6afbc;letter-spacing:.07em}nav button:hover,nav button.on{box-shadow:none;background:none}nav button:before{content:'';display:block;margin:-6px auto 14px;width:10px;height:10px;border:1px solid #987e55;border-radius:100%;background:#0a101a}nav button.on:before{background:var(--g);border-color:white;box-shadow:0 0 17px #ffcd73,0 0 6px #ffcd73}footer{justify-content:center;color:#8994a5;font-size:12px;margin:2vh 0}input{accent-color:var(--g);width:65%;display:block;margin:10px auto}g[data-zone]{cursor:pointer}g[data-zone]:hover,g[data-zone]:focus{filter:brightness(1.45);outline:none}#scene{animation:fade .5s ease-out}@keyframes fade{from{opacity:.3;transform:translateY(7px)}}.big main{display:block;width:94%;height:86dvh;margin:0 auto}.big figure{height:100%}.big :is(article,nav,footer){display:none}[hidden]{display:none!important}
+#hall{overflow-x:auto;display:flex;gap:0;scroll-snap-type:x mandatory;scrollbar-width:none;background:linear-gradient(#0a1221,#1b2b43 82%,#768ca6 82.2%,#070c17 82.5%);height:77dvh;padding:0 max(0px,calc(50vw - 190px))}#hall button{scroll-snap-align:center;flex:none;width:min(380px,88vw);border:1px solid #809ab329;border-radius:200px 200px 0 0;background:radial-gradient(ellipse at 50% 45%,#82dbff12,transparent 60%);position:relative;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:1vh;opacity:.56}#hall button.on{opacity:1;background:radial-gradient(ellipse at 50% 50%,#ffd29723,transparent 65%);box-shadow:none}#hall button:before{content:'';position:absolute;inset:8% 6% 22%;clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);background:linear-gradient(#a5d6ff42,transparent)}#hall button.on:before{background:linear-gradient(#fbdca46e,transparent)}#hall svg{height:39%;z-index:1}#hall button:after{content:'';position:absolute;bottom:17.8%;height:11%;width:33%;background:#060d19;border-top:4px solid #bca479}#hall h2{font-size:21px;margin:5px}#hall span{font-size:12px;color:var(--g)}#hall button.on svg{filter:drop-shadow(0 0 14px #ffc55044)}#walk{display:flex;justify-content:center;align-items:center;gap:18px;height:12dvh}
+@media(max-width:780px){header{height:62px}header strong{font-size:10px;text-align:center;letter-spacing:.08em}button{font-size:12px;padding:7px 10px}main{display:flex;flex-direction:column;height:calc(100dvh - 155px);margin:0 auto;width:94%}figure{flex:none;height:56%;border-bottom:1px solid var(--line)}.plate{padding:9px 4% 0}small{font-size:10px}.plate button{padding:5px 10px}#tools{padding:5px 2% 9px;font-size:12px}#tools button{padding:4px 9px;font-size:12px}#tips{margin-top:3px;font-size:11px}article{padding:15px 6%}h1{font-size:22px;margin:9px 0}p{font-size:14px;line-height:1.8;margin-top:8px}nav{width:96%;margin-top:24px}nav button{font-size:11px;letter-spacing:0}footer{font-size:10px;margin:10px auto}#hall{padding:0 6vw}#walk{font-size:12px}.big main{height:calc(100dvh - 75px)}}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background-color:#060b15;--bay:min(86vw,clamp(390px,36vw,650px))}
+*{scrollbar-color:#877756 transparent;scrollbar-width:thin}
+header{height:clamp(64px,10dvh,100px);padding-inline:4.5vw}
+header strong{font-weight:500;line-height:1.65}
+main{margin:1.5dvh auto 0;height:71dvh}
+article{padding:clamp(30px,4vw,72px) clamp(30px,4vw,74px);scrollbar-gutter:stable;scroll-padding:32px}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC",Georgia,serif;letter-spacing:.045em;line-height:1.52;text-wrap:balance}
+h1{font-size:clamp(24px,2.1vw,38px);margin:22px 0 28px}
+p{letter-spacing:.035em;line-height:2.04;font-size:clamp(15px,1.12vw,19px);text-align:justify;white-space:normal;margin:0 0 1.45em}
+p:last-child{margin-bottom:0}
+.plate{padding:clamp(16px,3vh,34px) 6% 0}
+#art{padding:1vh 6% 0}
+#art svg{overflow:hidden}
+#tools{padding:1.5vh 5% 3vh}
+#tools button{margin:4px 5px;padding:8px 19px;letter-spacing:.05em}
+#tips{margin:10px auto 0;line-height:1.7;letter-spacing:.025em}
+nav{margin:5.2vh auto 0}footer{line-height:1.7}
+#lobby{position:fixed;inset:0;z-index:0;background:#070e1c;isolation:isolate}
+body:has(#lobby:not([hidden])) header{position:relative;z-index:3;background:linear-gradient(#070d19ed,transparent)}
+#sky{position:absolute;inset:0 0 20%;overflow:hidden;pointer-events:none}
+#sky svg{position:absolute;left:-15%;width:130%;transform:translateX(var(--shift,0px))}
+#hall{position:absolute;inset:0;display:flex;align-items:stretch;width:100%;height:auto;padding:0 calc((100vw - var(--bay))/2);background:none;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;touch-action:pan-x}
+#hall button{width:var(--bay);height:100%;border:none;border-radius:0;padding:0;background:none;opacity:1;display:block;box-shadow:none;color:#f6ecd7}
+#hall button:before,#hall button:after{display:none}
+#hall .arch{position:absolute;inset:12% 1% 20%;border:1px solid #bfa57555;border-radius:50% 50% 0 0 / 41% 41% 0 0;box-shadow:0 -14px 0 #0a1422,0 -15px 0 #a6b9c633,0 -30px 0 #0d1726,0 -32px 0 #112135,inset 0 0 75px #03091599;background:linear-gradient(#10203922,#0a152655 47%,#081321e8)}
+.arch:after{content:"";position:absolute;inset:2% 3% 0;border:1px solid #efdbad22;border-bottom:none;border-radius:inherit}
+#hall .beam{position:absolute;inset:13% 4% 28%;background:linear-gradient(#ffe9ad61,#fad69308);clip-path:polygon(47% 0,53% 0,97% 100%,3% 100%);opacity:.15;transition:opacity .5s}
+#hall .on .beam{opacity:1}
+#hall .lamp{position:absolute;top:13%;left:47%;width:6%;height:3px;background:#91a2ab;border-radius:100%}
+#hall .on .lamp{background:#fff5cc;box-shadow:0 0 18px 5px #ffd99999}
+#hall .label{position:absolute;top:19%;left:8%;right:8%;opacity:.62;transition:.4s}
+#hall .on .label{opacity:1}
+#hall h2{font-size:clamp(18px,min(1.7vw,3.2vh),30px);margin:1.4vh 0 .7vh;letter-spacing:.05em}
+#hall .label span{color:#b9cbd6;font-size:clamp(12px,1vw,15px);line-height:1.8;display:block;letter-spacing:.04em}
+#hall .model{position:absolute;left:10%;right:10%;top:34%;bottom:31%;transition:.5s;filter:brightness(.64) saturate(.65)}
+#hall .model svg{width:100%;height:100%;filter:none}
+#hall .on .model{filter:drop-shadow(0 8px 15px #020816) brightness(1.15);transform:translateY(-1.2vh)}
+#hall button:hover .model{filter:brightness(1.22);transform:translateY(-2vh)}
+#hall .base{position:absolute;top:69%;height:11%;left:25%;width:50%;border-top:2px solid #8fa3b4;background:linear-gradient(90deg,#0d1b2c 5%,#1a2633 6%,#0a1422 10%,#101f2e 90%,#081321 91%);display:grid;place-items:center}
+#hall .on .base{border-color:#ffeac2;box-shadow:0 -9px 25px -7px #ffc4708c}
+#hall .base span{padding:6px 12px;border:1px solid #b798644f;color:#aeab9e;letter-spacing:.12em}
+#hall .on .base span{color:#ffdc98;border-color:#efbd7488}
+#hall .reflection{position:absolute;top:80%;height:13%;left:23%;width:54%;clip-path:polygon(5% 0,95% 0,100% 100%,0 100%);background:linear-gradient(#45628438,transparent);opacity:.4}
+#hall .on .reflection{background:linear-gradient(#e4b37355,transparent)}
+#floor{position:absolute;inset:80% 0 0;border-top:1px solid #95b1c1aa;background:linear-gradient(#142338,#080e1bf5 66%),repeating-linear-gradient(110deg,#132135 0 80px,#223956 81px)}
+#walker{position:absolute;height:13vh;width:12vh;bottom:19.3%;left:calc(50% - var(--bay)*.34 - 9vh);pointer-events:none;filter:drop-shadow(0 3px 5px #000a)}
+#walk{position:absolute;bottom:3%;width:100%;height:10%;display:flex;justify-content:center;gap:clamp(12px,3vw,42px)}
+#walk button{width:42px;height:42px;padding:0}
+#walk button:disabled{opacity:.25}
+#rail{min-width:min(44vw,480px);display:flex;gap:10px;align-items:center;justify-content:center}
+#rail button{width:auto;min-width:30px;height:34px;border:0;flex:1;border-radius:0;background:none;box-shadow:none;color:var(--d);font-size:13px;letter-spacing:.04em}
+#rail button.on{color:var(--g);border-bottom:1px solid}
+#dust{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#dust i{position:absolute;width:2px;height:2px;background:#ffedbc;border-radius:100%;box-shadow:0 0 5px gold;animation:drift 8s infinite alternate ease-in-out}
+@keyframes drift{from{transform:translate(-6px,10px);opacity:.05}to{transform:translate(8px,-21px);opacity:.75}}
+@media(max-width:780px){header{height:60px;padding-inline:3vw}header strong{font-size:9px;max-width:40vw}header button{padding:8px 10px}main{margin:0 auto;height:calc(100dvh - 148px)}article{padding:19px 6% 28px}h1{font-size:21px;margin:10px 0 14px}p{font-size:14px;line-height:1.9;margin-bottom:1.1em}.plate{padding:10px 5% 0}#tools{padding:0 3% 10px}#tools button{padding:5px 11px;margin:3px}#tips{font-size:11px;margin:5px auto 0}nav{margin-top:25px}nav button{font-size:11px}footer{font-size:10px;margin:10px 0}#rail{gap:2px;width:61%}#rail button{font-size:0}#rail button:before{content:attr(data-n);font:13px Georgia}#hall h2{font-size:19px}#walker{left:calc(50% - var(--bay)*.30 - 7vh)}}
+@media(max-height:590px){header{height:48px}#hall .label{top:16%}#hall .label span,footer{display:none}#hall h2{font-size:16px;margin:4px}#hall .base span{font-size:10px;padding:3px}#walk button{height:29px;width:29px}#walk{bottom:2%}main{display:grid;grid-template-columns:52% 48%;height:calc(100dvh - 108px)}figure{height:100%}#tools{padding:0 2% 6px;font-size:11px}#tools button{padding:4px 9px;font-size:11px}#tips{margin:0;font-size:10px}.plate{padding:6px 4% 0}nav{margin-top:21px}article{padding:16px}h1{font-size:18px;margin:9px 0}p{font-size:13px}.big main{height:calc(100dvh - 56px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#hall button.on{background:none;box-shadow:none}
+#hall button:focus-visible{outline-offset:-8px}
+#hall{user-select:none}
+#hall.moving{scroll-snap-type:none}
+#hall.moving button{cursor:grabbing}
+#hall button .label span{color:#d6e2ed}
+#hall .arch{background:linear-gradient(#10203944,#0a15265e 47%,#081321eb)}
+#hall .label{padding:0 4%;text-shadow:0 2px 8px #020715}
+#hall button:not(.on) .base span{font-size:0;padding:0;border:none}
+#hall button:not(.on) .base span:after{content:'✧';font-size:18px}
+#hall button:hover .base span:after{color:#ffdc98}
+#walker{max-width:18vw}
+body:has(#lobby:not([hidden])){overflow:hidden}
+@media(min-width:781px) and (max-width:1100px){#rail{min-width:60vw}}
+@media(max-width:480px){#hall h2{font-size:17px;letter-spacing:.01em}#hall .label{left:4%;right:4%}#hall .model{left:4%;right:4%}#walker{left:1vw}#hall .base{width:58%;left:21%}}
+#scale{display:none}body:has(#lobby:not([hidden])) #scale{display:block}#scale{font-size:12px;letter-spacing:.05em;padding:8px 13px}
+#help{position:absolute;bottom:1.7%;left:0;right:0;text-align:center;font-size:11px;color:#9dabbc;letter-spacing:.13em;pointer-events:none}
+@media(max-height:590px){#help{display:none}}
+</style><style id="museum">body{--bay:28vw}
+#sky{opacity:.53;filter:saturate(.8)}
+#sky:after{content:"";position:absolute;inset:0;background:linear-gradient(#070f1dd9,transparent 53%,#33435a55 76%,#071423af)}
+#hall .arch{inset:13% 0 20%;border:1px solid #91b3c52e;border-radius:50% 50% 0 0/29% 29% 0 0;box-shadow:0 -10px 0 #0d1a2b,0 -11px 0 #405467,0 -20px 0 #0a1524,inset 0 0 50px #050c1966;background:linear-gradient(#0b172644,transparent 54%,#0b172687)}
+#hall .arch:after{inset:1.6% 3% 0;border-color:#bcd9ea21}
+#hall button{overflow:visible}
+#hall button:after{display:block;content:"";position:absolute;top:32%;bottom:20%;left:auto;right:-2%;width:4%;height:auto;background:linear-gradient(90deg,#182b3e,#0c1524 36%,#0c1625 80%,#213446);border-top:4px double #42596b;border-bottom:6px double #35495b;box-shadow:0 -9px 0 -2px #17283a;z-index:1}
+#hall .lamp{top:17%;height:2px}
+#hall .beam{inset:17% 6% 25%;opacity:.18;clip-path:polygon(47% 0,53% 0,87% 100%,13% 100%);background:linear-gradient(#c6dff15e,#d2e7ff21)}
+#hall .on .beam{background:linear-gradient(#ffdeb460,#f8d49f15 55%,#f5c27335);opacity:.85}
+#hall .label{top:auto;bottom:55%;left:2%;right:2%;transition:.45s;opacity:.68}
+#hall .label small{font-size:10px;letter-spacing:.24em}
+#hall h2{font-size:clamp(15px,1.25vw,22px);line-height:1.6;margin:10px auto 8px;letter-spacing:.07em}
+#hall .label span{font:13px/1.65 system-ui;opacity:0;transition:.35s;display:block}
+#hall .on .label span,#hall button:hover .label span{opacity:1}
+#hall .model{top:auto;height:22dvh;bottom:29%;left:6%;right:6%;filter:brightness(.78) saturate(.64)}
+#hall .on .model{transform:translateY(-.4vh);filter:brightness(1.16) drop-shadow(0 5px 13px #ffc77524)}
+#hall button:hover .model{transform:translateY(-1vh)}
+#hall .base{top:71%;height:9%;width:39%;left:30.5%;background:linear-gradient(90deg,#0c1523,#171f2c 6%,#07101d 8%,#0c1826 90%,#060e18 91%);border-top:1px solid #738296}
+#hall .base:before{content:"";position:absolute;top:-1px;left:-6%;right:-6%;height:6px;background:#101c2a;border-top:1px solid #8399a6}
+#hall .on .base:before{border-color:#ffe1a2;box-shadow:0 -4px 14px #ffd49433}
+#hall .base span{border:none!important;padding:5px;font-size:12px;letter-spacing:.09em}
+#hall .reflection{left:30%;width:40%;height:9%;opacity:.27}
+#walker{height:8.6dvh;width:7.2dvh;bottom:19.5%;left:calc(50% - var(--bay)*.31 - 5dvh)}
+#rail{min-width:min(56vw,670px);gap:14px}
+#walk button{height:35px;width:35px;font-size:12px}
+#rail button{width:auto;height:36px;white-space:nowrap}
+#floor{background:linear-gradient(#172639,#0a1322 47%,#070d18);border-top:1px solid #6c879a}
+#walk{bottom:2.8%}
+#dust{opacity:.54}
+main{width:86vw;height:69dvh;margin:2.5vh auto 0;grid-template-columns:50% 50%}
+#art{padding:1vh 7%}
+article{padding:clamp(26px,3.5vw,66px) clamp(30px,3.7vw,68px)}
+h1{font-size:clamp(23px,2vw,35px);margin:18px 0 25px}
+#tools button{border-radius:3px;border-color:transparent;padding:6px 13px;font-size:13px;color:#b4cad7;background:transparent}
+#tools button.on,#tools button:hover{color:#f6d79b;border-color:#ddbf7955;background:#ebba6311;box-shadow:none}
+#tools{font-size:13px}
+#tools input{max-width:290px}
+nav{width:72%}
+#tips{font-size:12px}
+@media(max-width:1000px){body{--bay:33vw}#hall .base{width:46%;left:27%}#rail{gap:6px;min-width:64vw}}
+@media(max-width:780px){body{--bay:60vw}#rail{min-width:58vw}#rail button{font-size:0}#hall .model{height:21dvh}#hall .label{bottom:55%}#hall .label span{font-size:12px}#hall h2{font-size:16px}#hall .base{width:48%;left:26%}main{width:93vw;height:calc(100dvh - 154px);margin:3px auto}nav{width:94%}article{padding:20px 6%}h1{font-size:20px;margin:10px 0 15px}#tools button{padding:4px 10px;margin:2px;font-size:12px}#tips{font-size:11px}}
+@media(max-width:480px){body{--bay:73vw}#walker{left:calc(50% - var(--bay)*.30 - 6dvh)}}
+@media(max-height:590px){body{--bay:32vw}#hall .label span{display:none}#hall h2{font-size:14px;margin:4px}#hall .base{width:52%;left:24%}#hall .base span{font-size:10px}main{height:calc(100dvh - 108px)}article{padding:17px 7%}#walk button{height:28px}#tools{padding:1px 0 3px}#tips{margin:0}#art{padding:0 5%}}
+</style>
+<style>#art img{width:100%;height:100%;display:block;object-fit:contain;filter:drop-shadow(0 5px 14px #03102077)}
+#paper a,summary{color:var(--g);cursor:pointer;line-height:2}
+summary{margin:22px auto 14px;border-top:1px solid var(--line);padding-top:15px}
+figure{background:radial-gradient(ellipse at 52% 44%,var(--tint),#112035 61%,#080f1d)}
+#sky{opacity:.77}#hall .on .beam{background:linear-gradient(var(--light),transparent);opacity:.44}
+#hall .on .lamp{box-shadow:0 0 22px 7px var(--light)}
+#hall h2{font-size:clamp(15px,1.3vw,24px);line-height:1.45}
+header{position:relative;z-index:2}#brand{position:absolute;left:50%;transform:translateX(-50%);text-align:center;max-width:46%;letter-spacing:.15em;font-size:14px}
+#actions{display:flex;gap:10px}#next.exit{color:var(--g);width:auto;padding:0 11px}
+#lobby{animation:arrive .45s ease-out}
+@keyframes arrive{from{opacity:.4}to{opacity:1}}
+#art{overflow:hidden;position:relative}
+#tools input{min-height:20px}#paper{overscroll-behavior:contain}
+#hall button:not(.on) .label{opacity:.84}
+#art svg{max-height:100%}
+@media(max-width:780px){#brand{font-size:11px;max-width:36%;letter-spacing:.06em;line-height:1.35}#actions{gap:4px}#actions button,#back{padding:7px 9px}#rail{min-width:0;width:55%}#walk{gap:10px}#walk #rail{gap:0}#walk #next.exit{font-size:11px}#tools button{min-height:32px}nav button{min-width:0;overflow-wrap:anywhere;font-size:11px}#hall .label span{font-size:11px}#help{font-size:10px}#art{padding:0 3%}}
+@media(max-width:480px){#brand{max-width:30%;font-size:10px}#actions button{padding:6px 7px}#help{letter-spacing:.03em}#rail button{min-width:25px}}
+@media(max-height:590px){#brand{font-size:11px}#hall .label h2{line-height:1.3}#tools button{min-height:24px}}
+</style><header><button id=back></button><strong id=brand></strong><div id=actions><button id=exit></button><button id=lang></button><button id=reset></button></div></header>
+<section id=reader><main><figure><div class="row plate"><small id=code></small><button id=zoom>⤢ 放大底片</button></div><div id=art></div><div id=tools></div></figure><article tabindex="-1" style="outline:none" id=paper></article></main><nav id=dial></nav><footer id=notes>拨动刻度或使用 ← → 切换章节　·　所有场景及数据均为虚构示例</footer></section>
+<section id=lobby hidden><div id=sky></div><div id=floor></div><div id=hall></div><div id=dust></div><svg id=walker viewBox="0 0 100 120" aria-hidden="true"><ellipse cx="72" cy="114" rx="25" ry="4" fill="#04091499"/><path fill="#060e1c" d="M61 43Q52 57 43 98L63 96L62 113H69L74 93L80 113H89L81 93L94 87Q82 68 79 45Z"/><circle fill="#07101c" cx="70" cy="32" r="16"/><path d="M60 23Q49 12 47 31T36 51Q54 49 60 23" fill="#060e1c"/><path d="M59 45Q42 38 34 48T5 48Q20 69 37 55T62 52L81 51L82 43Z" fill="#ec805d"/><path d="M73 16Q88 23 85 36" stroke="#edcb92" fill="none"/></svg><div id=help>左右移动　·　靠近点亮　·　点击展品打开底片</div><div id=walk><button id=prev>◀</button><div id=rail></div><button id=next>▶</button></div></section>
+<script>
+const stories={
+ "value-tree": {
+  "zh": [
+   [
+    "纸箱又长成了树",
+    "材料的使用是一场可循环的物理重生。我们将废弃的纸箱撕拉、拼贴，构成树干的主体，同时也在校园中收集掉落的白千层树皮进行装点。这构成了一棵树的生命循环，从自我生长，成为被使用的纸类原料，最后反哺回我们的树木装置。我们把树安置在窗前。透过悬挂的叶片，恰好可以看到窗外的树。"
+   ],
+   [
+    "三种叶片",
+    "绿色的叶片上写着有关树的知识，彩色的叶片上是留给观众的任务。至于透明的叶片，我们把它留白，等着观众写下自己的故事，再挂回树上。"
+   ],
+   [
+    "我参与的部分",
+    "我参与了树木生态资料的搜集与整理，也和大家一起讨论这棵树该怎么搭、叶片该怎么挂。最后，我把研究中有关树木与周围环境的内容写进了绿色的叶片里。"
+   ]
+  ],
+  "en": [
+   [
+    "Materials & structure",
+    "We built the trunk from discarded cardboard and covered it with Melaleuca bark. I helped plan the structure."
+   ],
+   [
+    "Three kinds of leaves",
+    "Green leaves explain tree ecology, coloured leaves offer activities, and transparent leaves invite visitors to leave messages."
+   ],
+   [
+    "My contribution",
+    "I researched tree ecology and helped turn that research into content for the installation."
+   ]
+  ],
+  "intro": ""
+ },
+ "writing": {
+  "zh": [
+   [
+    "随笔与旅行观察",
+    "旅行是我短暂脱离原有生活秩序的一种方式，它由一系列随机但又必然的概率事件构成，我喜欢体察不同城市的节律。\n\n我最喜欢用双脚丈量一座城市。喜欢观察不同城市中人们生活的状态，也会不自觉地将其与自己所熟悉的环境进行比较。不同的经纬度、气候与风土人情，造就了不一样的道路、建筑、方向与节奏，地理专业的学习或多或少也影响了我观察一座城市的方式。\n\n除此之外，我也会写一些对于社会现象的思考，以及一些仅代表当下心境的、零零散散的文字。"
+   ],
+   [
+    "影视剪辑",
+    "我对于一部影视作品的喜爱，有时候会延续到它完结之后很长的一段时间。重新排列原有的镜头，选择一首与人物情感相契合的音乐，甚至是反复调整某一句歌词与某一个眼神出现的时间。在这个过程中，我也完成了一次对于原作品的私人创造。"
+   ],
+   [
+    "歌单",
+    "音乐是具有记忆与情感属性的。\n\n有时候重新听到一首歌，会连带着想起当时所处的城市、季节、天气，甚至是那一段时间自己的精神状态。很多时候，我所经历的事件会与特定的歌曲绑定，成为一块块记忆碎片的铭牌。\n\n我也喜欢按照不同的情绪与使用场景整理歌单。某种程度上，这些歌单也构成了我不同时期的生活切片。"
+   ]
+  ],
+  "en": [
+   [
+    "Essays & travel notes",
+    "I share essays and travel observations on Xiaohongshu."
+   ],
+   [
+    "Video edits",
+    "I share my video edits on Bilibili."
+   ],
+   [
+    "Playlists",
+    "I also make and share playlists."
+   ]
+  ],
+  "intro": ""
+ },
+ "oalmr": {
+  "zh": [
+   [
+    "香港中文大学学术交流处",
+    "我一直觉得，去往一个陌生的地方，接触一种不同的生活方式，是一件具有极大诱惑力的事情。或许这也是我对学生交流项目感兴趣的原因之一。\n\n我负责香港中文大学学术交流处（内地及地区）官方 Instagram 账号的运营，同时参与微信公众号的编辑以及各类中英文宣传物料的制作。\n\n每一个交流项目都有不同的目的地、行程安排、招募对象与资助条件。如何在大量相对同质化的信息中提取出每个项目独有的吸引力，是我在进行内容创作时需要考虑的问题。\n\n我喜欢从目的地本身寻找设计灵感，利用当地的自然景观、建筑与人文特色进行色彩与构图的搭配，在保留学校官方视觉规范的基础上，赋予每一个项目一些自己的辨识度。"
+   ],
+   [
+    "香港中文大学普通话剧社",
+    "我喜欢戏剧中所蕴含的想象空间。相同的文字经过不同人的阅读、理解与演绎，会衍生出截然不同的情绪与表达。\n\n我在其中负责的是剧目衍生的视觉创作与宣传工作。围绕剧本的内容、人物关系以及整体的情绪基调，进行宣传物料与剧目周边的设计，同时负责小红书与微信公众号的宣发统筹。\n\n我很享受将一些抽象的文字与情绪进行视觉转译的过程。设计恰好提供了一种将私人想象具象化的可能，也让我得以用自己的方式参与一部戏剧的创作。"
+   ],
+   [
+    "香港中文大学内地生迎新营",
+    "从参与一场迎新营的新生，到成为下一届迎新营的筹备者，是一件颇有传承意味的事情。\n\n我参与了这场规模约六百人的大型学生活动，负责迎新营的物料统筹，包括帆布袋、胸针、新生手册等物料的制作与供应商对接，同时参与活动流程的规划、场地协调以及各小组之间的沟通与执行。\n\n一件物料从电脑屏幕上的设计稿变成几百份真实存在的实物，中间需要考虑材质、尺寸、工艺、成本以及制作周期。设计也因此有了很多现实层面的约束。\n\n而我个人很喜欢这种具有实体性的创作。它们有机会伴随着某个人度过一段相当长的时间，甚至在许多年后，成为某一段校园记忆的物质载体。"
+   ],
+   [
+    "M Sing 校园歌手大赛",
+    "音乐在我的生活中占据了相当大的比重。对于一个喜欢听歌、也喜欢摄影的人而言，参与一场音乐比赛的影像创作，似乎是一件顺理成章的事情。\n\n我在校园歌手大赛中担任技术指导，前期参与宣传照与宣传片的拍摄，比赛期间负责现场视频录制及部分活动执行。\n\n相较于可以反复调整的平面设计与后期剪辑，现场摄影摄像有着很强的即时性。灯光、人物的表情、动作以及舞台调度都在不断变化，留给拍摄者判断和选择的时间很短。\n\n我喜欢这种偶然性。某一束光恰好落在某一个人的身上，某一个表情恰好与音乐的情绪重叠，而这些瞬间恰好被镜头捕捉。"
+   ]
+  ],
+  "en": [
+   [
+    "Official Instagram & publicity",
+    "I run @oalmr_cuhk, the official Instagram for CUHK’s Office of Academic Links (Mainland and Regional), and make recruitment posters and materials for student programmes."
+   ],
+   [
+    "Mandarin Drama Society · publicity",
+    "I designed promotional materials and merchandise for productions and coordinated publicity on Xiaohongshu and WeChat."
+   ],
+   [
+    "Orientation camp",
+    "I coordinated tote bags, pins, handbooks and suppliers for a camp of around 600 students, and helped manage rooms and group schedules."
+   ],
+   [
+    "M Sing · filming & event support",
+    "I shot promotional videos and photos, recorded the performances and helped run the event on the day."
+   ]
+  ],
+  "intro": "大学是一个拥有很多试错机会的地方。我对于很多事物都有着一些或深或浅的兴趣，也很乐意尝试将这些兴趣转化为一些实际的产出。\n\n我喜欢所有美的事物，也热衷于尝试创造一些美的事物。\n\n于是我尝试过平面设计、摄影摄像、社交媒体运营、活动策划，也参与过一些大型校园活动的组织与执行。那些散落在课业之外的时间，构成了我大学生活中相当丰富的一部分。"
+ },
+ "hkonnect": {
+  "zh": [
+   [
+    "一次学生创业尝试",
+    "作为这项服务的潜在消费者，我们对于其中的需求有着相当直观的感受。\n\n香港与内地之间的距离有时候很近，但当你需要携带三四个行李箱，辗转于宿舍、交通工具与口岸之间时，这段距离就会被无限放大。\n\n我们尝试将上门取件、跨境运输与内地物流配送串联起来，让行李能够从香港的住所直接抵达内地的家中。\n\n在项目运营的两年里，我们累计为超过 100 位客户提供了跨境行李托运服务。"
+   ],
+   [
+    "网站的设计与搭建",
+    "我负责了 HKonnect 官网的设计、搭建与发布。\n\n在设计网站时，我尝试代入一个第一次接触我们的消费者的视角。\n\n我的行李能不能寄？需要多少钱？什么时候可以取件？行李离开我的视线之后，又会经历什么？\n\n围绕这些问题，我将服务流程、分区价目表、费用预估、预约方式与常见问题整合进网站。当时的用户可以根据取件区域、目的地、行李重量及尺寸进行初步的费用测算。"
+   ],
+   [
+    "从一条微信消息到一次签收",
+    "除了网站的搭建，我也直接参与了客户咨询、订单沟通、上门取件安排以及跨境运输与末端配送的协调。\n\n我觉得行李托运是一项很有意思的生意。我们所运输的物品，其市场价值与它对于所有者而言的价值，往往并不对等。\n\n一件穿了很多年的衣服、一本写满批注的书，甚至是一些旁人看来毫无价值的小物件，都有可能具有不可替代性。\n\n而一个素未谋面的人，愿意将这些东西交付给我们，本身就是一件需要相当程度的信任才能促成的事情。"
+   ]
+  ],
+  "en": [
+   [
+    "Co-founding HKonnect",
+    "My friends and I ran HKonnect for two years, helping more than 100 customers send luggage from Hong Kong to mainland China. The service has ended."
+   ],
+   [
+    "Building the website",
+    "I built and published the HKonnect website to explain how the service works and answer common questions."
+   ],
+   [
+    "Customer support, pickup & delivery",
+    "I answered customer questions on WeChat and helped coordinate pickup in Hong Kong and delivery in mainland China."
+   ]
+  ],
+  "intro": "每逢学期结束，如何处理自己的行李，大概是很多在香港读书的内地学生都会面临的问题。\n\n衣服、书籍、生活用品，以及那些在异地生活的过程中逐渐积攒起来的、舍不得丢弃的物件。一整个学期的生活，最后被压缩进几个行李箱里。\n\n于是我和朋友一起创立了 HKonnect，开展了一场为期两年的学生创业实践。"
+ },
+ "anker": {
+  "zh": [
+   [
+    "建店立项管理系统",
+    "这是我在实习期间投入了相当多时间的一个项目，也是我得以了解整个零售业务运作逻辑的契机。\n\n为了搭建这套系统，我需要先弄清楚一家门店究竟是怎么开出来的。\n\n从一个国家是否具有市场拓展的潜力，到一座城市能够承载多少家门店，再到一个商圈、一栋建筑、一个具体的铺位。商业决策的空间尺度在这个过程中被不断缩小，而需要考虑的因素却愈发具体。客流的分布与转化、商务条款的谈判、单店损益（P&amp;L）的测算，以及当地的法务、财务与税务环境，都被纳入了研究的范畴。\n\n我负责了建店立项管理系统的整体设计与开发，根据总部、区域及不同职能部门的业务需求，搭建了相应的角色视图、信息填报模板、审批流程与数据记录功能，并完成了前端页面与后端数据库的对接。系统所覆盖的范围从区域提出建店需求开始，一直到项目正式获批与交接。\n\n在这个过程中，我时常会思考标准化这件事情。\n\n全球化的商业活动需要一套相对统一的衡量体系，以降低信息传递与跨区域管理的成本。但不同市场之间客观存在的差异性，又使得标准本身具有一定的局限性。对于一些难以被归类、量化，或是仅仅存在于某一特定市场的商业现象，系统又应该为其预留多少自由表达的空间？"
+   ],
+   [
+    "AI 智能体的设计与开发",
+    "我觉得制作 Agent 的过程在某种程度上也是一个解构人类思维的过程。\n\n很多时候我们对于一件事情的判断来源于过往经验的积累，甚至是一种很难被具体描述的直觉。而当我试图将这一系列判断交由 AI 完成时，我需要反向推导出这些判断的形成过程，将其拆分、归类，再赋予相应的逻辑关系。\n\n在实习期间，我参与了城市战略规划与门店落位评估等流程智能体（Process Agent）的设计与开发。将一项完整的商业研究任务拆解为多个相对独立的原子能力（Skills），通过不同能力的排列组合，构建具有特定职能的智能体，再由多个智能体协作完成资料搜集、信息传递、内容核验、分析评估与报告生成。\n\n但我一直对于商业研究中的量化评估抱有一些疑问。\n\n当我们将影响一家门店经营表现的诸多因素进行量化，赋予不同的权重，最终得到一个看似客观的分数时，这个分数究竟具有多大的客观性？指标的选取、权重的分配，甚至是对于某一项指标重要程度的认知，本身就具有相当强的主观属性。\n\n而 AI 的介入又使得这一系列主观判断拥有了更加客观的呈现形式。"
+   ],
+   [
+    "开店 WBS 与项目进度管理",
+    "我此前很少会去思考一家门店的开业究竟涉及多少人的劳动。\n\n设计图纸的绘制与修改、当地行政许可的申请、施工团队的协调、道具的生产与跨境运输、产品的调配、人员的招聘与培训……这些活动发生在不同的时间与地理空间中，却需要在某一个特定的日期之前完成相互之间的衔接。\n\n我参与了直营门店开店全过程的工作分解（Work Breakdown Structure），协助梳理各项任务的职责归属、时间周期与前后置依赖关系，并搭建了相应的进度管理看板，用于汇总全球不同区域的建店进度及识别潜在的延期风险。\n\n在这个过程中，我甚至接触到了一些此前从未设想过自己会去研究的内容，例如德国一家零售门店的装修究竟需要申请哪些行政许可。\n\n我觉得时间在项目管理中具有一种很有意思的非线性属性。一项仅仅需要几小时就能完成的工作，有可能因为其所处的时间节点与上下游的依赖关系，造就数周的等待。而一些耗时数月的工作，却可以在其他任务进行的过程中被同步消化。"
+   ],
+   [
+    "场景选品工作台",
+    "我对于空间的兴趣似乎可以从一座城市一直延伸至几平方米的陈列区域。\n\n一间门店所拥有的物理空间是相对固定的，而产品的种类、数量、组合方式及其所能衍生出的使用场景，却具有相当丰富的排列组合可能性。\n\n在这个项目中，我搭建了场景选品工作台，将产品信息、使用场景与门店的空间布局进行关联，使选品结果能够直接对应到具体的门店平面图中进行查看与调整。\n\n我个人很喜欢这个将抽象的产品数据重新放回物理空间的过程。\n\n同一件商品被放置在不同的位置，与不同的商品产生空间上的邻近关系，或许就会使消费者对于它的功能与使用价值产生不同的联想。商品之间的空间关系，在某种程度上也参与了商品意义的构建。\n\n而在具有相当高单位面积成本的商业空间中，留白本身也是一件需要被赋予商业理由的事情。"
+   ],
+   [
+    "全球零售管理看板与消费者反馈",
+    "这部分工作让我有机会接触到全球不同市场的实际经营数据。\n\n我负责了全球零售管理看板的搭建与数据更新流程的开发，涉及不同数据源的整合、门店信息匹配、经营指标口径的统一、汇率换算以及数据的自动更新与可视化呈现。\n\n在实际处理这些数据的过程中，我发现自己花费了相当多的时间去理解一个数字究竟是如何产生的。\n\n一件商品的销售是否包含税费，赠品是否计入销售数量，退货应该被归属于哪一个时间周期，不同货币之间应该采用哪一个时间节点的汇率进行换算。这些看似细枝末节的问题，在数据被不断累加、放大并最终呈现在全球经营看板上时，都有可能产生相当可观的偏差。\n\n我也逐渐对于数据的可比性产生了更多的思考。两家拥有相同营业额的门店，倘若分别坐落于一个品牌发展相对成熟的市场与一个尚处于消费者认知培育阶段的市场中，这两个数字所具有的商业意义又有多大的相似性？\n\n除此之外，我也参与了门店消费者净推荐值（NPS）周报的制作，接触到了来自实际消费者的评价与反馈。\n\n我很喜欢阅读这些评价。一个在全球经营数据中可能仅仅贡献了小数点后若干位数值的消费者，却可以用相当丰富的文字描述自己在一家门店中所经历的十几分钟。\n\n从最初研究一座城市是否适合开设一家门店，到最后阅读一个具体的人在这家门店中所发生的故事。\n\n商业研究的空间尺度又一次被缩小了。"
+   ]
+  ],
+  "en": [
+   [
+    "Store planning",
+    "I worked on digital tools for retail expansion. A shared framework makes markets easier to compare, but how much room does it leave for local differences?"
+   ],
+   [
+    "AI and judgement",
+    "Working on AI-assisted research made me question what goes into a score. Try changing the weights without changing either neighbourhood."
+   ],
+   [
+    "Opening schedules",
+    "I helped break down the work behind a store opening. A small delay can hold up a whole project, while a longer task may fit into the waiting time."
+   ],
+   [
+    "Merchandising",
+    "I built a workspace that linked product choices to locations on a floor plan. I like seeing abstract data return to physical space."
+   ],
+   [
+    "Reading retail data",
+    "I worked on retail dashboards and customer feedback reports. Before comparing figures, I had to understand how each one was counted."
+   ]
+  ],
+  "intro": "我一直觉得商业地理学是一门很有意思的学科。它将一些看似相对宏观的地理要素，经济发展水平、人口结构、城市规划、交通可达性等，最终具象化为一个人是否愿意走进一家门店，甚至是购买一件商品的概率。\n\n而当商业活动的空间尺度被放大到全球时，这件事情又变得更加复杂。不同的社会文化背景、消费习惯、城市发展历程，使得许多在一个地区成立的商业逻辑，在另一个地区可能完全失效。\n\n我对于这种具有地域差异性的商业现象一直保有相当大的好奇心。\n\n在 Anker 全球直营零售团队实习期间，我有机会接触到一家零售门店从前期战略规划、选址与投资测算，到设计施工、产品陈列以及后续经营管理的完整生命周期。其中，我的主要工作是利用 AI 进行业务工具的设计与开发。"
+ },
+ "research": {
+  "zh": [
+   [
+    "卫星遥感与人为碳排放研究",
+    "<strong>《基于卫星观测的排放清单报告滞后期人为二氧化碳排放前向估算》</strong>\n\n<em>Science of Remote Sensing · 2026 · 共同作者</em>\n\n人类的生产与消费活动每时每刻都在产生碳排放，而我们对于这些排放量的统计与认知却具有一定的时间滞后性。\n\n这项研究尝试利用卫星观测所获得的大气二氧化碳浓度信息，结合其他相关变量，对尚未发布排放清单时期的人为碳排放进行估算，为传统排放清单提供具有更高时效性的补充。\n\n我作为共同作者参与了论文中研究图表的制作、修改与数据可视化工作。\n\n在这个过程中，我对于科学研究中「真实值」这一概念产生了一些兴趣。\n\n当我们试图验证一个模型是否足够准确时，通常需要一个参照物。但碳排放清单本身也是基于统计资料与估算方法所构建的对于现实世界的描述，同样具有一定的不确定性。\n\n这也意味着，一个模型与现有排放清单之间的高度吻合，并不能完全等同于它对于真实碳排放情况的准确还原。这也是这项研究在结果解释中所保留的边界。\n\n<a href=\"https://doi.org/10.1016/j.srs.2026.100544\" target=\"_blank\" rel=\"noopener\">阅读论文原文 ↗</a>"
+   ],
+   [
+    "地理田野调查",
+    "我觉得田野调查是地理学学习过程中相当具有魅力的一部分。\n\n在书本与研究文献中，一个地区往往被归纳为一系列具有代表性的自然环境特征、人口统计数据与社会经济指标。而当你真正进入这个地区时，会接触到大量游离于这些概括性描述之外的细节。\n\n2025 年，我参与了以环境与社区旅游为主题的地理田野调查，通过现场采样、访谈与地理信息系统分析，将定性的观察与定量的研究资料进行整合，并完成研究报告与相关可视化成果。\n\n我尤其喜欢访谈这种研究方式。\n\n对于同一片地理空间，当地居民、游客、经营者与研究者可能拥有截然不同的认知。一个被游客赋予观赏价值的自然景观，也许同时是当地居民赖以生存的生产资料，或是承载了几代人生活记忆的场所。\n\n这些不同的价值属性可以同时存在于一块土地之上，而它们之间的关系又未必总是和谐的。"
+   ],
+   [
+    "GIS 与地图可视化",
+    "地图大概是我接触过的最具有理性与艺术双重属性的表达形式之一。\n\n在课程与研究项目中，我使用 ArcGIS 与 QGIS 进行空间数据的处理、分析与地图制作，也参与过归一化植被指数（NDVI）的相关分析。\n\n我很喜欢将一些原本难以被肉眼直接感知的地理现象赋予视觉形态的过程。通过颜色的深浅、点线面的组合以及图层之间的叠加，一些隐匿于大量数据中的空间关系开始变得直观。\n\n但地图的制作本身也具有相当强的主观性。\n\n相同的一组数据，采用不同的分级方式、色彩体系、空间尺度与研究边界，完全有可能造就视觉感受截然不同的两张地图。甚至是地图制作者对于哪些信息应该被保留、哪些信息可以被舍弃的判断，都在一定程度上参与了读者对于现实世界的认知构建。\n\n我觉得这是制图学中非常迷人的一个矛盾。我们试图通过对真实世界的简化来帮助人们理解这个世界，而简化本身又不可避免地造成了部分信息的损失。"
+   ],
+   [
+    "空间计算与 AI 辅助探索",
+    "地理学所研究的空间尺度有时候远远超出了个体所能够亲身感知的范围。\n\n借助遥感影像与计算工具，我们可以在相对短暂的时间内观察一片土地数十年间所经历的变化，也可以同时对相隔数千公里的两个区域进行比较。\n\n我也开始尝试借助 AI 探索 Python 与 Google Earth Engine 在空间数据处理和遥感分析中的应用。\n\n对于我而言，AI 很大程度上降低了将一个研究想法付诸技术实践的门槛。以往一些可能由于技术能力的限制而被暂时搁置的好奇心，现在拥有了更多被验证的可能性。"
+   ]
+  ],
+  "en": [
+   [
+    "Satellite observations & CO₂ emissions",
+    "I contributed to a study that uses satellite data to estimate anthropogenic CO₂ emissions and am a co-author of the paper.<br><br><a href=\"https://doi.org/10.1016/j.srs.2026.100544\" target=\"_blank\" rel=\"noopener\">Read paper ↗</a>"
+   ],
+   [
+    "Geography fieldwork",
+    "I contributed to fieldwork on the environment and community tourism and helped turn the findings into reports and visualisations."
+   ],
+   [
+    "GIS & spatial visualisation",
+    "I study Geography and Resource Management at CUHK and use ArcGIS and QGIS for spatial data processing and map visualisation in coursework and projects."
+   ],
+   [
+    "Spatial computing",
+    "I explored Python and Google Earth Engine with AI assistance, starting with the question of how changes in land cover can be seen across time."
+   ]
+  ],
+  "intro": "我很喜欢地理学所具有的包容性。\n\n一片森林的植被覆盖、一座城市的空间结构、人口的迁移、商业活动的分布，甚至是一个人每天选择以怎样的方式前往工作的地点，都可以成为地理学的研究对象。\n\n我们生活在一个具有高度空间异质性的世界中，而这种差异性的形成往往具有相当复杂的自然与社会成因。我对于这些现象背后所存在的关联性一直很感兴趣。\n\n地理学的学习也在潜移默化中改变了我观察世界的方式。有时候我会觉得，自己对于一个地方的认识同时存在于两种截然不同的空间尺度之中。一种来源于地图、数据与卫星影像，另一种来源于我亲身行走于其中所获得的感官体验。"
+ }
+}
+const query=new URLSearchParams(location.search),id=Object.hasOwn(stories,query.get('p'))?query.get('p'):'anker',en=query.get('lang')==='en',T=(cn,eng)=>en?eng:cn
+const config={
+'value-tree':['The Value Tree','材料 循环叶片 装置现场','Materials Leaves Installation','从纸箱到树干|挑一片叶子|透过树看向窗外','Paper to bark|Choose a leaf|At the window','#285954','#91bd94'],
+writing:[T('写作与影像','Writing & Film'),'旅行随笔 影视剪辑 歌单','Essays Film Music','城市的节律|让镜头跟着节拍走|记忆碎片铭牌','A city on foot|Cut to the beat|Memory in sound','#513859','#e7ac94'],
+oalmr:[T('校园经历 · CUHK','Campus life · CUHK'),'交流海报 普通话剧社 迎新营 M\u00a0Sing','Posters Theatre Camp M Sing'.replace('M Sing','M-Sing'),'翻阅招募海报|拉开幕布|打开迎新袋|转动取景框','Browse posters|Raise the curtain|Unpack the bag|Frame the stage','#623748','#ecaf74'],
+hkonnect:['HKonnect','跨境托运 网站设计 取件与配送','Luggage Website Delivery','一学期的行李|寄送前的问题|从香港到家','A term in a suitcase|Before the trip|From Hong Kong to home','#204762','#da9a76'],
+anker:['Anker Innovations','建店立项 AI评估 开店进度 场景选品 经营数据','Cities Weights Schedule Display Sales','从城市到一间门店|同一组数据，两种判断|几天的延误，会改变什么？|把商品放回空间|换个角度看数字','From city to store|Weight and judgement|A few days late|Place the products|Two ways to count','#26435f','#a5bacc'],
+research:[T('地理研究与空间分析','Geography & GIS'),'卫星遥感 田野调查 地图表达 空间计算','Orbit Fieldwork Mapping Time','从轨道看地表|一片土地的多种视角|地图的主观性|观察地表变化','View from orbit|Different perspectives|How maps persuade|Changes over time','#174d5b','#7ddad2']
+}[id],copy=stories[id][en?'en':'zh'],N=copy.length,captions=config[en?4:3].split('|')
+document.documentElement.lang=en?'en':'zh-CN'
+document.title=config[0]+' · Anne'
+document.documentElement.style.setProperty('--tint',config[5])
+document.documentElement.style.setProperty('--light',config[6])
+function themedSky(){
+const a=config[5],b=config[6],pine=(x,y,h,c)=>poly([[x-h*.29,y],[x,y-h],[x+h*.29,y]].join(' '),c)
+let s='<defs><linearGradient id="haze" x2="0" y2="1"><stop stop-color="#070f20"/><stop offset=".64" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs>'+rect(0,0,1600,720,'url(#haze)')+repeat(210,i=>circle(i*139%1600,i*i*37%500,.6+i%4*.27,'#ffebcaaa'))
+const ridge=(j,c)=>'<path fill="'+c+'" d="M0 720 '+repeat(161,i=>'L'+i*10+' '+(454+j*57+47*Math.sin(i*.16+j*4)+22*Math.cos(i*.35-j)+6*Math.sin(i*4))+' ')+'V720Z"/>'
+s+=circle(478,318,106,b+'12')+circle(478,318,63,b+'23')+circle(478,318,37,'#ffe7bf')
+if(id==='value-tree'){
+s+=ridge(0,'#265051')+repeat(100,i=>pine(i*17,590,95+i*i%132,'#163c40'))+repeat(50,i=>pine(i*34,680,150+i*i%145,'#0b272f'))+repeat(22,i=>'<path d="M'+(i*81)+' 700q-27 -248 0 -583" stroke="#091e28" stroke-width="13" fill="none"/>')+repeat(78,i=>circle(i*83%1600,100+i*i%116,57+i%5*9,'#0a232abb'))+repeat(115,i=>circle(i*163%1600,370+i*i%280,i%4*.8,'#f6e095'))
+}else if(id==='writing'){
+s+=ridge(0,'#493653')+ridge(1,'#312a4b')+repeat(75,i=>{let h=50+i*47%145,x=i*23;return rect(x,670-h,23,h,'#191f39')+poly([[x,670-h],[x+11,646-h],[x+23,670-h]].join(' '),'#191f39')+repeat(9,k=>rect(x+4+k%3*6,679-h+Math.floor(k/3)*12,3,6,(i+k)%3?'#cd9169':'#645377'))})+'<path d="M0 265Q390 480 800 230Q1250 490 1600 250" stroke="#110f22" stroke-width="5" fill="none"/>'+repeat(4,i=>rect(670+i*18,283-i*8,17,20,'#0b1327'))
+}else if(id==='oalmr'){
+s+=repeat(2,j=>repeat(18,i=>{let x=i*98,y=386+j*145;return rect(x,y,95,142,'#351f34')+'<path d="M'+(x+9)+' '+(y+123)+'v-70a38 38 0 0 1 76 0v70Z" fill="#92545a"/>'+rect(x,y+121,95,9,b)+repeat(7,k=>line(x+8+k*13,y+97,x+8+k*13,y+121,gold,2))}))+repeat(29,i=>'<path d="M'+(i*57-50)+' 50q75 265 144 288q-101 -23 -153 -65Z" fill="'+(i%2?'#5f293e':'#3c1d32')+'"/>')+repeat(40,i=>circle(i*42,365,4,gold))
+}else if(id==='hkonnect'){
+s+=ridge(0,'#314057')+repeat(63,i=>rect(i*26,580-i*i%140,21,152,'#152c42'))+rect(0,570,1600,160,'#24536b')+repeat(140,i=>line(i*167%1600,585+i*i%132,i*167%1600+28,585+i*i%132,b+'88',2))+'<path d="M0 489Q300 472 480 300Q800 684 1120 300Q1400 495 1600 491M0 506H1600" stroke="#edc588" fill="none" stroke-width="5"/>'+repeat(2,i=>rect(472+i*640,273,16,330,'#172337'))+repeat(31,i=>line(490+i*20,312+184*Math.sin(i*Math.PI/30),490+i*20,505,cream,1))+poly('500,632 680,632 650,655 525,655','#071a2b')+rect(544,606,79,26,cream)
+}else{
+s+=repeat(12,i=>'<path d="M0 '+(205+i*9)+'Q400 '+(553-i*15)+' 810 254T1600 330" stroke="#76efc432" fill="none" stroke-width="10"/>')+repeat(3,i=>'<ellipse cx="820" cy="471" rx="'+(430+i*89)+'" ry="'+(172+i*45)+'" stroke="#ccf4f955" fill="none" transform="rotate(-13 820 471)"/>')+ridge(0,'#366277')+ridge(1,'#1d4057')+ridge(2,'#0c2435')+circle(1090,522,81,'#102836')+rect(1009,520,162,150,'#102836')+line(1090,488,1177,391,b,19)
+}
+$('sky').innerHTML='<svg viewBox="0 0 1600 720" preserveAspectRatio="none">'+s+'</svg>'
+}
+const $=id=>document.getElementById(id),labels=config[en?2:1].split(' '),roman=['I','II','III','IV','V'],gold='#f5d59b',blue='#95d5ea',ink='#142639',cream='#e9dec8',products=en?['Charger','Battery','Earbuds']:['充电器','充电宝','耳机'],zones=en?['Entry','Centre','Window']:['入口展台','中央展台','临窗展台']
+let page=Math.max(0,Math.min(N-1,Number.parseInt(query.get('plate'))||(query.has('plate')?0:id==='anker'?3:1))),zone=0,stock=[0,1,2],weight=60,delay=3,city=0,net=0,wide=false,lobbyMode=false
+const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''), poly=(p,c,s='none')=>'<polygon points="'+p+'" fill="'+c+'" stroke="'+s+'" stroke-width=".8"/>',line=(x,y,u,v,c,w=1)=>'<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'"/>',txt=(x,y,t,c=cream,n=16)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+n+'" text-anchor="middle" font-family="system-ui">'+t+'</text>',circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+c+'"/>'
+function svg(s){return '<svg viewBox="0 0 600 410" xmlns="http://www.w3.org/2000/svg"><g>'+repeat(62,i=>circle(i*137%593,i*i*19%400,i%3*.45+.35,'#ffedc055'))+s+'</g></svg>'}
+const pt=(x,y,z)=>[300+x-y,106+(x+y)*.51-z]
+function box(x,y,z,w,d,h,c=cream,a='#62778c',b='#36495c',edge='#bfdfef44'){
+let P=(u,v,k)=>pt(x+u,y+v,z+k),A=P(0,0,h),B=P(w,0,h),C=P(w,d,h),D=P(0,d,h)
+return poly([B,C,P(w,d,0),P(w,0,0)].join(' '),b,edge)+poly([C,D,P(0,d,0),P(w,d,0)].join(' '),a,edge)+poly([A,B,C,D].join(' '),c,edge)}
+function item(x,y,z,k){
+if(k===2)return box(x,y,z,16,12,7,cream,'#c7b599','#877763')+repeat(2,i=>box(x+2+i*8,y+3,z+7,4,5,6,cream,'#d6cbb6','#8d8271'))
+if(k===1)return box(x,y,z,14,9,22,'#abd6dd','#538b9c','#315669')+box(x+3,y+9,z+14,8,1,4,blue,ink,ink)
+return box(x,y,z,13,12,15,cream,'#c5b9a5','#948574')+repeat(2,i=>box(x+3+i*5,y+12,z+6,3,1,5,ink,ink,ink))}
+function shop(interactive){
+let s=box(-6,-6,-16,282,282,12,'#455564',ink,'#0d1c31')+box(-3,-3,-5,276,276,2,gold,'#c09a63','#855c38')+box(0,0,-3,270,270,3,'#253849',ink,ink)
+for(let n=0;n<270;n+=30)s+=line(...pt(n,0,0),...pt(n,270,0),'#adc4ce30')+line(...pt(0,n,0),...pt(270,n,0),'#adc4ce30')
+s+=box(0,0,0,270,6,109,'#7494a6','#1a3044',ink)+box(0,0,0,6,270,109,'#91aebb',ink,'#243d50')
+for(let i=0;i<6;i++)s+=box(12+i*42,7,6,39,1,90,ink,'#395b72',ink)+box(12+i*42,8,87,39,1,2,gold,gold,gold)
+for(let i=0;i<18;i++)s+=box(14+i*14,9,6,12,2,12+(i*19%40),ink,'#203449',ink)
+for(let i=0;i<3;i++){
+let y=16+i*82;s+=box(7,y,8,1,76,84,ink,ink,'#0c1d2f')
+for(let j=0;j<3;j++){let z=12+j*26;s+=box(7,y,z,18,76,3,'#77919c',ink,gold);for(let k=0;k<4;k++)s+=box(11,y+4+k*18,z+3,10,12,10+k%2*7,cream,ink,[blue,cream,'#cfaa77'][k%3])}}
+s+=box(3,4,106,268,12,5,gold,ink,cream)+box(3,4,106,12,265,5,gold,cream,ink)
+s+='<text transform="translate(80 54) skewY(27)" fill="'+cream+'" font-size="15" letter-spacing="4">ANKER</text>'
+for(let [x,y,k] of [[149,31,2],[86,106,1],[167,185,0]]){
+let c=k===zone?gold:blue,[u,v]=pt(x+35,y+23,0)
+let q=box(x-6,y-6,0,83,59,1,k===zone?'#f7be5c55':'#0003',ink,ink,c)+box(x+5,y+5,1,61,37,24,'#485765','#31495e','#172c40')+box(x,y,25,71,47,3,c,c,c)+box(x,y,28,71,47,4,cream,'#bdad90','#958668')
+for(let i=0;i<3;i++)q+=item(x+7+i*21,y+17,32,stock[k])
+q+=line(u,v-54,u,v-76,c)+circle(u,v-82,13,ink)+circle(u,v-82,11,k===zone?gold:'#345169')+txt(u,v-78,'0'+(k+1),k===zone?ink:cream,12)
+s+='<g '+(interactive?'role="button" tabindex="0" data-zone="'+k+'" aria-label="'+zones[k]+'"':'')+'>'+q+'</g>'}
+for(let [x,y] of [[50,239],[239,40]]){s+=box(x,y,0,15,15,21,cream,'#926c50','#635448');let [u,v]=pt(x+7,y+7,20);s+=repeat(9,i=>'<ellipse cx="'+u+'" cy="'+(v-19)+'" rx="5" ry="21" fill="'+['#557e79','#7aa393','#395d5a'][i%3]+'" transform="rotate('+(i*18-72)+' '+u+' '+v+')"/>')}
+return svg(s)}
+function cityMap(){let s='';for(let i=0;i<6;i++)for(let j=0;j<6;j++){let x=i*43,y=j*43; s+=box(x,y,0,40,40,3,'#33495a',ink,ink);if(i===2||j===3)continue;let h=12+(i*17+j*41)%72,c=(i===1&&j===2&&city===0)||(i===4&&j===4&&city===1);s+=box(x+5,y+4,3,30,31,h,c?gold:'#7894a4',c?'#cc9357':'#496275',c?'#86572d':'#203b52');for(let k=9;k<h;k+=10)s+=line(...pt(x+9,y+35,k),...pt(x+30,y+35,k),c?cream:'#99bbcd',2)}
+return svg(s+line(...pt(105,0,5),...pt(105,258,5),gold,3)+line(...pt(0,148,5),...pt(258,148,5),blue,3)+txt(300,40,city?T('B   /   滨水街区','B / Waterfront'):T('A   /   车站街区','A / Station'),gold,21))}
+function graph(k){if(k===3)return shop(!lobbyMode);if(k===0)return cityMap()
+let s=''
+if(k===2){let days=24+Math.max(0,delay-4);s+=txt(300,65,en?'Opening: day '+days:'第 '+days+' 天可开业',gold,24);for(let i=0;i<=8;i++)s+=line(128+i*51,102,128+i*51,344,'#adc6d83a')+txt(128+i*51,98,i*4,blue,13)
+;[[T('设计','Design'),0,7],[T('制作','Build'),7,8+delay],[T('场地准备','Site prep'),7,12],[T('安装','Install'),days-5,5]].forEach(([n,a,b],i)=>{let y=139+i*55;s+=txt(69,y,n)+rect(128+a*12.75,y-17,b*12.75,24,i===1?gold:'#6fa1b9')+txt(128+(a+b/2)*12.75,y,b+T(' 天',' d'),ink,13)});s+=line(128+(days-5)*12.75,165,128+(days-5)*12.75,297,gold)}
+else{let a=k===1?55+.4*weight:net?81:120,b=k===1?90-.3*weight:net?87:105;s+=txt(300,35,k===1?T('两个街区 · 同一组条件','Two districts'):net?T('扣除退货与费用后 · 万元','Net · 10k'):T('销售额 · 万元','Sales · 10k'),gold,20)
+;[a,b].forEach((v,i)=>{let x=96+i*145,y=238-i*145,c=v>Math.min(a,b)?gold:blue,h=v*1.65;s+=box(x,y,0,88,88,h,c,i?'#45768f':'#96774f',ink,c);let [u,w]=pt(x+44,y+44,h);s+=txt(u,w-10,Math.round(v*10)/10,ink,23)+txt(u,393,(i?T('B · 滨水','B · Waterfront'):T('A · 车站','A · Station')),c,18)})}
+return svg(s)}
+function buttons(list,sel,act){return list.map((t,i)=>'<button class="'+(i===sel?'on':'')+'" onclick="'+act+'('+i+')">'+t+'</button>').join('')}
+function info(){return ['A · 交通可达性高，空间成本也高。','B · 空间成本低，距离车站较远。'][city]}
+function hint(){if(en)return [city?'B · Lower rent, farther from transit':'A · Easy access, higher rent','Access '+weight+'% · Affordability '+(100-weight)+'% · '+(weight===50?'Tie':weight>50?'A leads':'B leads'),'Delay: '+delay+' days · Opening slips by '+Math.max(0,delay-4)+' days',zones[zone]+' · '+products[stock[zone]]+' · Pick a stand, then a product',net?'A: −39 · B: −18. The ranking reverses.':'Sales differ by 15 units.'][page];return [info(),'可达性 '+weight+'%　·　成本优势 '+(100-weight)+'%　｜　'+(weight>50?'A 领先':weight<50?'B 领先':'两地并列'),'制作延后 '+delay+' 天　·　开业'+(delay>4?'推迟 '+(delay-4)+' 天':'日期不变，仍有 '+(4-delay)+' 天余量'),'0'+(zone+1)+' '+zones[zone]+' · '+products[stock[zone]]+'　｜　点展台，再选商品',net?'A 扣除 39 万，B 扣除 18 万，排名反转。':'两家店的销售额相差 15 万元。'][page]}
+function scene(){if(id!=='anker')return illustration(); $('art').innerHTML=graph(page);let panel=[buttons([T('车站街区','Station'),T('滨水街区','Waterfront')],city,'setCity'),T('可达性权重','Access weight')+'<input aria-label="'+T('可达性权重','Access weight')+'" type=range min=0 max=100 value="'+weight+'" oninput="weight=+this.value;update()">',T('制作延误天数','Delay in days')+'<input aria-label="'+T('制作延误天数','Delay in days')+'" type=range min=0 max=12 value="'+delay+'" oninput="delay=+this.value;update()">',buttons(products,stock[zone],'selectProduct'),buttons([T('销售额','Sales'),T('扣除退货与费用','Net')],net,'setNet')][page];$('tools').innerHTML=panel+'<div aria-live="polite" id=tips>'+hint()+'</div>'}
+function update(){$('art').innerHTML=graph(page);$('tips').textContent=hint()}
+function setCity(n){city=n;scene()}function setNet(n){net=n;scene()}function selectProduct(n){stock[zone]=n;scene()}
+function pick(e){let g=e.target.closest('[data-zone]');if(g){zone=+g.dataset.zone;scene();if(e.type==='keydown')$('art').querySelectorAll('[data-zone]')[2-zone].focus()}}
+$('art').onclick=pick;$('art').onkeydown=e=>{if(e.key==='Enter'||e.key===' ')pick(e)}
+const choices={
+'value-tree':[['纸箱|树皮|实拍','Cardboard|Bark|Photo'],['绿叶|彩叶|透明叶','Green|Colour|Clear'],['装置|手写叶片','Installation|Stories']],
+writing:[['清晨|傍晚|夜晚','Dawn|Dusk|Night'],['远景|特写|切回','Wide|Close|Cut back'],['晴天|雨夜|黄昏','Sunny|Rain|Dusk']],
+oalmr:[['冬季交流|农耕文化节','Winter|Harvest'],['开场|谢幕','Open|Close'],['帆布袋|胸针|手册','Tote|Pin|Booklet'],['全景|近景','Wide|Close']],
+hkonnect:[['书籍|衣物|纪念品','Books|Clothes|Keepsakes'],['费用|取件|配送','Quote|Pickup|Delivery'],['取件|过关|签收','Pickup|Border|Arrival']],
+research:[['观测|估算|差异','Observe|Estimate|Difference'],['居民|游客|研究者','Resident|Visitor|Researcher'],['等间距|等数量','Intervals|Quantiles'],['早期|中期|近期','Early|Middle|Late']]
+}
+const values=[0,0,0,0],mint='#8ac7ab',rose='#da9079',ocean='#467598'
+const group=(v,g)=>'<g transform="'+v+'">'+g+'</g>',path=(d,c,stroke='none',w=2)=>'<path d="'+d+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="'+w+'"/>',ring=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="2"/>'
+function picture(k,hallOnly=false){
+const v=values[k],a=config[6],b=config[5],tree=(x,y,size)=>group('translate('+x+' '+y+') scale('+size+')',rect(-4,-70,8,70,gold)+circle(0,-74,27,mint)+circle(-17,-54,21,'#54957c')+circle(18,-55,20,'#73b198'))
+let s='',note='',photo=''
+if(id==='value-tree'){
+if(k===0&&v===2)photo='value-tree/paperbark'
+if(k===2)photo='value-tree/'+(v?'leaf-stories':'installation')
+s=repeat(4,i=>ring(300,365,13+i*6,'#c09771'))+path('M190 379Q290 362 276 238L230 133L296 198L352 86L312 232Q299 363 408 378Z',k===0&&!v?'#ac7a53':'#dbb88d')+repeat(11,i=>{let x=300+Math.cos(i*2.4)*(68+9*i),y=137+Math.sin(i*2.4)*(70+2*i);return path('M300 254Q'+x+' 201 '+x+' '+y,'none','#cc9868',7)+repeat(6,j=>group('translate('+(x+36*Math.cos(j))+','+(y+32*Math.sin(j))+') rotate('+(j*60)+')',path('M0 0Q-37 -29 0 -56Q35 -29 0 0',k===1?[mint,[gold,rose,blue][i%3],'#ddeaf633'][v]:k===0&&!v?'#be8659':[mint,'#467d67','#9ebe7d'][i%3],cream+'88',1)+line(0,-3,0,-47,cream+'66')))})
+if(k===0&&v)s+=repeat(10,i=>line(286+i*2,246,278+i*4,345,'#94714f',1))
+s=group('translate(42 54) scale(.86)',s)
+if(hallOnly&&k===0)s=box(37,29,0,178,163,108,'#bc905f','#b38556','#95683c')+box(42,34,104,168,153,5,'#574333','#b38556','#95683c')+poly('308,31 475,116 542,66 376,0','#d7ab76')+poly('308,31 155,110 83,57 231,0','#dabc91')+tree(306,161,1.28)+poly('308,191 475,116 532,168 364,247','#c39360')+poly('308,191 155,110 105,172 258,250','#dbb17d')
+if(hallOnly&&k===2)s=rect(130,20,340,370,gold)+rect(139,29,322,352,ink)+group('translate(110 63) scale(.63)',s)+line(170,348,430,348,cream,2)
+note=k===1?T(['树荫会改变地表接收到的阳光。','绕着一棵树走一圈，看看影子落在哪里。','如果要向一棵树道谢，你会想到哪一棵？'][v],['Shade changes how much sunlight reaches the ground.','Walk around a tree. Where does its shadow fall?','Which tree would you thank?'][v]):T(k===0?['废弃纸箱 · 拼贴树干','白千层树皮 · 装点表面','采集的白千层树皮'][v]:'展览现场与设计记录',k===0?['Reused cardboard','Paperbark layer','Paperbark detail'][v]:'Exhibition archive')
+}
+if(id==='writing'){
+if(k===0){s=rect(62,36,476,310,[ocean,'#975568','#182239'][v])+circle([156,406,310][v],[180,195,98][v],43,[cream,gold,blue][v])+repeat(16,i=>{let h=46+i*173%122;return rect(62+i*30,345-h,28,h,ink)+repeat(6,j=>rect(66+i*30+j%3*8,356-h+Math.floor(j/3)*14,4,7,v===2?gold:blue))})+poly('284,238 176,345 426,345 316,238','#4c5a73')+line(300,251,300,345,gold,3);note=T('同一条街道，不同的光线。','One street in changing light.')}
+if(k===1){s=rect(38,52,524,291,ink)+repeat(20,i=>rect(49+i*25,62,13,9,cream)+rect(49+i*25,323,13,9,cream))+rect(55,83,490,225,[ocean,b,'#815263'][v])+circle(155,170,44,gold)+poly('55,308 55,232 198,163 371,279 462,178 545,224 545,308','#2d3550')+circle(345,v===1?169:229,v===1?60:19,ink)+path('M'+(v===1?238:310)+' 308Q345 '+(v===1?66:146)+' '+(v===1?460:380)+' 308Z',ink)+line(66,379,534,379,blue)+circle(66+234*v,379,8,gold);note=T('切换景别，观察画面中人与环境的比例。','Change the framing of the same character.')}
+if(k===2){s=rect(70,31,460,350,'#885645')+rect(80,40,440,333,'#322c3f')+circle(259,206,151,'#070d18')+repeat(24,i=>ring(259,206,47+i*4,'#53506b66'))+circle(259,206,47,[gold,blue,rose][v])+circle(259,206,7,ink)+circle(455,91,26,cream)+line(455,91,430,242,gold,9)+line(430,242,372-v*19,284,gold,10)+rect(353-v*19,276,34,20,cream);note=T('点唱片试听原创音色小样','Tap the record for an original sound sketch')}
+}
+if(id==='oalmr'){
+if(k===0){photo='campus/'+(v?'farming-culture':'winter-interflow');s=rect(181,25,238,333,cream)+rect(194,38,212,268,ocean)+circle(332,104,37,gold)+poly('194,306 194,215 286,127 363,257 406,188 406,306','#d5e0dc')+line(205,332,380,332,ink,5);note=T('招募海报原作 · 可放大','Original poster · enlarge for details')}
+if(k===1||k===3){let close=k===3&&v;s=rect(60,60,480,290,ink)+poly('274,65 326,65 450,325 150,325','#ffda8655')+circle(300,close?166:231,close?46:18,cream)+poly(close?'246,326 265,215 335,215 354,326':'271,326 289,252 311,252 329,326',rose)+rect(50,324,500,25,'#af8255')+repeat(2,i=>group(i?'translate(600 0) scale(-1 1)':'translate(0 0)',repeat(7,j=>rect(57+j*(k===1&&v?35:12),55,k===1&&v?37:17,268-j*3,j%2?'#7e2b44':'#aa4354'))))+rect(42,37,516,30,gold)
+if(k===3)s+=ring(300,205,83,blue)+circle(482,104,8,rose)+txt(442,110,'REC');note=T(k===1?'剧场剪影 · 开合幕布':'取景模拟 · 切换镜头',k===1?'Curtain study':'Framing study')}
+if(k===2){s=ring(300,139,91,gold)+poly('163,129 437,129 461,364 139,364',cream)+txt(300,257,'CUHK',ink,34);if(v===1)s+=circle(369,179,38,rose)+txt(369,191,'✦',cream,36);if(v===2)s+=group('rotate(-13 335 235)',rect(259,133,176,229,ocean)+line(277,136,277,360,gold,3)+txt(352,239,'WELCOME'));note=T('迎新物料示意','Illustrated orientation kit')}
+}
+if(id==='hkonnect'){
+if(k===0)s=rect(243,50,114,97,gold)+rect(255,62,90,66,ink)+rect(98,114,404,230,'#b87450')+rect(113,128,374,202,'#583c37')+repeat(3,i=>rect(129+i*119,144,102,168,i===v?gold:'#936657')+txt(180+i*119,236,['01','02','03'][i],ink,28))+repeat(2,i=>circle(162+i*270,354,15,ink))
+if(k===1)s=rect(63,54,474,298,cream)+rect(77,68,446,235,ink)+circle(100,89,5,rose)+txt(300,135,'HKonnect',gold,31)+repeat(3,i=>rect(100+i*137,168,126,105,i===v?gold:b)+txt(163+i*137,226,['01','02','03'][i],i===v?ink:cream,22))+rect(222,352,156,17,cream)
+if(k===2){let pts=[[97,289],[300,121],[498,221]];s=repeat(7,i=>path('M40 '+(220+i*24)+'Q166 135 280 '+(223+i*12)+'T570 '+(191+i*18),'none','#73c0de44'))+line(97,289,300,121,gold,3)+line(300,121,498,221,gold,3)+pts.map(([x,y],i)=>circle(x,y,11,i<=v?gold:blue)+txt(x,y+40,T(['香港','口岸','家'][i],['Hong Kong','Border','Home'][i]))).join('')+rect(pts[v][0]-26,pts[v][1]-52,52,34,rose)}
+note=[T(['书籍','衣物','纪念品'][v]+' · 行李示意','Packing illustration'),T(['当时按地区、重量或尺寸预估费用。','当时通过微信确认收件时间。','跨境交接后转内地派送。'][v],['Quotes used region, weight or size.','Pickups were agreed on WeChat.','Local delivery followed border transfer.'][v]),T('历史路线示意 · 已停止运营','Archived route · Service closed')][k]
+}
+if(id==='research'){
+if(k===0)s=circle(269,240,142,ocean)+repeat(9,i=>'<ellipse cx="269" cy="240" rx="'+(i*16+8)+'" ry="142" stroke="#ceeeed55" fill="none"/>')+repeat(38,i=>circle(269+Math.sin(i*3)*i*3,240+Math.cos(i*3)*i*3,v===2?3+i%5:6,v===2?rose:v===1?gold:mint))+poly('466,73 224,188 336,270','#e7d5a533')+group('rotate(29 461 70)',rect(379,51,168,38,blue)+rect(441,41,44,63,gold))
+if(k===1)s=poly('28,335 246,71 383,239 450,132 570,335','#436a78')+poly('50,330 300,176 552,330','#385444')+repeat(5,i=>tree(105+i*69,342-i%2*46,.7))+rect(322,266,89,72,cream)+poly('311,266 364,212 422,266',rose)+ring([365,245,449][v],[286,112,173][v],43,gold)
+if(k>=2)s=repeat(70,i=>{let n=(i*17%70),val=1+Math.floor(n*n/50),q=k===2?(v?Math.floor(n/14):Math.floor(val/20)):Math.min(4,Math.max(0,4-Math.floor(n/18)-v));return rect(89+i%10*42,36+Math.floor(i/10)*45,40,43,['#23445a','#316c7b','#54a193','#96c699','#f0d888'][q])+ (k===2?txt(109+i%10*42,63+Math.floor(i/10)*45,val,q>2?ink:cream,13):'')})+repeat(5,i=>rect(144+i*63,370,59,9,['#23445a','#316c7b','#54a193','#96c699','#f0d888'][i]))
+if(hallOnly&&k===3)s=repeat(4,i=>group('translate('+(68+i*7)+' '+(165-i*41)+') skewY(8)',rect(12,14,410,152,['#264361','#42748b','#579e9d',mint][i])+repeat(5,j=>path('M16 '+(30+j*27)+'q80 -29 166 0t224 0','none',cream+'88'))))
+note=[T(['卫星只能覆盖部分时空位置。','估算需要引入其他变量。','与清单的偏差并不等同于真实排放误差。'][v],['Satellite coverage is partial.','Estimation uses additional variables.','Inventory differences are not ground truth.'][v]),T(['日常生活的地方','观赏自然景观的地方','采集环境样本的地方'][v],['A home','A landscape','A sampling site'][v]),T('同一组模拟数据 · 低 → 高','Same sample · low to high'),T('植被变化示意 · 低 → 高','Illustrated vegetation · low to high')][k]
+}
+return hallOnly?svg(s):{art:photo?'<img alt="'+note+'" src="assets/'+photo+'.webp">':svg(s),note}
+}
+let audio
+function tone(){
+if(!window.AudioContext)return
+if(audio)audio.close()
+audio=new AudioContext()
+let ctx=audio
+;[[60,64,67,72,71,67],[57,60,64,62,59,57],[55,62,66,69,67,62]][values[2]].forEach((n,i)=>{
+let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.28
+o.frequency.value=440*2**((n-69)/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.075,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+.95);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+1)
+})
+}
+function selectOption(i){values[page]=i;scene();if(id==='writing'&&page===2)tone()}
+function illustration(){
+let x=picture(page),options=choices[id][page][en?1:0].split('|')
+$('art').innerHTML=x.art
+$('tools').innerHTML=buttons(options,values[page],'selectOption')+'<div id=tips aria-live="polite">'+x.note+'</div>'
+if(id==='writing'&&page===2){$('art').onclick=tone;$('art').style.cursor='pointer'}else{$('art').onclick=null;$('art').style.cursor=''}
+}
+function leave(){
+if(parent!==window)parent.postMessage('close-fog-exhibit',location.origin)
+else location.href='./?lang='+(en?'en':'zh')+'&stop='+id
+}
+function show(n){
+page=(n+N)%N
+$('code').textContent='PLATE '+roman[page]
+$('dial').innerHTML=buttons(labels,page,'show')
+const intro=page===0&&!en?stories[id].intro:''
+const links={oalmr:['https://www.instagram.com/oalmr_cuhk/','@oalmr_cuhk'],hkonnect:['https://fuldege.github.io/hkonnect/',T('原官网存档 · 已结束运营','Archived site · closed')]}
+let extra=links[id]&&page===0?'<a rel="noopener" target="_blank" href="'+links[id][0]+'">'+links[id][1]+' ↗</a>':''
+$('paper').innerHTML='<small>0'+(page+1)+' / 0'+N+'　·　ARCHIVE PLATE</small><h1>'+copy[page][0]+'</h1><p>'+copy[page][1].split('\n\n').join('</p><p>')+'</p>'+extra+(intro?'<details><summary>关于这段经历</summary><p>'+intro.split('\n\n').join('</p><p>')+'</p></details>':'')
+$('paper').scrollTop=0;scene();if(!reduced)$('art').animate?.([{opacity:.35},{opacity:1}],{duration:330})
+}
+function startGallery(){
+$('brand').textContent=config[0]
+$('exit').textContent=T('返回雾海','Exit')
+$('exit').onclick=leave
+$('lang').textContent=T('EN','中')
+$('lang').onclick=()=>{const u=new URL(location.href);u.searchParams.set('lang',en?'zh':'en');u.searchParams.set('plate',page);u.searchParams.set('view',lobbyMode?'hall':'reader');location.replace(u)}
+$('reset').textContent=T('↺ 重置','↺ Reset')
+$('zoom').textContent=T('⤢ 放大底片','⤢ Enlarge')
+$('help').textContent=T('左右移动　·　点击展品打开底片　·　Esc 返回','Move left or right · Select an exhibit · Esc to return')
+$('notes').textContent=T('← → 切换底片　·　互动为模拟示意','← → Change plate · Illustrative interactions')
+$('next').onclick=()=>page===N-1?leave():scrollToPlate(page+1)
+$('back').onclick=()=>lobbyMode?read(page):hall()
+world();if(id!=='anker')themedSky()
+if(query.get('view')==='reader')read(page);else hall()
+}
+function zoom(){wide=!wide;document.body.classList.toggle('big',wide);$('zoom').textContent=wide?T('⤡ 收起底片','⤡ Reduce'):T('⤢ 放大底片','⤢ Enlarge')}
+$('zoom').onclick=zoom
+const reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches
+function objects(i){if(id!=='anker')return picture(i,true);
+if(i===0)return cityMap().replace(/<text.*?<\/text>/,'')
+if(i===3)return shop(false)
+if(i===1){
+let plate=(x,y)=>line(x,y-83,x-64,y,gold)+line(x,y-83,x+64,y,gold)+'<path d="M'+(x-66)+' '+y+'q66 78 132 0Z" fill="#b99660" stroke="#fee3b0"/>'
+return svg('<circle cx="300" cy="196" r="159" stroke="#b79d695c" fill="none"/>'+repeat(60,i=>'<path transform="rotate('+i*6+' 300 196)" d="M300 37v'+(i%5?6:14)+'" stroke="#eacf9388"/>')+rect(218,341,164,14,gold)+rect(244,326,112,15,'#a08457')+poly('274,326 300,65 326,326','#d4ac72',gold)+line(154,112,446,174,gold,7)+circle(300,143,19,ink)+circle(300,143,10,gold)+circle(154,112,8,gold)+circle(446,174,8,gold)+circle(154,167,27,blue)+circle(446,221,34,gold)+plate(154,195)+plate(446,257))}
+if(i===2){
+let s=box(16,6,-18,261,240,15,'#374d60','#1a293d','#0a1422',gold)
+for(let x=0;x<4;x++)for(let y=0;y<3;y++)s+=box(89+x*42,75+y*54,0,5,5,110,cream,'#9dabb0','#576579')
+for(let z of [0,52,106])s+=box(78,64,z,150,138,6,'#748995','#445870','#293e56',blue)
+s+=line(163,270,163,58,gold,8)+line(118,80,406,80,gold,7)+line(118,80,163,35,gold,2)+line(163,35,372,80,gold,2)+rect(119,77,70,35,'#b98c55')+line(367,80,367,149,gold,2)+line(367,149,332,178,cream)+line(367,149,402,178,cream)+rect(330,176,74,22,gold)
+return svg(s)}
+let s=box(0,0,-10,270,270,12,'#284256',ink,'#304253',gold)
+for(let j=0;j<5;j++){let h=[70,140,101,175,222][j];s+=box(24+47*j,165-j*30,0,34,34,h,j===4?gold:blue,j===4?'#c3a16d':'#55829a','#2a4861')}
+return svg(s+'<path d="M80 193L174 113L243 145L354 59L471 34" stroke="'+gold+'" fill="none" stroke-width="3"/>'+[[80,193],[174,113],[243,145],[354,59],[471,34]].map(([x,y])=>circle(x,y,7,gold)).join(''))}
+function world(){
+$('sky').innerHTML='<svg viewBox="0 0 1600 720" preserveAspectRatio="none"><defs><linearGradient id="twilight" x2="0" y2="1"><stop stop-color="#050c19"/><stop offset=".55" stop-color="#244362"/><stop offset=".83" stop-color="#738b9b"/><stop offset="1" stop-color="#162439"/></linearGradient><radialGradient id="moon"><stop stop-color="#ffdf99" stop-opacity=".48"/><stop offset="1" stop-color="#f0d7a3" stop-opacity="0"/></radialGradient></defs><rect width="1600" height="720" fill="url(#twilight)"/>'+repeat(340,i=>circle(i*277%1600,i*i*71%506,.45+i%5*.24,'#e4f1ff99'))+circle(420,327,166,'url(#moon)')+circle(420,327,28,cream)+repeat(4,j=>'<path fill="'+['#405b78','#31485f','#1c324c','#0e2037'][j]+'" d="M0 720 '+repeat(161,i=>'L'+i*10+' '+(483+j*51+46*Math.sin(i*.16+j*4)+22*Math.cos(i*.35-j)+5*Math.sin(i*4))+' ')+'V720Z"/>')+repeat(110,i=>{let x=i*15,h=18+i*i*13%87;return rect(x,623-h,14,h,'#10243a')+repeat(6,k=>rect(x+k%2*6+3,629-h+Math.floor(k/2)*8,3,3,(i+k)%3?'#718494':'#ffdc96'))})+rect(0,620,1600,100,'#1e3549')+repeat(130,i=>line(i*73%1600,622+i*i%96,i*73%1600+24,622+i*i%96,'#cfdeea44'))+'</svg>'
+$('dust').innerHTML=repeat(62,i=>'<i style="left:'+i*83%100+'%;top:'+(i*i*31%58+17)+'%;animation-delay:-'+i%11+'s"></i>')
+$('rail').innerHTML=labels.map((l,i)=>'<button data-n="'+roman[i]+'" onclick="scrollToPlate('+i+')">'+l+'</button>').join('')
+}
+function mark(n){
+page=n;for(let el of [$('hall'),$('rail')])Array.from(el.children).forEach((b,k)=>b.classList.toggle('on',n===k))
+$('prev').disabled=n===0;$('next').classList.toggle('exit',n===N-1);$('next').textContent=n===N-1?'EXIT →':'▶'
+}
+function scrollToPlate(n){$('hall').children[Math.min(N-1,Math.max(0,n))].scrollIntoView({behavior:reduced?'instant':'smooth',inline:'center',block:'nearest'})}
+function read(n){lobbyMode=false;$('exit').hidden=true;$('reader').hidden=false;$('lobby').hidden=true;$('back').textContent=T('← 返回展厅','← Gallery');$('reset').hidden=false;show(n);$('paper').focus({preventScroll:true})}
+function hall(){
+if(wide)zoom();lobbyMode=true;$('exit').hidden=false;$('reader').hidden=true;$('lobby').hidden=false;$('back').textContent=T('打开底片 →','View →');$('reset').hidden=true
+
+$('hall').innerHTML=repeat(N,i=>'<button onclick="if(!moved)read('+i+')" aria-label="'+copy[i][0]+'"><div class="arch"></div><div class="beam"></div><div class="lamp"></div><div class="label"><small>EXHIBIT　'+roman[i]+'</small><h2>'+(id==='oalmr'?labels[i]:copy[i][0])+'</h2><span>'+captions[i]+'</span></div><div class="model">'+objects(i)+'</div><div class="base"><span>✦　'+T('查看底片','View')+'</span></div><div class="reflection"></div></button>')
+mark(page);$('hall').children[page].scrollIntoView({inline:'center',block:'nearest'})
+}
+$('hall').onscroll=()=>{if(!lobbyMode)return;const h=$('hall'),w=h.children[0].getBoundingClientRect().width;if(!w)return;mark(Math.min(N-1,Math.max(0,Math.round(h.scrollLeft/w))));$('sky').style.setProperty('--shift',((2-h.scrollLeft/w)*3)+'vw');if(!reduced){let w=$('walker');w.style.transform='translateY('+(-Math.abs(3*Math.sin(h.scrollLeft/17)))+'px) scaleX('+(h.scrollLeft<(w.lastX||0)?-1:1)+')';w.lastX=h.scrollLeft;clearTimeout(w.timer);w.timer=setTimeout(()=>w.style.transform='',120)}}
+let wheelTime=0
+$('hall').onwheel=e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();if(Date.now()-wheelTime>480){scrollToPlate(page+Math.sign(e.deltaY));wheelTime=Date.now()}}}
+$('prev').onclick=()=>scrollToPlate(page-1);$('next').onclick=()=>scrollToPlate(page+1);$('back').onclick=()=>lobbyMode?read(page):hall()
+let start=null,moved=false
+$('hall').onpointerdown=e=>{if(e.pointerType==='mouse'&&e.button===0){start=[e.clientX,$('hall').scrollLeft];moved=false}}
+$('hall').onpointermove=e=>{if(!start)return;const h=$('hall'),dx=e.clientX-start[0];if(Math.abs(dx)>6&&!moved){moved=true;h.setPointerCapture(e.pointerId);h.classList.add('moving')}if(moved)h.scrollLeft=start[1]-dx}
+$('hall').onpointerup=$('hall').onpointercancel=()=>{if(!start)return;start=null;if(moved){$('hall').classList.remove('moving');scrollToPlate(Math.round($('hall').scrollLeft/$('hall').children[0].offsetWidth));setTimeout(()=>moved=false,70)}}
+$('reset').onclick=()=>{if(id!=='anker'){values[page]=0;scene();return}[()=>city=0,()=>weight=60,()=>delay=3,()=>{zone=0;stock=[0,1,2]},()=>net=0][page]();scene()}
+let last=0;$('art').onwheel=e=>{if(wide)return;e.preventDefault();if(Date.now()-last>550&&Math.abs(e.deltaY)>4){show(page+Math.sign(e.deltaY));last=Date.now()}}
+document.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();wide?zoom():lobbyMode?leave():hall();return}if(lobbyMode&&e.key==='Enter'&&e.target.tagName!=='BUTTON'){read(page);return}if(e.target.tagName==='INPUT')return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();let n=page+(e.key==='ArrowLeft'?-1:1);lobbyMode?scrollToPlate(n):show(n)}}
+
+function centerBay(){if(lobbyMode)$('hall').children[page].scrollIntoView({behavior:'instant',inline:'center',block:'nearest'})}
+
+window.addEventListener('resize',centerBay)
+startGallery()
+</script></html>
