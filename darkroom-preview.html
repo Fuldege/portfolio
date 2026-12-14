@@ -600,12 +600,12 @@
           dialZh: "04 立项流程演示", dialEn: "04 Live Demo",
           code: "SYSTEM IV · INTERACTIVE APPROVAL SIMULATOR",
           metricZh: "建店立项演示", metricEn: "Approval Simulator",
-          metricSubZh: "可交互走完区域 → 财务/工程 → 总部 → 交接全流程", metricSubEn: "Interactive Multi-Role Store Approval Walkthrough",
+          metricSubZh: "虚构示例 · 灯塔街快闪店", metricSubEn: "Fictional example · Lighthouse Lane pop-up",
           imageUrl: "",
-          titleZh: "建店立项流程交互演示（示例门店 · 商场体验店）",
-          titleEn: "Store Approval Process Demo (Mall Experience Store)",
-          bodyZh: "用一家虚构的商场体验店走一遍完整立项流：支持区域提报、零售初审、落位审批、补商务与单店 P&L、财务/工程并行风控建议、双版本立项报告（完整版+脱敏版）、上会审批与双方交接确认。",
-          bodyEn: "Walk a fictional mall experience store through site submission, commercial P&L, parallel finance & engineering risk advice, dual approval reports, final decision and handover.",
+          titleZh: "试一次门店申请",
+          titleEn: "Try a store proposal",
+          bodyZh: "可以从申请人或评审的视角操作，试试提交、补充说明和确认。",
+          bodyEn: "Switch between the applicant and reviewer to submit, request a clarification or confirm a proposal.",
           sandboxType: "anker-simulator",
           tagsZh: ["交互演示", "多角色审批流", "状态机原型"],
           tagsEn: ["Interactive Demo", "Approval Workflow", "Prototype"],
@@ -704,25 +704,13 @@
   let leafTabIdx = 0;
   let leafTaskIdx = 0;
 
-  // Anker 建店立项审批流状态机（完整还原原站步骤）
-  const ANKER_STEPS = [
-    { roleZh: "区域团队", roleEn: "Regional team", stageZh: "区域提报", stageEn: "Regional submission", descZh: "提交落位报告，说明铺位位置、可见性和可达性。", descEn: "Submit a site report covering location, visibility and access.", btnZh: "提交落位报告", btnEn: "Submit the site report" },
-    { roleZh: "零售代表", roleEn: "Retail lead", stageZh: "零售初审", stageEn: "Initial retail review", descZh: "初审只看铺位。落位通过后再补商务条件和 P&L。", descEn: "Review the site first. Lease terms and P&L are required after site approval.", btnZh: "初审通过", btnEn: "Pass initial review" },
-    { roleZh: "总部", roleEn: "Headquarters", stageZh: "落位审批", stageEn: "Site approval", descZh: "总部审批落位。通过后进入商务测算。", descEn: "Headquarters reviews the site. Approved sites proceed to commercial assessment.", btnZh: "通过落位", btnEn: "Approve the location" },
-    { roleZh: "区域团队", roleEn: "Regional team", stageZh: "补商务测算", stageEn: "Commercial inputs", descZh: "补充租赁条件和单店损益测算（P&L）。", descEn: "Once the site clears review, add leasing terms and a store-level P&L forecast.", btnZh: "提交商务条件与 P&L", btnEn: "Submit leasing terms and P&L" },
-    { roleZh: "零售代表", roleEn: "Retail lead", stageZh: "零售再审", stageEn: "Second retail review", descZh: "复核补齐的商务条件和单店投资材料，再交专业联审。", descEn: "Check commercial and investment materials before specialist review.", btnZh: "送交专业联审", btnEn: "Send to specialist review" },
-    { roleZh: "财务", roleEn: "Finance", stageZh: "财务建议", stageEn: "Finance advice", descZh: "根据商务条件和 P&L，记录对投资风险的建议（示例：基准预测覆盖固定成本）。", descEn: "Record investment risk advice (e.g., base forecast covers fixed costs).", btnZh: "记录财务风险建议（低风险）", btnEn: "Record finance advice (Low risk)" },
-    { roleZh: "工程", roleEn: "Engineering", stageZh: "工程建议", stageEn: "Engineering advice", descZh: "从工程角度记录铺位条件和实施风险（示例：初步踏勘未见重大限制）。", descEn: "Record site constraints and engineering risks (e.g., no major constraints).", btnZh: "记录工程风险建议（低风险）", btnEn: "Record engineering advice (Low risk)" },
-    { roleZh: "总部", roleEn: "Headquarters", stageZh: "商务联审决策", stageEn: "Commercial review decision", descZh: "财务和工程的意见齐备后，由总部决定通过或退回。", descEn: "Finance and engineering have both given input. Headquarters clears the proposal.", btnZh: "GO · 通过联审", btnEn: "GO · Clear commercial review" },
-    { roleZh: "区域团队", roleEn: "Regional team", stageZh: "立项报告", stageEn: "Project approval reports", descZh: "完整版用于审批，脱敏版用于立项通知。两份齐备才能进入下一步。", descEn: "Full report for reviewers & redacted version for announcement. Both required.", btnZh: "提交两份立项报告", btnEn: "Submit both reports" },
-    { roleZh: "区域确认", roleEn: "Regional reviewer", stageZh: "区域会前确认", stageEn: "Regional pre-meeting check", descZh: "区域确认两份报告齐备，再由总部决定是否上会。", descEn: "Regional reviewer confirms the package is complete before HQ review.", btnZh: "确认会前材料", btnEn: "Confirm meeting materials" },
-    { roleZh: "总部", roleEn: "Headquarters", stageZh: "总部上会审批", stageEn: "Meeting submission approval", descZh: "总部先审批上会材料，下一环节作出立项决策。", descEn: "Headquarters clears the package for meeting review.", btnZh: "批准提交会议审议", btnEn: "Approve meeting submission" },
-    { roleZh: "总部", roleEn: "Headquarters", stageZh: "最终立项决策", stageEn: "Final approval decision", descZh: "总部作出最终立项批准决策。", descEn: "Headquarters makes the final project approval decision.", btnZh: "GO · 批准立项", btnEn: "GO · Approve the project" },
-    { roleZh: "总部", roleEn: "Headquarters", stageZh: "总部交接确认", stageEn: "Headquarters handover", descZh: "立项已批准。总部确认移交材料和后续事项。", descEn: "Project approved. Headquarters confirms dispatch of materials.", btnZh: "总部确认移交", btnEn: "Confirm dispatch" },
-    { roleZh: "交接接收方", roleEn: "Receiving team", stageZh: "接收方交接确认", stageEn: "Receiving team handover", descZh: "接收方确认收到材料，双方确认后立项流程结束。", descEn: "Receiving team confirms receipt. Handover closes once both confirm.", btnZh: "接收方确认接收", btnEn: "Confirm receipt" }
-  ];
-  let ankerStepIdx = 0;
-  let ankerLogs = [];
+  let demoStatus = 0;
+  let demoRole = 0;
+  let demoLog = [];
+  const demoLabels = {
+    zh: {roles:["申请人","评审"], status:["草稿","待审阅","待补充说明","已确认"], actions:["提交申请","退回补充说明","补充并重新提交","确认申请"], reset:"重新开始",log:"操作记录",hint:"切换到可处理当前状态的角色。"},
+    en: {roles:["Applicant","Reviewer"], status:["Draft","In review","Clarification requested","Confirmed"], actions:["Submit proposal","Request a clarification","Add clarification and resubmit","Confirm proposal"], reset:"Start over",log:"Activity",hint:"Switch to the role that can act on the current status."}
+  };
 
   function drawProceduralPlate(slide, idx) {
     const w = artCanvas.width;
@@ -830,45 +818,35 @@
         btn.addEventListener("click", () => { box.dataset.hkIdx = btn.dataset.hk; renderSandbox("hkonnect-flow"); });
       });
     } else if (type === "anker-simulator") {
-      const done = ankerStepIdx >= ANKER_STEPS.length;
-      const cur = ANKER_STEPS[Math.min(ankerStepIdx, ANKER_STEPS.length - 1)];
+      const copy = demoLabels[dioramaLang];
+      const allowed = demoRole === 0 ? (demoStatus === 0 ? [0] : demoStatus === 2 ? [2] : []) : demoStatus === 1 ? [1, 3] : [];
       box.innerHTML = `
-        <div class="sandbox-header">
-          <span>${en ? "EXAMPLE · MALL EXPERIENCE STORE" : "示例门店 · 商场体验店"}</span>
-          <span>${Math.min(ankerStepIdx + 1, ANKER_STEPS.length)} / ${ANKER_STEPS.length}</span>
-        </div>
-        <div class="anker-sim-meta">
-          <span class="anker-sim-badge">${en ? "Role: " + cur.roleEn : "当前角色：" + cur.roleZh}</span>
-          <span class="anker-sim-badge">${en ? "Stage: " + cur.stageEn : "当前环节：" + cur.stageZh}</span>
-        </div>
-        <div class="sandbox-output">
-          ${done
-            ? (en ? "✓ Handover confirmed by both sides. Store approval lifecycle complete." : "✓ 双方交接已确认，建店立项审批全流程闭环完成。")
-            : (en ? cur.descEn : cur.descZh)}
-        </div>
-        <div class="anker-sim-controls">
-          ${!done ? `<button class="sandbox-action-btn" id="btnAnkerNext">${en ? cur.btnEn : cur.btnZh}</button>` : ""}
-          <button class="sandbox-tab" id="btnAnkerReset">${en ? "Start over" : "重新演示"}</button>
-        </div>
-        <div class="anker-log">
-          ${ankerLogs.length
-            ? ankerLogs.slice().reverse().map(l => `<div>• ${l}</div>`).join("")
-            : (en ? "No actions recorded yet. Click above to advance the approval flow." : "暂无操作流水，点击上方按钮推进审批流程。")}
-        </div>
-      `;
-      const nextBtn = document.getElementById("btnAnkerNext");
-      if (nextBtn) {
-        nextBtn.addEventListener("click", () => {
-          ankerLogs.push(en ? `[${cur.roleEn}] ${cur.stageEn} — Completed` : `[${cur.roleZh}] ${cur.stageZh} — 已完成`);
-          ankerStepIdx++;
-          renderSandbox("anker-simulator");
-        });
-      }
-      document.getElementById("btnAnkerReset").addEventListener("click", () => {
-        ankerStepIdx = 0;
-        ankerLogs = [];
-        renderSandbox("anker-simulator");
+        <div class="sandbox-tabs">${copy.roles.map((name,i) => `<button class="sandbox-tab ${demoRole===i?"active":""}" data-demo-role="${i}" aria-pressed="${demoRole===i}">${name}</button>`).join("")}</div>
+        <div class="sandbox-output" role="status"><strong>${copy.status[demoStatus]}</strong></div>
+        <div class="anker-sim-controls">${allowed.map(i => `<button class="sandbox-action-btn" data-demo-action="${i}">${copy.actions[i]}</button>`).join("")}
+        <button class="sandbox-tab" id="btnAnkerReset">${copy.reset}</button></div>
+        ${!allowed.length && demoStatus<3 ? `<p class="sandbox-output">${copy.hint}</p>` : ""}
+        ${demoLog.length ? `<div class="anker-log"><strong>${copy.log}</strong>${demoLog.map(i => `<div>• ${copy.actions[i]}</div>`).join("")}</div>` : ""}`;
+      box.querySelectorAll("[data-demo-role]").forEach(button => button.onclick = () => {
+        demoRole = Number(button.dataset.demoRole);
+        renderSandbox(type);
+        box.querySelector('[aria-pressed="true"]').focus();
       });
+      box.querySelectorAll("[data-demo-action]").forEach(button => button.onclick = () => {
+        const action = Number(button.dataset.demoAction);
+        demoStatus = [1, 2, 1, 3][action];
+        demoLog.push(action);
+        renderSandbox(type);
+        box.querySelector('[role="status"]').setAttribute("tabindex","-1");
+        box.querySelector('[role="status"]').focus();
+      });
+      box.querySelector("#btnAnkerReset").onclick = () => {
+        demoStatus = 0;
+        demoRole = 0;
+        demoLog = [];
+        renderSandbox(type);
+        box.querySelector('[aria-pressed="true"]').focus();
+      };
     }
   }
 
