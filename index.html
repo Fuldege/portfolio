@@ -775,7 +775,7 @@
             "瓦楞纸板与白千层树皮",
             "三种叶片互动"
           ],
-          "desc": "我们用废弃纸箱搭起树干，贴上白千层树皮。我参与了装置结构策划。绿色叶片讲树木生态，彩色叶片邀请观众完成小任务，透明叶片用来写下感谢、承诺和心愿。我参与了树木生态资料研究，也把相关知识整理成能放进装置的内容。",
+          "desc": "一棵树被制成纸，纸又被做成了纸箱。等到纸箱也被废弃了，我们用它做了一棵树。我们把树安置在窗前。透过悬挂的叶片，恰好可以看到窗外的树。",
           "demoType": "valuetree",
           "links": [
             {
@@ -786,21 +786,21 @@
           "exhibits": [
             {
               "code": "EXHIBIT I",
-              "title": "材质与结构",
-              "summary": "我们用废弃纸箱搭起树干，贴上白千层树皮。我参与了装置结构策划。",
-              "metric": "材质与结构"
+              "title": "纸箱又长成了树",
+              "summary": "一棵树被制成纸，纸又被做成了纸箱。等到纸箱也被废弃了，我们用它做了一棵树。",
+              "metric": "纸箱又长成了树"
             },
             {
               "code": "EXHIBIT II",
               "title": "三种叶片",
-              "summary": "绿色叶片讲树木生态，彩色叶片邀请观众完成小任务，透明叶片用来写下感谢、承诺和心愿。",
+              "summary": "有的叶片是我们写的，有的则留给了来这里看树的人。",
               "metric": "三种叶片"
             },
             {
               "code": "EXHIBIT III",
-              "title": "我做的部分",
-              "summary": "我参与了树木生态资料研究，也把相关知识整理成能放进装置的内容。",
-              "metric": "我做的部分"
+              "title": "我参与的部分",
+              "summary": "我和大家一起设计了树的结构，也把树木生态研究写进了绿叶里。",
+              "metric": "我参与的部分"
             }
           ]
         },
@@ -1698,9 +1698,9 @@
       if (demoType === 'valuetree') {
         const items = lang === 'zh'
           ? [
-              { tab: '叶片 I · 知识翻折卡', body: '翻开瓦楞纸板与白千层树皮夹层，阅读城市植物固碳与生态循环知识卡。' },
-              { tab: '叶片 II · 共创挂签', body: '访客写下环保行动承诺并悬挂于枝干，让公共装置随展期自然生长。' },
-              { tab: '叶片 III · 材质触感', body: '触摸回收瓦楞纸板与天然白千层树皮纹理，感知可持续材料肌理。' }
+              { tab: '绿叶 · 认识', body: '树在生长的过程中，又怎样影响着它周围的环境？我们把这些内容写在了绿叶上。' },
+              { tab: '彩叶 · 行动', body: '挑一棵你经常路过的树，看看今天有没有什么是你第一次注意到的。' },
+              { tab: '透明叶 · 留言', body: '如果要向一棵树道谢，你会想到哪一棵？把想说的话写下来，再把叶片挂回树上。' }
             ]
           : [
               { tab: 'Leaf I · Fold Card', body: 'Flip open cardboard and paperbark layers to read urban ecology cards.' },
@@ -1709,7 +1709,7 @@
             ];
         return `
           <div class="interactive-box">
-            <span class="interactive-label">${lang === 'zh' ? '三种叶片互动方式' : '3-LEAF INTERACTION'}</span>
+            <span class="interactive-label">${lang === 'zh' ? '挑一片叶子' : '3-LEAF INTERACTION'}</span>
             <div class="tab-row">
               ${items.map((it, i) => `<button type="button" class="tab-chip ${tabLeafIdx === i ? 'active' : ''}" data-leaf="${i}">${it.tab}</button>`).join('')}
             </div>
