@@ -497,7 +497,7 @@
     .specimen-info { padding: 18px 20px; }
     .slide-title { font-size: 19px; }
   }
- .specimen-info{min-height:0;min-width:0}.plate-lightbox{z-index:95}@media(max-width:780px){.diorama-overlay{padding:12px;gap:10px;overflow:auto}.specimen-box{height:auto;max-height:none}.specimen-scroll-area{overflow:visible}} </style>
+ .specimen-info{min-height:0;min-width:0}.plate-lightbox{z-index:95}@media(max-width:780px){.diorama-overlay{padding:12px;gap:10px;overflow:auto}.specimen-box{height:auto;max-height:none}.specimen-scroll-area{overflow:visible}} #aboutOverlay{background:radial-gradient(circle,#192b40ee,#060b16fa)}#aboutOverlay .about-core{width:100%;min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px;scrollbar-width:thin;scrollbar-color:#ac916866 transparent;pointer-events:auto}#aboutOverlay .astrolabe-stage{padding:36px 8px 10px;height:92dvh}#aboutClose{z-index:10}.anne-notes{text-align:left;margin:20px 0}.anne-notes details{border-top:1px solid #c9a57444}.anne-notes summary{cursor:pointer;color:#e9ca91;padding:14px 4px;letter-spacing:.1em}.anne-notes p{font-size:15px;line-height:2;color:#ece6db;margin:0 4px 18px}.anne-notes+.satellite-groups{display:none}</style>
 </head>
 <body><div class="astrolabe-about-overlay" id="aboutOverlay">
     <button class="about-close-orb" id="aboutClose" aria-label="关闭">×</button>
@@ -525,10 +525,21 @@
           <span class="astro-cap">月亮水瓶</span>
           <span class="astro-cap">INTP</span>
         </div>
-        <p class="about-bio">
-          间歇性在文艺和流俗之间切换。喜欢听歌、看剧、旅游、摄影。<br />
-          喜欢所有美的事物，厌蠢，厌丑。
-        </p>
+        <p class="about-bio">一个间歇性地在文艺与流俗之间反复横跳的人。<br><br>我喜欢一切美的事物，对于美的定义又具有相当强烈的主观性。喜欢漂亮的人、建筑、自然景观、光影、文字，以及一切具有美感的表达形式。<br><br>厌蠢，厌丑。</p>
+<div class="anne-notes">
+<details><summary>关于我与这个世界</summary>
+<p>我在香港中文大学学习地理与资源管理。出生于上海，在香港读书，也曾短暂地生活在瑞典的隆德。</p>
+<p>我一直对于城市的形成与演变具有相当浓厚的兴趣。每当去往一座陌生的城市，我都会好奇，最初选择在这片土地上建立聚落的人们究竟出于怎样的考量？河流、山脉、海岸线等自然地理要素如何参与了这座城市的建构？而在漫长的历史进程中，不同时期的社会需求、经济活动与文化又是如何逐渐塑造了今天的城市脉络？</p>
+<p>我喜欢体察不同城市的风土人情，也有一个非常具体的旅行偏好——乘坐当地的公交车。</p>
+<p>我很喜欢坐在靠窗的位置，看窗外的建筑、街道与行人不断更迭。公交车沿着一条既定的路线行驶，而这条路线又恰好串联起了许多互不相识的人的日常生活。</p>
+<p>有时候也会想，如果我出生在这里，接受这里的教育，使用这里的语言，拥有一群完全不同的朋友，我会成为一个什么样的人？</p></details>
+<details><summary>一些精神食粮</summary>
+<p>音乐、影视剧、摄影，以及阶段性出现的各种兴趣爱好，构成了我日常生活中相当重要的一部分。</p>
+<p>我对于喜欢的事物具有相当充沛的情感投射能力。可以反复听同一首歌，反复观看一段已经熟知所有情节的影视片段，也可以为一些虚构人物的人生轨迹产生相当真实的情绪波动。</p>
+<p>在音乐的喜好上，本人具有相当程度的博爱属性。目前的歌单里已经躺着将近四千首歌，并且仍在持续扩容中。</p>
+<p>本命歌手<br>徐佳莹、Ariana Grande、苏打绿、IVE、Taylor Swift、邓紫棋、毛不易、Justin Bieber……以及一些取决于近期精神状态的流动人口。</p>
+<p>爱人<br>安宥真、虞书欣。<br>（排名不分先后。）</p></details>
+<details><summary>关于这里</summary><p>我一直觉得用一张 A4 纸来概括一个人过去二十余年的人生，是一件具有相当高信息损耗率的事情。</p><p>于是我给自己搭建了这样一个小世界。</p><p>这里存放着一些我做过的事情、产生过的想法、短暂或持续地热爱着的事物，以及一些尚未被整理归类的自我认知。</p><p>很高兴你偶然路过。</p></details></div>
 
         <div class="satellite-groups">
           <div class="sat-row">
@@ -844,10 +855,10 @@ const el=id=>document.getElementById(id);
 el('aboutClose').onclick=leave;
 if(en){
  document.documentElement.lang='en';el('dioramaClose').textContent='× Close';document.querySelector('.dial-hint').textContent='Select a chapter · Scroll or use ← →';
- document.querySelector('.about-bio').textContent='I drift between artsy and mainstream. Music, TV, travel, photography. I love beautiful things. Stupidity and ugliness get on my nerves.';
+ document.querySelector('.anne-notes').remove();document.querySelector('.about-bio').textContent='I drift between artsy and mainstream. Music, TV, travel, photography. I love beautiful things. Stupidity and ugliness get on my nerves.';
  document.querySelectorAll('.astro-cap').forEach((x,i)=>x.textContent=['Libra','Sagittarius rising','Aquarius moon','INTP'][i]);
  document.querySelectorAll('.sat-label').forEach((x,i)=>x.textContent=['FREQUENCIES','MUSES'][i]);
- document.querySelectorAll('.sat-star').forEach((x,i)=>x.textContent=['Lala Hsu','Ariana Grande','Sodagreen','IVE','Taylor Swift','G.E.M.','An Yujin','Esther Yu'][i]);
+ document.querySelectorAll('.sat-star').forEach((x,i)=>x.textContent=['Lala Hsu','Ariana Grande','Sodagreen','IVE','Taylor Swift','G.E.M., Mao Buyi, Justin Bieber','An Yujin','Esther Yu'][i]);
  el('btnZoomPlate').textContent='＋ Enlarge plate';
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&location.hash==='#about')leave()});
