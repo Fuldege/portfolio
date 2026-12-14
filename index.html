@@ -547,7 +547,7 @@
   <dialog id="guide" aria-labelledby="guide-title"><form method="dialog"><button class="pill-btn" aria-label="Close">×</button></form><h2 id="guide-title">Hi, I’m Anne.</h2><section id="guide-profile">
     <p class="profile-signs" data-profile="signs">天秤座 · 上升射手 · 月亮水瓶 · INTP</p>
     <p data-profile="intro">间歇性在文艺和流俗之间切换。喜欢听歌、看剧、旅游、摄影。喜欢所有美的事物，厌蠢，厌丑。</p>
-    <p><strong data-profile="music">本命歌手</strong><br><span data-profile="artists">徐佳莹、Ariana Grande、苏打绿、IVE、Taylor Swift、邓紫棋等</span></p>
+    <p><strong data-profile="music">本命歌手</strong><br><span data-profile="artists">徐佳莹、Ariana Grande、苏打绿、IVE、Taylor Swift、邓紫棋、毛不易、Justin Bieber 等</span></p>
     <p><strong data-profile="favorites">爱人</strong><br><span data-profile="names">IVE 安宥真、虞书欣</span></p>
   </section><dl><dt data-copy="email">邮箱</dt><dd>aynnnlee@gmail.com</dd><dt data-copy="schoolEmail">学校邮箱</dt><dd>1155210925@link.cuhk.edu.hk</dd><dt data-copy="mainland">内地电话</dt><dd>+86 13636511549</dd><dt data-copy="hongkong">香港电话</dt><dd>+852 63158830</dd>
 <dt data-copy="wechat">微信</dt><dd>Fuldege</dd>
@@ -3583,7 +3583,7 @@
 
     const guide = document.getElementById('guide');
     const guideButton = document.getElementById('guide-button');
-    guideButton.onclick = () => {exhibitFrame.title = lang==='zh'?'关于我':'About Anne';exhibitFrame.src='specimens.html?lang='+lang+'#about';exhibitReader.showModal();};
+    guideButton.onclick = () => {exhibitFrame.title = lang==='zh'?'关于我':'About Anne';exhibitFrame.src='specimens.html?v=fe2d82f&lang='+lang+'#about';exhibitReader.showModal();};
     window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===exhibitFrame.contentWindow&&e.data==='close-fog-exhibit'&&exhibitReader.open)exhibitReader.close()});
     function syncGuideLanguage() {
       document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
@@ -3596,14 +3596,14 @@
         signs: '天秤座 · 上升射手 · 月亮水瓶 · INTP',
         intro: '间歇性在文艺和流俗之间切换。喜欢听歌、看剧、旅游、摄影。喜欢所有美的事物，厌蠢，厌丑。',
         music: '本命歌手',
-        artists: '徐佳莹、Ariana Grande、苏打绿、IVE、Taylor Swift、邓紫棋等',
+        artists: '徐佳莹、Ariana Grande、苏打绿、IVE、Taylor Swift、邓紫棋、毛不易、Justin Bieber 等',
         favorites: '爱人',
         names: 'IVE 安宥真、虞书欣'
       } : {
         signs: 'Libra sun · Sagittarius rising · Aquarius moon · INTP',
         intro: 'I go back and forth between artsy and mainstream. I love music, TV, travel and photography. I love everything beautiful. Stupidity and ugliness get on my nerves.',
         music: 'Favorite artists',
-        artists: 'Lala Hsu, Ariana Grande, Sodagreen, IVE, Taylor Swift, G.E.M. and more',
+        artists: 'Lala Hsu, Ariana Grande, Sodagreen, IVE, Taylor Swift, G.E.M., Mao Buyi, Justin Bieber and more',
         favorites: 'My loves',
         names: 'An Yujin (IVE) and Esther Yu'
       };
