@@ -182,12 +182,26 @@ body:not(.big) main{height:calc(100dvh - 104px);margin:0 auto}
 #hall .model svg{overflow:hidden}
 #hall .label{bottom:59%;z-index:3}
 @media(max-height:590px){#hall .label{bottom:auto}#hall .model{height:25dvh}}
-.prints{display:grid;gap:20px;margin:28px auto 0;max-width:440px;border-top:1px solid var(--hair);padding-top:24px}.prints img{width:100%;height:auto;display:block}
+
+#reader.photographic figure{background:linear-gradient(150deg,#192230,#090f18 80%)}
+#reader.photographic figure:before{display:none}
+#reader.photographic #art{cursor:zoom-in;padding:1.5vh 7%;display:grid;grid-template-rows:minmax(0,1fr)}
+body.big #reader.photographic #art{cursor:zoom-out}
+.negative{position:relative;min-height:0;padding:10px 18px;background:#070b10;box-shadow:0 14px 32px #0006}
+.negative:before,.negative:after{content:"";position:absolute;top:9px;bottom:9px;width:6px;background:repeating-linear-gradient(to bottom,#87785f88 0 8px,transparent 8px 18px)}
+.negative:before{left:5px}.negative:after{right:5px}
+#art .negative img{object-fit:contain;filter:none;max-width:100%;width:100%;height:100%;display:block}
+#hall button .base{width:60%;left:20%;min-height:44px}
+#hall button:is(.on,:not(.on)) .base span{display:inline-flex;align-items:center;justify-content:center;min-height:40px;font-size:clamp(12px,1vw,15px);letter-spacing:.04em;padding:6px 14px;white-space:nowrap;background:#152234;color:#ffe3ad;border:1px solid #dab57988!important;border-radius:24px}
+#hall button:not(.on) .base span:after{content:none}
+#hall button.on .base span,#hall button .base:hover span,body:has(#reader[hidden]) header #back{background:linear-gradient(120deg,#ffe9be,#dcaf73);color:#211b19;text-shadow:none;box-shadow:0 0 20px #ffce7526}
+
+@media(max-height:540px){#hall button:is(.on,:not(.on)) .base span{min-height:30px;font-size:11px;padding:4px 8px}}
 #hall .model{filter:brightness(.86) saturate(.66)}
 #hall .on .model{filter:drop-shadow(0 7px 12px #02091888) saturate(.8)}
 </style><header><button id=back></button><strong id=brand></strong><div id=actions><button id=exit></button><button id=lang></button><button id=reset></button></div></header>
 <section id=reader><main><figure><div class="row plate"><small id=code></small><button id=zoom>⤢ 放大底片</button></div><div id=art></div><div id=tools></div></figure><article tabindex="-1" style="outline:none" id=paper></article></main><nav id=dial></nav><footer id=notes>拨动刻度或使用 ← → 切换章节　·　所有场景及数据均为虚构示例</footer></section>
-<section id=lobby hidden><div id=sky></div><div id=floor></div><div id=hall></div><div id=dust></div><svg id=walker viewBox="0 0 100 120" aria-hidden="true"><ellipse cx="72" cy="114" rx="25" ry="4" fill="#04091499"/><path fill="#060e1c" d="M61 43Q52 57 43 98L63 96L62 113H69L74 93L80 113H89L81 93L94 87Q82 68 79 45Z"/><circle fill="#07101c" cx="70" cy="32" r="16"/><path d="M60 23Q49 12 47 31T36 51Q54 49 60 23" fill="#060e1c"/><path d="M59 45Q42 38 34 48T5 48Q20 69 37 55T62 52L81 51L82 43Z" fill="#ec805d"/><path d="M73 16Q88 23 85 36" stroke="#edcb92" fill="none"/></svg><div id=help>左右移动　·　靠近点亮　·　点击展品打开底片</div><div id=walk><button id=prev>◀</button><div id=rail></div><button id=next>▶</button></div></section>
+<section id=lobby hidden><div id=sky></div><div id=floor></div><div id=hall></div><div id=dust></div><svg id=walker viewBox="0 0 100 120" aria-hidden="true"><ellipse cx="72" cy="114" rx="25" ry="4" fill="#04091499"/><path fill="#060e1c" d="M61 43Q52 57 43 98L63 96L62 113H69L74 93L80 113H89L81 93L94 87Q82 68 79 45Z"/><circle fill="#07101c" cx="70" cy="32" r="16"/><path d="M60 23Q49 12 47 31T36 51Q54 49 60 23" fill="#060e1c"/><path d="M59 45Q42 38 34 48T5 48Q20 69 37 55T62 52L81 51L82 43Z" fill="#ec805d"/><path d="M73 16Q88 23 85 36" stroke="#edcb92" fill="none"/></svg><div id=help>左右移动　·　靠近点亮　·　点展品互动 · 点底座打开底片</div><div id=walk><button id=prev>◀</button><div id=rail></div><button id=next>▶</button></div></section>
 <script>
 const stories={
  "value-tree": {
@@ -483,8 +497,12 @@ return svg(s)}
 function buttons(list,sel,act){return list.map((t,i)=>'<button class="'+(i===sel?'on':'')+'" onclick="'+act+'('+i+')">'+t+'</button>').join('')}
 function info(){return ['A · 交通可达性高，空间成本也高。','B · 空间成本低，距离车站较远。'][city]}
 function hint(){if(en)return [city?'B · Lower rent, farther from transit':'A · Easy access, higher rent','Access '+weight+'% · Affordability '+(100-weight)+'% · '+(weight===50?'Tie':weight>50?'A leads':'B leads'),'Delay: '+delay+' days · Opening slips by '+Math.max(0,delay-4)+' days',zones[zone]+' · '+products[stock[zone]]+' · Pick a stand, then a product',net?'A: −39 · B: −18. The ranking reverses.':'Sales differ by 15 units.'][page];return [info(),'可达性 '+weight+'%　·　成本优势 '+(100-weight)+'%　｜　'+(weight>50?'A 领先':weight<50?'B 领先':'两地并列'),'制作延后 '+delay+' 天　·　开业'+(delay>4?'推迟 '+(delay-4)+' 天':'日期不变，仍有 '+(4-delay)+' 天余量'),'0'+(zone+1)+' '+zones[zone]+' · '+products[stock[zone]]+'　｜　点展台，再选商品',net?'A 扣除 39 万，B 扣除 18 万，排名反转。':'两家店的销售额相差 15 万元。'][page]}
-function scene(){if(id!=='anker')return illustration(); $('art').innerHTML=graph(page);let panel=[buttons([T('车站街区','Station'),T('滨水街区','Waterfront')],city,'setCity'),T('可达性权重','Access weight')+'<input aria-label="'+T('可达性权重','Access weight')+'" type=range min=0 max=100 value="'+weight+'" oninput="weight=+this.value;update()">',T('制作延误天数','Delay in days')+'<input aria-label="'+T('制作延误天数','Delay in days')+'" type=range min=0 max=12 value="'+delay+'" oninput="delay=+this.value;update()">',buttons(products,stock[zone],'selectProduct'),buttons([T('销售额','Sales'),T('扣除退货与费用','Net')],net,'setNet')][page];$('tools').innerHTML=panel+'<div aria-live="polite" id=tips>'+hint()+'</div>'}
-function update(){$('art').innerHTML=graph(page);$('tips').textContent=hint()}
+function retailPlate(i){
+const body=graph(i)
+return body.replace('<g>', '<g><defs><radialGradient id="retailLight"><stop stop-color="#82b9ce" stop-opacity=".17"/><stop offset="1" stop-color="#82b9ce" stop-opacity="0"/></radialGradient></defs>'+circle(300,202,212,'url(#retailLight)')+repeat(4,j=>group('translate('+(j%2?585:15)+' '+(j>1?394:16)+') scale('+(j%2?-1:1)+' '+(j>1?-1:1)+')',path('M0 24V0H24','none','#f3ce8b88',1.5))))
+}
+function scene(){if(id!=='anker')return illustration(); $('art').innerHTML=retailPlate(page);let panel=[buttons([T('车站街区','Station'),T('滨水街区','Waterfront')],city,'setCity'),T('可达性权重','Access weight')+'<input aria-label="'+T('可达性权重','Access weight')+'" type=range min=0 max=100 value="'+weight+'" oninput="weight=+this.value;update()">',T('制作延误天数','Delay in days')+'<input aria-label="'+T('制作延误天数','Delay in days')+'" type=range min=0 max=12 value="'+delay+'" oninput="delay=+this.value;update()">',buttons(products,stock[zone],'selectProduct'),buttons([T('销售额','Sales'),T('扣除退货与费用','Net')],net,'setNet')][page];$('tools').innerHTML=panel+'<div aria-live="polite" id=tips>'+hint()+'</div>'}
+function update(){$('art').innerHTML=retailPlate(page);$('tips').textContent=hint()}
 function setCity(n){city=n;scene()}function setNet(n){net=n;scene()}function selectProduct(n){stock[zone]=n;scene()}
 function pick(e){let g=e.target.closest('[data-zone]');if(g){zone=+g.dataset.zone;scene();if(e.type==='keydown')$('art').querySelectorAll('[data-zone]')[2-zone].focus()}}
 $('art').onclick=pick;$('art').onkeydown=e=>{if(e.key==='Enter'||e.key===' ')pick(e)}
@@ -568,9 +586,39 @@ o.frequency.value=440*2**((n-69)/12);g.gain.setValueAtTime(0,t);g.gain.linearRam
 })
 }
 function selectOption(i){values[page]=i;scene();if(id==='writing'&&page===2)tone()}
+function originals(i){
+if(id==='value-tree')return [[['value-tree/paperbark',T('白千层树皮','Paperbark')]], [['value-tree/leaf-stories',T('手写叶片','Handwritten leaves')]], [['value-tree/installation',T('窗前的装置','Installation by the window')]]][i]
+if(id==='oalmr'&&i===0)return [['campus/winter-interflow',T('冬季交流','Winter exchange')],['campus/farming-culture',T('农耕文化节','Harvest festival')]]
+return []
+}
+function exposePrint(i){
+const list=originals(page),[file,caption]=list[i]
+$('art').innerHTML='<div class="negative"><img src="assets/'+file+'.webp" alt="'+caption+'"></div>'
+$('tools').innerHTML=list.length===1?'<small>'+caption+'</small>':buttons(list.map(x=>x[1]),i,'exposePrint')
+$('art').onclick=zoom
+}
+function develop(i){
+if(id==='writing')return miniature(i).replaceAll('case'+i,'print'+i)
+const v=values[i],uid='emulsion'+i
+let sceneArt=picture(i).art
+let under=repeat(52,j=>circle(35+(j*73)%530,20+j*j*13%345,j%4*.34+.24,'#ffdfac77'))
+if(id==='research'){
+under+=repeat(3,j=>ring(300,198,156+18*j,'#ceb17a42'))+repeat(120,j=>group('rotate('+j*3+' 300 198)',line(300,9,300,j%10?14:23,'#e3cb8a88',1)))
+if(i===1)sceneArt=repeat(5,j=>{let y=150+j*45;return path('M10 395 '+repeat(98,n=>'L'+(10+6*n)+' '+(y+Math.sin(n*.09+j)*43+Math.sin(n*.29+j)*11+Math.sin(n*1.17)*3))+'V395Z',['#637c8f','#435c71','#284855','#183443','#102432'][j])})+circle([180,320,424][v],96,34,gold)+repeat(44,j=>rect(100+j*9,345+14*Math.sin(j*.4),3,3,'#ffd797aa'))
+}
+if(id==='hkonnect'&&i===2){
+let pt=[[97,259],[300,105],[502,220]]
+sceneArt=repeat(27,j=>path('M15 '+(130+j*9)+'Q126 '+(8+j*12)+' 286 '+(154+j*8)+'T585 '+(81+j*10),'none','#91c7cf44',1))+
+path('M97 259 Q127 75 300 105 T502 220','none','#f4d599',2)+pt.map(([x,y],j)=>ring(x,y,17,gold)+circle(x,y,6,j<=v?gold:ink)+txt(x,y+52,T(['香港','口岸','家'][j],['Hong Kong','Border','Home'][j]))).join('')+ring(...pt[v],27,cream)+ring(...pt[v],38,'#ffeac777')
+}
+if(id==='oalmr'&&i!==2)under+=repeat(5,j=>path('M'+(36+j*7)+' 358V138C65 -15 535 -15 '+(564-j*7)+' 138V358','none','#f7ca9588',1))
+return '<svg viewBox="0 0 600 410" aria-hidden="true"><defs><radialGradient id="'+uid+'"><stop stop-color="#b88e6755"/><stop offset="1" stop-color="#12253e00"/></radialGradient></defs>'+circle(300,205,210,'url(#'+uid+')')+under+group('translate(24 16) scale(.92)',sceneArt)+'</svg>'
+}
 function illustration(){
+if(originals(page).length){exposePrint(0);return}
+
 let x=picture(page),options=choices[id][page][en?1:0].split('|')
-$('art').innerHTML=x.art
+$('art').innerHTML=develop(page)
 $('tools').innerHTML=buttons(options,values[page],'selectOption')+'<div id=tips aria-live="polite">'+x.note+'</div>'
 if(id==='writing'&&page===2){$('art').onclick=tone;$('art').style.cursor='pointer'}else{$('art').onclick=null;$('art').style.cursor=''}
 }
@@ -586,8 +634,9 @@ const intro=page===0&&!en?stories[id].intro:''
 const links={oalmr:['https://www.instagram.com/oalmr_cuhk/','@oalmr_cuhk'],hkonnect:['https://fuldege.github.io/hkonnect/',T('原官网存档 · 已结束运营','Archived site · closed')]}
 let extra=links[id]&&page===0?'<a rel="noopener" target="_blank" href="'+links[id][0]+'">'+links[id][1]+' ↗</a>':''
 $('paper').innerHTML='<small>0'+(page+1)+' / 0'+N+'　·　ARCHIVE PLATE</small><h1>'+copy[page][0]+'</h1><p>'+copy[page][1].split('\n\n').join('</p><p>')+'</p>'+extra+(intro?'<details><summary>关于这段经历</summary><p>'+intro.split('\n\n').join('</p><p>')+'</p></details>':'')
-const prints= id==='value-tree'?[['value-tree/paperbark'],[],['value-tree/installation','value-tree/leaf-stories']][page]:id==='oalmr'&&page===0?['campus/winter-interflow','campus/farming-culture']:[]
-if(prints.length)$('paper').insertAdjacentHTML('beforeend','<div class="prints">'+prints.map(f=>'<img loading="lazy" src="assets/'+f+'.webp" alt="'+copy[page][0]+'">').join('')+'</div>')
+const photographic=originals(page).length>0
+$('reader').classList.toggle('photographic',photographic)
+$('reset').hidden=photographic
 $('paper').scrollTop=0;scene();if(!reduced)$('art').animate?.([{opacity:.35},{opacity:1}],{duration:330})
 }
 function startGallery(){
@@ -598,7 +647,7 @@ $('lang').textContent=T('EN','中')
 $('lang').onclick=()=>{const u=new URL(location.href);u.searchParams.set('lang',en?'zh':'en');u.searchParams.set('plate',page);u.searchParams.set('view',lobbyMode?'hall':'reader');location.replace(u)}
 $('reset').textContent=T('↺ 重置','↺ Reset')
 $('zoom').textContent=T('⤢ 放大底片','⤢ Enlarge')
-$('help').textContent=T('左右移动　·　点击展品打开底片　·　Esc 返回','Move left or right · Select an exhibit · Esc to return')
+$('help').textContent=T('左右移动　·　点展品互动 · 点底座打开底片　·　Esc 返回','Move left or right · Try the exhibit · Open plate below')
 $('notes').textContent=T('← → 切换底片　·　互动为模拟示意','← → Change plate · Illustrative interactions')
 $('next').onclick=()=>page===N-1?leave():scrollToPlate(page+1)
 $('back').onclick=()=>lobbyMode?read(page):hall()
@@ -636,7 +685,7 @@ return '<svg viewBox="-28 -26 656 482" aria-hidden="true"><defs><linearGradient 
 }
 function operate(e,i){
 if(moved)return
-if(e.target.closest('.base')||e.shiftKey||(e.detail>0&&!e.target.closest('.model,.label')))return read(i)
+if(e.detail===0||e.target.closest('.base')||e.shiftKey||(e.detail>0&&!e.target.closest('.model,.label')))return read(i)
 if(i!==page)scrollToPlate(i)
 let label
 if(id==='anker'){
@@ -671,7 +720,7 @@ function read(n){lobbyMode=false;$('exit').hidden=true;$('reader').hidden=false;
 function hall(){
 if(wide)zoom();lobbyMode=true;$('exit').hidden=false;$('reader').hidden=true;$('lobby').hidden=false;$('back').textContent=T('打开底片 →','View →');$('reset').hidden=true
 
-$('hall').innerHTML=repeat(N,i=>'<button onclick="operate(event,'+i+')" aria-label="'+copy[i][0]+'"><div class="arch"></div><div class="beam"></div><div class="lamp"></div><div class="label"><small>EXHIBIT　'+roman[i]+'</small><h2>'+(id==='oalmr'?labels[i]:copy[i][0])+'</h2><span aria-live="polite">'+actionName(i)+' ↻</span></div><div class="model">'+miniature(i)+'</div><div class="base"><span>✦　'+T('查看底片','View')+'</span></div><div class="reflection"></div></button>')
+$('hall').innerHTML=repeat(N,i=>'<button onclick="operate(event,'+i+')" aria-label="'+T('打开底片 · ','Open plate · ')+copy[i][0]+'"><div class="arch"></div><div class="beam"></div><div class="lamp"></div><div class="label"><small>EXHIBIT　'+roman[i]+'</small><h2>'+(id==='oalmr'?labels[i]:copy[i][0])+'</h2><span aria-live="polite">'+actionName(i)+' ↻</span></div><div class="model">'+miniature(i)+'</div><div class="base"><span>✦　'+T('打开底片 →','Open plate →')+'</span></div><div class="reflection"></div></button>')
 mark(page);$('hall').children[page].scrollIntoView({inline:'center',block:'nearest'})
 }
 $('hall').onscroll=()=>{if(!lobbyMode)return;const h=$('hall'),w=h.children[0].getBoundingClientRect().width;if(!w)return;mark(Math.min(N-1,Math.max(0,Math.round(h.scrollLeft/w))));$('sky').style.setProperty('--shift',((2-h.scrollLeft/w)*3)+'vw');if(!reduced){let w=$('walker');w.style.transform='translateY('+(-Math.abs(3*Math.sin(h.scrollLeft/17)))+'px) scaleX('+(h.scrollLeft<(w.lastX||0)?-1:1)+')';w.lastX=h.scrollLeft;clearTimeout(w.timer);w.timer=setTimeout(()=>w.style.transform='',120)}}
