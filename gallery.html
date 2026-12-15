@@ -230,6 +230,18 @@ header button{font-size:12px}
 article h1{font-size:19px}
 article p{font-size:14px;line-height:1.75}
 }
+</style><style>
+#leafPanel{border-block:1px solid #d5b78055;padding:16px 0;margin:0 0 20px;overflow-wrap:anywhere}
+#leafPanel p{color:#f9ddae;margin:0 0 12px}
+#leafPanel textarea{color:#f5ecda;background:#05152666;border:1px solid #dcc29166;width:100%;font:16px/1.6 var(--ui);padding:10px;display:block;margin-bottom:12px}
+#leafPanel button{font-size:13px}
+#reader.treePlate.photographic .negative{background:none;padding:0;box-shadow:none;display:flex;justify-content:center}
+#reader.treePlate.photographic .negative:before,#reader.treePlate.photographic .negative:after{display:none}
+#reader.treePlate.photographic #art img{width:auto;height:auto;max-height:100%;max-width:100%;aspect-ratio:3/4;align-self:center;object-fit:contain;box-shadow:0 12px 28px #03081388;outline:1px solid #dfc59866;outline-offset:6px}
+#reader.treePlate.photographic #art{padding:16px 8%}
+#reader.treePlate.photographic #tools{padding-top:8px;letter-spacing:.14em}
+#reader.treePlate #tools button{padding-inline:8px;letter-spacing:0}
+@media(max-width:600px){#reader.treePlate #tools button{font-size:12px;margin:1px;padding-inline:6px}#leafPanel{padding:10px 0}}
 </style><header><button id=back></button><strong id=brand></strong><div id=actions><button id=exit></button><button id=lang></button><button id=reset></button></div></header>
 <section id=reader><main><figure><div class="row plate"><small id=code></small><button id=zoom>⤢ 放大底片</button></div><div id=art></div><div id=tools></div></figure><article tabindex="-1" style="outline:none" id=paper></article></main><nav id=dial></nav><footer id=notes>拨动刻度或使用 ← → 切换章节　·　所有场景及数据均为虚构示例</footer></section>
 <section id=lobby hidden><div id=sky></div><div id=floor></div><div id=hall></div><div id=dust></div><svg id=walker viewBox="-65 -55 84 57" aria-hidden="true" style="overflow:visible;width:105px;height:71px;max-width:none;transform-origin:77% 96%"><ellipse rx="17" ry="2" fill="#02091999"/><g fill="#0b101d"><path stroke="#0b101d" stroke-width="3.1" stroke-linecap="round" d="M-2 -16V-1M2 -16V-1"/><path d="M-4.8 -38Q-5 -27 -12.1 -12Q0 -10 11.1 -12Q6 -26 4.8 -38Z"/><circle cx="1" cy="-45" r="5.1"/><path d="M-3 -47Q-14 -44 -16 -32Q-10 -36 -4 -43Z"/><path fill="#e86f58" d="M-2 -41C-19 -45 -26 -29 -43 -35Q-52 -40 -62 -34C-41 -38 -39 -19 -18 -31Q-8 -37 1 -35Z"/><ellipse cy="-38" rx="6.2" ry="3.1" fill="#e86f58"/><path d="M2 -50Q6 -49 6 -45M5 -34Q6 -25 10 -15" stroke="#f9cf9577" stroke-width=".65" fill="none"/></g></svg><div id=help>左右移动　·　靠近点亮　·　点展品互动 · 点底座打开底片</div><div id=walk><button id=prev>◀</button><div id=rail></div><button id=next>▶</button></div></section>
@@ -528,14 +540,58 @@ return svg(s)}
 function buttons(list,sel,act){return list.map((t,i)=>'<button class="'+(i===sel?'on':'')+'" onclick="'+act+'('+i+')">'+t+'</button>').join('')}
 function info(){return ['A · 交通可达性高，空间成本也高。','B · 空间成本低，距离车站较远。'][city]}
 function hint(){if(en)return [city?'B · Lower rent, farther from transit':'A · Easy access, higher rent','Access '+weight+'% · Affordability '+(100-weight)+'% · '+(weight===50?'Tie':weight>50?'A leads':'B leads'),'Delay: '+delay+' days · Opening slips by '+Math.max(0,delay-4)+' days',zones[zone]+' · '+products[stock[zone]]+' · Pick a stand, then a product',net?'A: −39 · B: −18. The ranking reverses.':'Sales differ by 15 units.'][page];return [info(),'可达性 '+weight+'%　·　成本优势 '+(100-weight)+'%　｜　'+(weight>50?'A 领先':weight<50?'B 领先':'两地并列'),'制作延后 '+delay+' 天　·　开业'+(delay>4?'推迟 '+(delay-4)+' 天':'日期不变，仍有 '+(4-delay)+' 天余量'),'0'+(zone+1)+' '+zones[zone]+' · '+products[stock[zone]]+'　｜　点展台，再选商品',net?'A 扣除 39 万，B 扣除 18 万，排名反转。':'两家店的销售额相差 15 万元。'][page]}
-function retailPlate(i){
-const body=graph(i)
-return body.replace('<g>', '<g><defs><radialGradient id="retailLight"><stop stop-color="#82b9ce" stop-opacity=".17"/><stop offset="1" stop-color="#82b9ce" stop-opacity="0"/></radialGradient></defs>'+circle(300,202,212,'url(#retailLight)')+repeat(4,j=>group('translate('+(j%2?585:15)+' '+(j>1?394:16)+') scale('+(j%2?-1:1)+' '+(j>1?-1:1)+')',path('M0 24V0H24','none','#f3ce8b88',1.5))))
+function atelier(k){
+const u='atelier'+(lobbyMode?'H':'P')+k,v=values[k]||0,G='#ecc487',D='#0b1626',C='#fceaca',A='#77b9bc',R='#d98761',g=group,n=repeat,L=line,B=path,O=circle
+let defs='',s=''
+function grad(a,b,c,vert=false){let key=u+'g'+defs.length;defs+=`<linearGradient id="${key}" x2="${vert?0:1}" y2="${vert?1:0}"><stop stop-color="${a}"/><stop offset=".49" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;return 'url(#'+key+')'}
+const metal=grad('#92613e','#f8d99e','#92613e'),velvet=grad('#37162e','#ac4755','#501b35'),sea=grad('#101e35','#285365','#101c30',true),paper=grad('#b09471','#ffebca','#bd976a'),wood=grad('#341e25','#955536','#43232a',true),glass=grad('#1f394b','#599099','#192d40')
+const box=(x,y,w,h,r,f,b='none',t=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${b}" stroke-width="${t}"/>`,at=(x,y,z,a)=>g(`translate(${x} ${y}) scale(${z})`,a),wire=(d,c=G,w=2)=>B(d,'none',c,w),type=(x,y,a,c=G,z=18)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${c}" font-family="Georgia,serif" font-size="${z}" letter-spacing="2">${a}</text>`,dial=(x,y,r)=>ring(x,y,r,G)+ring(x,y,r-7,'#ffdeac88')+n(60,j=>g(`rotate(${j*6} ${x} ${y})`,L(x,y-r+8,x,y-r+(j%5?14:22),G,1.6)))
+const hills=(seed)=>n(4,j=>B('M85 340 '+n(87,m=>'L'+(85+m*5)+' '+(184+32*j+39*Math.sin(m*.095+seed+j)+9*Math.sin(m*.36+j)+3*Math.sin(m*2)))+'V340Z',['#61818b','#32566a','#20394a','#10202e'][j]))
+const night=(seed)=>box(85,63,430,277,4,sea)+n(65,j=>O(90+j*163%420,67+j*j*31%170,j%3*.56+.6,C))+O(198+seed*89,138,41,paper)+hills(seed)
+const stand=box(68,342,464,14,4,metal)+box(81,356,438,14,3,wood)+box(104,371,392,4,2,G)
+if(id==='oalmr'){
+if(k===0)s=g(`rotate(${v?7:-7} 300 205)`,box(147,18,306,377,4,paper)+box(158,30,284,352,1,'none','#886a44',2)+at(90,40,.7,night(v))+type(300,321,v?'HARVEST':'WINTER',D,31)+type(300,351,'C U H K',D,15)+n(19,j=>O(183+j*13,55,2,D)))
+if(k===1)s=night(0)+box(66,52,468,296,10,'none',metal,9)+n(2,j=>g(j?'translate(600 0) scale(-1 1)':'translate(0 0)',n(8,m=>B(`M${72+m*29} 54Q${v?72+m*29:78+m*6} 228 ${78+m*(v?29:8)} 334l30 4Q${v?105+m*29:109+m*6} 220 ${106+m*29} 54Z`,velvet))+wire('M68 57Q169 167 304 53',metal,9)+box(58,47,17,295,5,metal)))+box(46,34,508,25,6,wood,G,3)+n(23,j=>O(70+j*21,46,3,C))+stand
+if(k===2)s=g('rotate(-11 300 220)',box(106,74,235,298,8,wood,G,3)+box(120,87,205,270,3,sea,G)+type(223,133,'CUHK',C,32)+dial(222,227,68)+type(222,240,'✦',G,40)+type(220,334,'ORIENTATION',C,13))+g('rotate(10 390 222)',box(289,64,195,274,3,paper)+n(12,j=>L(315,115+j*16,458,115+j*16,'#9d8159',1))+type(386,101,'WELCOME',D,17))+at(389,278,v===1?1.24:.98,O(0,0,78,metal)+O(0,0,71,sea)+dial(0,0,67)+type(0,16,'✧',C,52))+[wire('M126 334C-5 35 278 0 313 99',paper,14),'',g('rotate(-6 260 250)',box(168,121,166,232,4,glass,G,3)+type(251,242,'CUHK',C,31))][v]
+if(k===3)s=box(71,108,457,235,26,wood,G,4)+box(74,145,452,156,4,D)+box(193,70,149,47,10,metal)+box(91,87,64,23,5,metal)+box(399,116,86,24,5,glass,G)+n(4,j=>O(95+j%2*407,125+Math.floor(j/2)*199,4,G))+at(275,215,v?1.17:1,O(0,0,131,D)+dial(0,0,126)+O(0,0,99,glass)+n(9,j=>g('rotate('+j*40+')',B('M0 -97Q63 -60 43 9L80 -54Z','#122738',A,1)))+O(0,0,46,D)+O(-19,-22,9,'#cffaff99')+O(-5,-32,4,C))+O(462,202,12,R)
 }
+if(id==='hkonnect'){
+if(k===0)s=wire('M240 114V59Q240 40 260 40H340Q360 40 360 59V114',metal,17)+box(57,95,486,264,31,wood,G,4)+box(72,111,456,232,21,'none',G)+L(60,190,539,190,D,6)+n(2,j=>at(142+j*314,94,1,box(-18,0,36,267,6,D,G)+box(-26,77,52,56,6,metal)+box(-18,85,36,29,3,wood)+O(0,132,4,G)))+g('rotate(-9 300 240)',box(183,153,233,153,6,paper)+type(300,195,'H K',D,24)+L(200,210,399,210,D)+type(300,248,['BOOKS','CLOTHES','KEEPSAKES'][v],D,21)+n(37,j=>L(205+j*5,265,205+j*5,286,D,1+j%3)))
+if(k===1)s=g('rotate(-6 300 205)',box(58,90,483,239,8,paper)+box(69,101,461,217,3,'none','#78543a',2)+type(300,151,'HKonnect',D,42)+n(43,j=>O(90+j*10,178,2,D))+type(300,248,['01   QUOTE','02   PICKUP','03   DELIVERY'][v],D,32)+n(61,j=>L(117+j*6,273,117+j*6,302,D,1+j%4)))+at(463,106,.8,O(0,0,86,velvet)+dial(0,0,81)+type(0,10,'HK',C,31))
+if(k===2){let p=[[94,284],[302,107],[502,226]]
+s=n(26,j=>wire('M40 '+(151+j*8)+'q115 -136 260 -31t270 -10','#8bbbc455',1.5))+wire('M94 284Q140 52 302 107T502 226',G,4)+p.map(([x,y],j)=>O(x,y,12,j<=v?G:D)+type(x,y+51,T(['香港','口岸','家'][j],['HK','BORDER','HOME'][j]),C,20)).join('')+at(...p[v],.85,dial(0,0,46)+B('M-17 0L0 -26L17 0L0 26Z',R))}
+}
+if(id==='research'){
+if(k===0)s=O(300,204,140,sea)+dial(300,204,179)+n(11,j=>`<ellipse cx="300" cy="204" rx="${9+j*13}" ry="140" stroke="#8acdd66e" fill="none" transform="rotate(-23 300 204)"/>`)+n(240,j=>{let a=j*2.4,r=Math.sqrt(j)*8;return O(300+r*Math.cos(a),204+r*Math.sin(a),1.5+j%4,[G,A,R][(j%7+v)%3])})+g('rotate('+(-36+v*35)+' 300 204)',`<ellipse cx="300" cy="204" rx="259" ry="61" fill="none" stroke="${C}" stroke-width="2"/>`+box(532,193,54,22,3,metal))
+if(k===1)s=night(v)+n(3,j=>wire('M'+(165+j*128)+' 317v-85',G,1.5)+O(165+j*128,232,j===v?9:4,G))+dial(165+v*128,232,45)+stand
+if(k===3){
+s=box(62,36,476,328,12,sea,G)+n(15,j=>wire('M78 '+(68+j*19)+'q95 -62 206 0t236 0','#aacdb14d',1.4))
+for(let j=0;j<(lobbyMode?430:850);j++){
+let x=87+j*149%432,y=53+(j*73+Math.floor(j/7)*17)%287,dist=Math.abs(x-291-78*Math.sin(y*.024))
+if(dist>18&&dist<68+v*42+31*Math.cos(x*.03+y*.06))s+=O(x,y,2+j%5,['#327373','#609b7c','#c4c886'][Math.floor(j*7%19/7)])
+}
+s+=wire('M365 39C393 107 223 160 214 201S378 299 345 361','#8eccdc',9)+type(300,394,T(['早期','中期','近期'][v],['EARLY','MIDDLE','LATE'][v]),C,16)
+}
+if(k===2)s=n(70,j=>{let m=j*17%70,q=1+Math.floor(m*m/50),t=k===2?(v?Math.floor(m/14):Math.floor(q/20)):Math.min(4,Math.floor((m+v*14)/20));return at(88+j%10*46,47+Math.floor(j/10)*47,1,box(0,0,44,45,4,['#19374b','#28566b','#38817e','#9fb98e','#f8cc89'][t])+ (k===2?type(22,28,q,t>2?D:C,15):wire('M0 30q14 -18 44 -10','#fff8cc55',2)))})+n(5,j=>box(181+49*j,389,46,6,2,['#19374b','#28566b','#38817e','#9fb98e','#f8cc89'][j]))
+}
+if(id==='anker'){
+if(k===0)s=night(city)+n(19,j=>{let h=22+j*59%(city?87:159);return at(85+j*22,city?283:340,1,box(0,-h,24,h,1,D)+n(Math.floor(h/17),z=>L(6,-h+10+z*17,17,-h+10+z*17,(j+z)%3?G:A,3)))})+dial(city?390:211,192,53)+stand
+if(k===4){
+s=box(54,39,492,315,16,sea,'#ceac75')+type(300,82,net?T('扣除退货与费用 · 万元','NET · 10K'):T('销售额 · 万元','SALES · 10K'),C,20)+n(6,j=>L(100,310-37*j,500,310-37*j,'#d9d7bc30'))+n(2,j=>{
+let h=(net?[81,87]:[120,105])[j]*1.45,x=180+j*205
+return box(x-43,310-h,86,h,4,j?metal:glass)+type(x,300-h,Math.round(h/1.45),C,22)+type(x,338,j?'B':'A',C,19)
+})}
+if(k===1)s=n(2,j=>{let a=k===1?[55+.4*weight,90-.3*weight][j]:net?[81,87][j]:[120,105][j];return at(166+j*268,203,1,O(0,0,130,sea)+dial(0,0,129)+g('rotate('+(-125+a*(k===1?2.5:2))+')',B('M-5 -40L0 -104L5 -40Z',R))+type(0,19,Math.round(a*10)/10,C,40)+type(0,71,j?'B':'A',G,26))})+stand
+if(k===2){let finish=24+Math.max(0,delay-4);s=box(27,36,546,333,12,sea,G)+type(300,85,T('预计开业 · 第 '+finish+' 天','OPEN · DAY '+finish),C,23)+n(9,j=>L(139+j*48,125,139+j*48,338,'#ffffff33')+type(139+j*48,118,j*4,G,13))+[[0,7],[7,8+delay],[7,12],[finish-5,5]].map(([a,b],j)=>type(85,166+j*52,T(['设计','制作','场地','安装'][j],['Design','Build','Site','Fit'][j]),C,15)+box(139+a*12,145+j*52,b*12,28,5,j===1?metal:glass,G)+type(139+(a+b/2)*12,165+j*52,b,C,16)).join('')}
+if(k===3)s=box(46,65,508,286,12,sea,G,3)+n(18,j=>L(61+j*28,80,61+j*28,334,'#afdfef15'))+n(10,j=>L(60,81+j*27,542,81+j*27,'#afdfef15'))+n(3,j=>`<g data-zone="${j}" ${lobbyMode?'':'role="button" tabindex="0" aria-label="'+zones[j]+'"'} style="cursor:pointer">`+at(146+j*154,208,1,box(-68,-107,136,214,8,zone===j?'#405357':D,zone===j?G:A,2)+type(0,-70,zones[j],C,15)+[box(-25,-38,50,65,10,paper)+box(-14,-18,28,9,4,D)+wire('M-11 27v14M11 27v14',G,5),box(-29,-48,58,96,10,glass,G)+O(0,-31,6,G),box(-37,-24,74,55,20,paper)+L(-36,-4,36,-4,D,2)+O(0,12,3,D)][stock[j]]+type(0,83,products[stock[j]],G,15))+'</g>')
+}
+return `<svg viewBox="0 0 600 410" xmlns="http://www.w3.org/2000/svg"><defs>${defs}</defs>${s}</svg>`
+}
+function retailPlate(i){return atelier(i)}
 function scene(){if(id!=='anker')return illustration(); $('art').innerHTML=retailPlate(page);let panel=[buttons([T('车站街区','Station'),T('滨水街区','Waterfront')],city,'setCity'),T('可达性权重','Access weight')+'<input aria-label="'+T('可达性权重','Access weight')+'" type=range min=0 max=100 value="'+weight+'" oninput="weight=+this.value;update()">',T('制作延误天数','Delay in days')+'<input aria-label="'+T('制作延误天数','Delay in days')+'" type=range min=0 max=12 value="'+delay+'" oninput="delay=+this.value;update()">',buttons(products,stock[zone],'selectProduct'),buttons([T('销售额','Sales'),T('扣除退货与费用','Net')],net,'setNet')][page];$('tools').innerHTML=panel+'<div aria-live="polite" id=tips>'+hint()+'</div>'}
 function update(){$('art').innerHTML=retailPlate(page);$('tips').textContent=hint()}
 function setCity(n){city=n;scene()}function setNet(n){net=n;scene()}function selectProduct(n){stock[zone]=n;scene()}
-function pick(e){let g=e.target.closest('[data-zone]');if(g){zone=+g.dataset.zone;scene();if(e.type==='keydown')$('art').querySelectorAll('[data-zone]')[2-zone].focus()}}
+function pick(e){let g=e.target.closest('[data-zone]');if(g){zone=+g.dataset.zone;scene();if(e.type==='keydown')$('art').querySelectorAll('[data-zone]')[zone].focus()}}
 $('art').onclick=pick;$('art').onkeydown=e=>{if(e.key==='Enter'||e.key===' ')pick(e)}
 const choices={
 'value-tree':[['纸箱|树皮','Cardboard|Bark'],['绿叶|彩叶|透明叶','Green|Colour|Clear'],['整棵树|局部','Tree|Detail']],
@@ -618,7 +674,7 @@ o.frequency.value=440*2**((n-69)/12);g.gain.setValueAtTime(0,t);g.gain.linearRam
 }
 function selectOption(i){values[page]=i;scene();if(id==='writing'&&page===2)tone()}
 function originals(i){
-if(id==='value-tree')return [[['value-tree/paperbark',T('白千层树皮','Paperbark')]], [['value-tree/leaf-stories',T('手写叶片','Handwritten leaves')]], [['value-tree/installation',T('窗前的装置','Installation by the window')]]][i]
+if(id==='value-tree')return i===2?[['value-tree/installation',T('窗前的树　·　装置现场','The installation by the window')]]:[]
 if(id==='oalmr'&&i===0)return [['campus/winter-interflow',T('冬季交流','Winter exchange')],['campus/farming-culture',T('农耕文化节','Harvest festival')]]
 return []
 }
@@ -629,6 +685,7 @@ $('tools').innerHTML=list.length===1?'<small>'+caption+'</small>':buttons(list.m
 $('art').onclick=zoom
 }
 function develop(i){
+if(!['writing','value-tree'].includes(id))return atelier(i)
 if(id==='writing')return miniature(i).replaceAll('case'+i,'print'+i)
 const v=values[i],uid='emulsion'+i
 let sceneArt=picture(i).art
@@ -645,7 +702,35 @@ path('M97 259 Q127 75 300 105 T502 220','none','#f4d599',2)+pt.map(([x,y],j)=>ri
 if(id==='oalmr'&&i!==2)under+=repeat(5,j=>path('M'+(36+j*7)+' 358V138C65 -15 535 -15 '+(564-j*7)+' 138V358','none','#f7ca9588',1))
 return '<svg viewBox="0 0 600 410" aria-hidden="true"><defs><radialGradient id="'+uid+'"><stop stop-color="#b88e6755"/><stop offset="1" stop-color="#12253e00"/></radialGradient></defs>'+circle(300,205,210,'url(#'+uid+')')+under+group('translate(24 16) scale(.92)',sceneArt)+'</svg>'
 }
+let leafStep=0,story='',hung=false
+function leafAction(){
+const i=values[1],p=$('leafPanel')
+if(!p)return
+p.innerHTML=''
+let text=document.createElement('p'),b=document.createElement('button')
+p.append(text,b)
+if(i===2){
+text.textContent=hung?story:T('哪棵树让你想起了一个地方？','Which tree reminds you of a place?')
+if(!hung){let input=document.createElement('textarea');input.maxLength=120;input.rows=2;input.value=story;input.placeholder=T('写在透明叶上，仅本次浏览可见','Only visible during this visit');input.setAttribute('aria-label',input.placeholder);input.oninput=()=>story=input.value;b.before(input)}
+b.textContent=hung?T('取下重写','Edit'):T('挂回树上','Hang on the tree')
+b.onclick=()=>{if(!story.trim()&&!hung)return p.querySelector('textarea').focus();hung=!hung;scene();if(!hung)$('leafPanel').querySelector('textarea').focus()}
+}else{
+text.textContent=(i?[T('找一棵树，绕它走一圈。哪一面最凉快？','Walk around a tree. Which side feels coolest?'),T('找一片落叶，沿着叶脉画出它的形状。','Trace the veins of a fallen leaf.'),T('站在树下，听一分钟。你听到了什么？','Listen under a tree for one minute.')]:[T('树冠拦住了一部分阳光，树下的地面也就没那么容易升温。','A canopy shades the ground, slowing its warming.'),T('白千层的树皮一层层剥落，薄得像纸。我们把捡来的树皮贴在纸箱做的树干上。','Paperbark peels in thin sheets. We used fallen bark on the cardboard trunk.')])[leafStep%(i?3:2)]
+b.textContent=i?T('再抽一个任务 ↻','Another task ↻'):T('翻到背面 ↻','Turn leaf ↻')
+b.onclick=()=>{leafStep++;leafAction()}
+}}
 function illustration(){
+const tree=id==='value-tree'
+$('reader').classList.toggle('treePlate',tree)
+if(tree&&page===1){
+if(!$('leafPanel'))$('paper').querySelector('h1').insertAdjacentHTML('afterend','<div id="leafPanel" aria-live="polite"></div>')
+$('art').innerHTML=herbarium(hung&&values[1]===2?2:1,hung&&values[1]===2?0:values[1])
+$('art').onclick=null
+$('tools').innerHTML=buttons(en?['Facts','Tasks','Your story']:['绿叶 · 知识','彩叶 · 任务','透明叶 · 留言'],values[1],'selectOption')
+if(!hung||values[1]!==2)$('art').querySelector('svg').insertAdjacentHTML('beforeend',[165,297,438].map((x,i)=>'<rect x="'+(x-66)+'" y="114" width="132" height="282" fill="transparent" style="cursor:pointer" onclick="selectOption('+i+')"/>').join(''))
+else $('art').querySelector('svg').insertAdjacentHTML('beforeend','<path d="M218 132L218 232" stroke="#efd798"/><path d="M218 232q-38 36 0 78q38 -42 0 -78" fill="#cdecebaa" stroke="#fff4ce"/>')
+leafAction();$('paper').scrollTop=0;return
+}
 if(originals(page).length){exposePrint(0);return}
 
 let x=picture(page),options=choices[id][page][en?1:0].split('|')
@@ -697,6 +782,7 @@ hkonnect:['打开行李|Unpack','查看服务环节|Explore service','追踪行�
 'value-tree':['查看材料|Explore materials','挑一片叶子|Pick a leaf','靠近看树|Look closer']}
 function actionName(i){return verbs[id][i].split('|')[+!!en]}
 function miniature(i){
+if(!['writing','value-tree'].includes(id))return atelier(i)
 let v=values[i]||0,uid='case'+i,metal='url(#'+uid+'m)',sky='url(#'+uid+'s)',warm=['#e2b782','#cc7774','#576393'][v],brass='#ebca91'
 let inner=''
 if(id==='writing'&&i<2){
@@ -762,9 +848,9 @@ let start=null,moved=false
 $('hall').onpointerdown=e=>{if(e.pointerType==='mouse'&&e.button===0){start=[e.clientX,$('hall').scrollLeft];moved=false}}
 $('hall').onpointermove=e=>{if(!start)return;const h=$('hall'),dx=e.clientX-start[0];if(Math.abs(dx)>6&&!moved){moved=true;h.setPointerCapture(e.pointerId);h.classList.add('moving')}if(moved)h.scrollLeft=start[1]-dx}
 $('hall').onpointerup=$('hall').onpointercancel=()=>{if(!start)return;start=null;if(moved){$('hall').classList.remove('moving');scrollToPlate(Math.round($('hall').scrollLeft/$('hall').children[0].offsetWidth));setTimeout(()=>moved=false,70)}}
-$('reset').onclick=()=>{if(id!=='anker'){values[page]=0;scene();return}[()=>city=0,()=>weight=60,()=>delay=3,()=>{zone=0;stock=[0,1,2]},()=>net=0][page]();scene()}
+$('reset').onclick=()=>{if(id==='value-tree'){leafStep=0;hung=false}if(id!=='anker'){values[page]=0;scene();return}[()=>city=0,()=>weight=60,()=>delay=3,()=>{zone=0;stock=[0,1,2]},()=>net=0][page]();scene()}
 let last=0;$('art').onwheel=e=>{if(wide)return;e.preventDefault();if(Date.now()-last>550&&Math.abs(e.deltaY)>4){show(page+Math.sign(e.deltaY));last=Date.now()}}
-document.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();wide?zoom():lobbyMode?leave():hall();return}if(lobbyMode&&e.key==='Enter'&&e.target.tagName!=='BUTTON'){read(page);return}if(e.target.tagName==='INPUT')return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();let n=page+(e.key==='ArrowLeft'?-1:1);lobbyMode?scrollToPlate(n):show(n)}}
+document.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();wide?zoom():lobbyMode?leave():hall();return}if(lobbyMode&&e.key==='Enter'&&e.target.tagName!=='BUTTON'){read(page);return}if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();let n=page+(e.key==='ArrowLeft'?-1:1);lobbyMode?scrollToPlate(n):show(n)}}
 
 function centerBay(){if(lobbyMode)$('hall').children[page].scrollIntoView({behavior:'instant',inline:'center',block:'nearest'})}
 
