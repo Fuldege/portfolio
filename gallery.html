@@ -519,13 +519,14 @@ for(let i=0;i<3;i++){
 let y=16+i*82;s+=box(7,y,8,1,76,84,ink,ink,'#0c1d2f')
 for(let j=0;j<3;j++){let z=12+j*26;s+=box(7,y,z,18,76,3,'#77919c',ink,gold);for(let k=0;k<4;k++)s+=box(11,y+4+k*18,z+3,10,12,10+k%2*7,cream,ink,[blue,cream,'#cfaa77'][k%3])}}
 s+=box(3,4,106,268,12,5,gold,ink,cream)+box(3,4,106,12,265,5,gold,cream,ink)
-s+='<text transform="translate(80 54) skewY(27)" fill="'+cream+'" font-size="15" letter-spacing="4">ANKER</text>'
+s+='<text transform="translate(367 77) skewY(27)" fill="'+cream+'" font-size="17" letter-spacing="3">ANKER</text>'
 for(let [x,y,k] of [[149,31,2],[86,106,1],[167,185,0]]){
 let c=k===zone?gold:blue,[u,v]=pt(x+35,y+23,0)
 let q=box(x-6,y-6,0,83,59,1,k===zone?'#f7be5c55':'#0003',ink,ink,c)+box(x+5,y+5,1,61,37,24,'#485765','#31495e','#172c40')+box(x,y,25,71,47,3,c,c,c)+box(x,y,28,71,47,4,cream,'#bdad90','#958668')
+q+=repeat(6,j=>line(...pt(x+9+j*10,y+42,5),...pt(x+9+j*10,y+42,21),'#98acb455',1))
 for(let i=0;i<3;i++)q+=item(x+7+i*21,y+17,32,stock[k])
-q+=line(u,v-54,u,v-76,c)+circle(u,v-82,13,ink)+circle(u,v-82,11,k===zone?gold:'#345169')+txt(u,v-78,'0'+(k+1),k===zone?ink:cream,12)
-s+='<g '+(interactive?'role="button" tabindex="0" data-zone="'+k+'" aria-label="'+zones[k]+'"':'')+'>'+q+'</g>'}
+q+=line(u,v-54,u,v-76,c)+circle(u,v-82,17,ink)+circle(u,v-82,15,k===zone?gold:'#345169')+txt(u,v-77,'0'+(k+1),k===zone?ink:cream,15)
+s+='<g data-stand="'+k+'" '+(interactive?'role="button" tabindex="0" data-zone="'+k+'" aria-label="'+zones[k]+'"':'')+'>'+q+'<circle cx="'+u+'" cy="'+(v-66)+'" r="39" fill="transparent" style="cursor:pointer"/></g>'}
 for(let [x,y] of [[50,239],[239,40]]){s+=box(x,y,0,15,15,21,cream,'#926c50','#635448');let [u,v]=pt(x+7,y+7,20);s+=repeat(9,i=>'<ellipse cx="'+u+'" cy="'+(v-19)+'" rx="5" ry="21" fill="'+['#557e79','#7aa393','#395d5a'][i%3]+'" transform="rotate('+(i*18-72)+' '+u+' '+v+')"/>')}
 return svg(s)}
 function cityMap(){let s='';for(let i=0;i<6;i++)for(let j=0;j<6;j++){let x=i*43,y=j*43; s+=box(x,y,0,40,40,3,'#33495a',ink,ink);if(i===2||j===3)continue;let h=12+(i*17+j*41)%72,c=(i===1&&j===2&&city===0)||(i===4&&j===4&&city===1);s+=box(x+5,y+4,3,30,31,h,c?gold:'#7894a4',c?'#cc9357':'#496275',c?'#86572d':'#203b52');for(let k=9;k<h;k+=10)s+=line(...pt(x+9,y+35,k),...pt(x+30,y+35,k),c?cream:'#99bbcd',2)}
@@ -574,24 +575,70 @@ s+=wire('M365 39C393 107 223 160 214 201S378 299 345 361','#8eccdc',9)+type(300,
 }
 if(k===2)s=n(70,j=>{let m=j*17%70,q=1+Math.floor(m*m/50),t=k===2?(v?Math.floor(m/14):Math.floor(q/20)):Math.min(4,Math.floor((m+v*14)/20));return at(88+j%10*46,47+Math.floor(j/10)*47,1,box(0,0,44,45,4,['#19374b','#28566b','#38817e','#9fb98e','#f8cc89'][t])+ (k===2?type(22,28,q,t>2?D:C,15):wire('M0 30q14 -18 44 -10','#fff8cc55',2)))})+n(5,j=>box(181+49*j,389,46,6,2,['#19374b','#28566b','#38817e','#9fb98e','#f8cc89'][j]))
 }
-if(id==='anker'){
-if(k===0)s=night(city)+n(19,j=>{let h=22+j*59%(city?87:159);return at(85+j*22,city?283:340,1,box(0,-h,24,h,1,D)+n(Math.floor(h/17),z=>L(6,-h+10+z*17,17,-h+10+z*17,(j+z)%3?G:A,3)))})+dial(city?390:211,192,53)+stand
-if(k===4){
-s=box(54,39,492,315,16,sea,'#ceac75')+type(300,82,net?T('扣除退货与费用 · 万元','NET · 10K'):T('销售额 · 万元','SALES · 10K'),C,20)+n(6,j=>L(100,310-37*j,500,310-37*j,'#d9d7bc30'))+n(2,j=>{
-let h=(net?[81,87]:[120,105])[j]*1.45,x=180+j*205
-return box(x-43,310-h,86,h,4,j?metal:glass)+type(x,300-h,Math.round(h/1.45),C,22)+type(x,338,j?'B':'A',C,19)
-})}
-if(k===1)s=n(2,j=>{let a=k===1?[55+.4*weight,90-.3*weight][j]:net?[81,87][j]:[120,105][j];return at(166+j*268,203,1,O(0,0,130,sea)+dial(0,0,129)+g('rotate('+(-125+a*(k===1?2.5:2))+')',B('M-5 -40L0 -104L5 -40Z',R))+type(0,19,Math.round(a*10)/10,C,40)+type(0,71,j?'B':'A',G,26))})+stand
-if(k===2){let finish=24+Math.max(0,delay-4);s=box(27,36,546,333,12,sea,G)+type(300,85,T('预计开业 · 第 '+finish+' 天','OPEN · DAY '+finish),C,23)+n(9,j=>L(139+j*48,125,139+j*48,338,'#ffffff33')+type(139+j*48,118,j*4,G,13))+[[0,7],[7,8+delay],[7,12],[finish-5,5]].map(([a,b],j)=>type(85,166+j*52,T(['设计','制作','场地','安装'][j],['Design','Build','Site','Fit'][j]),C,15)+box(139+a*12,145+j*52,b*12,28,5,j===1?metal:glass,G)+type(139+(a+b/2)*12,165+j*52,b,C,16)).join('')}
-if(k===3)s=box(46,65,508,286,12,sea,G,3)+n(18,j=>L(61+j*28,80,61+j*28,334,'#afdfef15'))+n(10,j=>L(60,81+j*27,542,81+j*27,'#afdfef15'))+n(3,j=>`<g data-zone="${j}" ${lobbyMode?'':'role="button" tabindex="0" aria-label="'+zones[j]+'"'} style="cursor:pointer">`+at(146+j*154,208,1,box(-68,-107,136,214,8,zone===j?'#405357':D,zone===j?G:A,2)+type(0,-70,zones[j],C,15)+[box(-25,-38,50,65,10,paper)+box(-14,-18,28,9,4,D)+wire('M-11 27v14M11 27v14',G,5),box(-29,-48,58,96,10,glass,G)+O(0,-31,6,G),box(-37,-24,74,55,20,paper)+L(-36,-4,36,-4,D,2)+O(0,12,3,D)][stock[j]]+type(0,83,products[stock[j]],G,15))+'</g>')
-}
 return `<svg viewBox="0 0 600 410" xmlns="http://www.w3.org/2000/svg"><defs>${defs}</defs>${s}</svg>`
 }
-function retailPlate(i){return atelier(i)}
+function retailModel(i){
+if(i===3)return shop(!lobbyMode)
+const tag='shop'+i+(lobbyMode?'h':'p'),br='url(#'+tag+')',C='#ffe4b1',G='#cc995c',D='#0a1624',A='#80c7cf',n=repeat,l=line,p=path,b=box,o=circle
+let s=`<defs><linearGradient id="${tag}"><stop stop-color="#995d31"/><stop offset=".27" stop-color="#ffe4ab"/><stop offset=".53" stop-color="#b77c42"/><stop offset=".87" stop-color="#efca87"/><stop offset="1" stop-color="#895432"/></linearGradient></defs>`
+const rail=(x,y,u,v,z,c,w=1)=>l(...pt(x,y,z),...pt(u,v,z),c,w),type=(x,y,t,size=19,c=C)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${c}" font-size="${size}" font-family="Georgia,serif" letter-spacing="1">${t}</text>`,ellipse=(x,y,w,h,f,edge=G)=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="${f}" stroke="${edge}"/>`
+function tower(x,y,w,d,h,hot){
+let f=hot?'#d49651':'#4d7182',side=hot?'#956032':'#243c52'
+let a=b(x,y,0,w,d,h,hot?C:'#87a6b1',f,side)+b(x-1,y-1,h,w+2,d+2,2,hot?C:'#9ebac2',D,D)
+for(let z=6;z<h-3;z+=8){
+for(let j=3;j<w-3;j+=7)a+=rail(x+j,y+d,x+j+4,y+d,z,(j+z)%5===0||hot?C:D,3)
+for(let j=3;j<d-3;j+=7)a+=rail(x+w,y+j,x+w,y+j+4,z,(j+z)%6===0?C:'#102537',3)}
+return a+b(x+w*.22,y+d*.22,h+2,w*.46,d*.4,4,'#9cb4b8','#5c7781','#304855')
+}
+if(i===0){
+s+=b(-2,-2,-18,272,272,14,'#42576e','#233747',D)+b(-2,-2,-4,272,272,3,G,G,'#785334')+b(0,0,-1,268,268,1,'#152437')
+s+=b(212,0,0,56,268,1,'#297083','#28516a','#153443')+n(78,j=>rail(217+j*17%37,3+j*31%257,222+j*17%37,3+j*31%257,2,'#9de1dc77'))
+for(let j=0;j<268;j+=12)s+=rail(92,j,92,j+6,1,C)+rail(j,145,j+6,145,1,C)
+s+=n(2,j=>rail(0,125+j*7,212,125+j*7,2,A,2))+n(34,j=>rail(j*6,123,j*6,135,1,G))
+for(let y of [6,63,160,212])for(let x of [4,43,107,157]){
+let w=x>100?44:33,h=13+(x*11+y*17)%47,active=city?x===157&&y===212:x===107&&y===63
+s+=b(x,y,0,w,47,2,'#637980',D,D)+tower(x+3,y+4,w-7,36,active?54:h,active)
+}
+s+=b(34,122,3,103,13,12,cream,'#7194a6',D)+n(12,j=>rail(37+j*8,135,42+j*8,135,10,C,4))
+s+=n(9,j=>{let [x,y]=pt(209,12+j*29,0);return l(x,y,x,y-12,G,2)+o(x,y-14,6,'#578980')})
+s+=b(221,88,1,14,49,5,cream,'#a35b47',D)+b(223,97,6,10,28,6,blue,D,ink)+n(3,j=>rail(218+j*10,138,218+j*10,160+j*12,2,C,1))
+let [x,y]=city?pt(178,232,64):pt(126,87,64)
+s+=ellipse(x,y,32,12,'#ffd88733')+l(x,y,x,y-47,C,2)+o(x,y-62,19,D)+ring(x,y-62,18,C)+type(x,y-55,city?'B':'A')
+}
+if(i===1){
+let a=55+.4*weight,d=90-.3*weight,t=(a-d)*1.6
+s+=ellipse(300,370,124,15,D)+ellipse(300,362,115,14,br)+ellipse(300,355,92,9,D)+p('M252 352Q289 328 293 147H307Q311 328 348 352Z',br)+n(4,j=>ellipse(300,314+j*7,18+j*3,4,br))
+s+=p('M195 129A105 105 0 0 1 405 129','none',G,2)+n(41,j=>group('rotate('+(j*4-80)+' 300 129)',l(300,24,300,j%5?31:39,C,1.4)))+l(300,129,300+t,46,C,3)
+s+=p('M125 '+(132+t)+'Q300 90 475 '+(132-t)+'Q300 113 125 '+(132+t),br)+o(300,109,21,br)+o(300,109,15,D)+type(300,116,'✦',18)
+for(let j=0;j<2;j++){
+let x=j?475:125,y=132+(j?-t:t)
+s+=o(x,y,6,C)+l(x,y,x-90,y+135,G,2)+l(x,y,x+90,y+135,G,2)+p('M'+(x-90)+' '+(y+135)+'q90 84 180 0Z',br)+ellipse(x,y+135,90,7,D)+type(x,y+75,j?'B':'A',24,A)+type(x,y+117,Math.round((j?d:a)*10)/10,36)}
+}
+if(i===2){
+let day=24+Math.max(0,delay-4)
+s+=l(69,101,531,101,G,4)+l(69,81,531,81,G,2)+n(18,j=>p('M'+(69+j*25)+' 101l12 -20 13 20','none',G,1.5))+p('M114 102L145 34L185 101M145 34L492 81','none',C,2)+l(137,101,137,358,G,3)+l(153,101,153,358,G,3)+n(10,j=>p("M137 "+(106+j*25)+"l16 13 -16 12","none",C,1.4))+type(329,34,T('第 '+day+' 天开业','Day '+day),22)
+let x=179+day*10
+s+=l(x,102,x,325,C,1)+o(x,115,5,C)+n(9,j=>l(179+j*40,145,179+j*40,348,'#cee2f52e')+type(179+j*40,141,j*4,14,A))
+;[[0,7],[7,8+delay],[7,12],[day-5,5]].forEach(([start,len],j)=>{let y=183+j*47;s+=type(88,y,T(['设计','制作','场地','安装'][j],['Design','Build','Site','Fit'][j]),17)+rect(179+start*10,y-19,len*10,27,j===1?br:'#467886')+type(179+(start+len/2)*10,y,len,16,j===1?D:C)})
+s+=rect(66,356,466,5,br)
+}
+if(i===4){
+let high=net?1:0
+s+=b(8,8,-12,252,252,12,'#254353','#172839',D)+n(12,j=>rail(8+j*21,8,8+j*21,260,1,'#a7dae055')+rail(8,8+j*21,260,8+j*21,1,'#a7dae055'))
+for(let j=0;j<2;j++){
+let x=j?138:36,y=j?36:138,a=(net?[81,87]:[120,105])[j],h=a*1.39
+s+=tower(x,y,78,78,h,j===high)
+let [u,v]=pt(x+39,y+39,h+14)
+s+=rect(u-59,302,118,39,D)+l(u-57,302,u+57,302,j===high?C:A,2)+type(u,330,(j?'B   ':'A   ')+a,25,j===high?C:A)}
+s+=type(300,401,net?T('扣除退货与费用 · 万元','Net · 10k'):T('销售额 · 万元','Sales · 10k'),16)
+}
+return svg(s)
+}
+function retailPlate(i){return retailModel(i)}
 function scene(){if(id!=='anker')return illustration(); $('art').innerHTML=retailPlate(page);let panel=[buttons([T('车站街区','Station'),T('滨水街区','Waterfront')],city,'setCity'),T('可达性权重','Access weight')+'<input aria-label="'+T('可达性权重','Access weight')+'" type=range min=0 max=100 value="'+weight+'" oninput="weight=+this.value;update()">',T('制作延误天数','Delay in days')+'<input aria-label="'+T('制作延误天数','Delay in days')+'" type=range min=0 max=12 value="'+delay+'" oninput="delay=+this.value;update()">',buttons(products,stock[zone],'selectProduct'),buttons([T('销售额','Sales'),T('扣除退货与费用','Net')],net,'setNet')][page];$('tools').innerHTML=panel+'<div aria-live="polite" id=tips>'+hint()+'</div>'}
 function update(){$('art').innerHTML=retailPlate(page);$('tips').textContent=hint()}
 function setCity(n){city=n;scene()}function setNet(n){net=n;scene()}function selectProduct(n){stock[zone]=n;scene()}
-function pick(e){let g=e.target.closest('[data-zone]');if(g){zone=+g.dataset.zone;scene();if(e.type==='keydown')$('art').querySelectorAll('[data-zone]')[zone].focus()}}
+function pick(e){let g=e.target.closest('[data-zone]');if(g){zone=+g.dataset.zone;scene();if(e.type==='keydown')$('art').querySelectorAll('[data-zone]')[2-zone].focus()}}
 $('art').onclick=pick;$('art').onkeydown=e=>{if(e.key==='Enter'||e.key===' ')pick(e)}
 const choices={
 'value-tree':[['纸箱|树皮','Cardboard|Bark'],['绿叶|彩叶|透明叶','Green|Colour|Clear'],['整棵树|局部','Tree|Detail']],
@@ -781,7 +828,7 @@ oalmr:['切换季节|Change season','开合幕布|Move curtain','翻看物料|Vi
 hkonnect:['打开行李|Unpack','查看服务环节|Explore service','追踪行李|Track luggage'],
 'value-tree':['查看材料|Explore materials','挑一片叶子|Pick a leaf','靠近看树|Look closer']}
 function actionName(i){return verbs[id][i].split('|')[+!!en]}
-function miniature(i){
+function miniature(i){if(id==='anker')return retailModel(i)
 if(!['writing','value-tree'].includes(id))return atelier(i)
 let v=values[i]||0,uid='case'+i,metal='url(#'+uid+'m)',sky='url(#'+uid+'s)',warm=['#e2b782','#cc7774','#576393'][v],brass='#ebca91'
 let inner=''
@@ -809,7 +856,7 @@ if(id==='anker'){
 if(i===0)city=1-city
 if(i===1)weight=weight>50?30:weight===30?50:70
 if(i===2)delay=(delay+3)%12
-if(i===3)stock[zone]=(stock[zone]+1)%3
+if(i===3){const spot=e.target.closest('[data-stand]');if(spot)zone=+spot.dataset.stand;stock[zone]=(stock[zone]+1)%3}
 if(i===4)net=1-net
 label=[city?T('滨水 · 租金低，离车站远','Waterfront · lower rent'):T('车站 · 通勤方便','Station · easy access'),T('可达性 ','Access ')+weight+'% · '+(weight===50?T('持平','Tie'):(weight>50?'A':'B')+T(' 领先',' leads')),T('制作延误 ','Delay ')+delay+T(' 天 · 第 ','d · opens day ')+(24+Math.max(0,delay-4))+T(' 天开业',''),zones[zone]+' · '+products[stock[zone]],net?T('扣除退货与费用 · B 领先','Net · B leads'):T('销售额 · A 领先','Sales · A leads')][i]
 }else{
