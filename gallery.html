@@ -142,6 +142,39 @@ header{position:relative;z-index:2}#brand{position:absolute;left:50%;transform:t
 @media(max-width:780px){#brand{font-size:11px;max-width:36%;letter-spacing:.06em;line-height:1.35}#actions{gap:4px}#actions button,#back{padding:7px 9px}#rail{min-width:0;width:55%}#walk{gap:10px}#walk #rail{gap:0}#walk #next.exit{font-size:11px}#tools button{min-height:32px}nav button{min-width:0;overflow-wrap:anywhere;font-size:11px}#hall .label span{font-size:11px}#help{font-size:10px}#art{padding:0 3%}}
 @media(max-width:480px){#brand{max-width:30%;font-size:10px}#actions button{padding:6px 7px}#help{letter-spacing:.03em}#rail button{min-width:25px}}
 @media(max-height:590px){#brand{font-size:11px}#hall .label h2{line-height:1.3}#tools button{min-height:24px}}
+</style><style>html{-webkit-text-size-adjust:100%;--ui:-apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,sans-serif;--title:"Songti SC","Noto Serif CJK SC",Georgia,serif;--edge:rgba(241,210,161,.34);--hair:rgba(241,210,161,.19);--glass:rgba(11,19,32,.72)}
+body,html body button,#guide{font-family:var(--ui)}
+h1,h2,.drawer-title{font-family:var(--title)}
+button{touch-action:manipulation}
+header button:not(.on):not(:hover),.pill-btn:not(:hover):not(.return-pill),.touch-btn:not(:active),.drawer-close,.discovery-badge,#guide button{border-color:var(--edge);background-color:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.station-drawer,#guide,#exhibit-reader,body main{border-color:var(--edge)}
+#guide-profile,#exhibit-reader>header,.interactive-box,.dimension-card,body nav{border-color:var(--hair)}
+article,#guide,.drawer-scroll{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+
+body{--line:var(--hair)}
+body figure{border-color:var(--hair)}
+@media(max-width:780px) and (orientation:portrait){
+header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;height:64px}
+header #brand{position:static;transform:none;max-width:none;font-size:10px;line-height:1.4;overflow-wrap:anywhere}
+header #actions button,header #back{min-height:40px;font-size:12px;padding:6px 9px}
+body:not(.big) main{height:calc(100dvh - 148px);width:94vw;display:flex;flex-direction:column}
+body:not(.big) figure{flex:0 0 45%;height:auto;border-right:0}
+body:not(.big) article{flex:1 1 0;padding:18px 5.5% 30px;scrollbar-gutter:auto}
+article p{font-size:15px;line-height:1.8}
+#tools{padding:2px 2% 8px;line-height:1.4}
+#tools button{min-height:35px;margin:2px;padding:4px 9px}
+#dial{margin:19px auto 0;width:94%;align-items:flex-start}
+#dial button{line-height:1.35;padding:0 3px 8px}
+#walk>button{min-height:44px;min-width:44px}
+footer{font-size:10px;margin:4px auto}
+body.big main{height:calc(100dvh - 80px)}
+}
+@media(orientation:landscape) and (max-height:540px){
+header #brand{position:static;transform:none;max-width:38%;font-size:10px}
+body:not(.big) main{height:calc(100dvh - 104px);margin:0 auto}
+#dial{margin-top:16px}#dial button{font-size:10px}
+#walk>button{min-width:36px;min-height:36px}
+}
 </style><header><button id=back></button><strong id=brand></strong><div id=actions><button id=exit></button><button id=lang></button><button id=reset></button></div></header>
 <section id=reader><main><figure><div class="row plate"><small id=code></small><button id=zoom>⤢ 放大底片</button></div><div id=art></div><div id=tools></div></figure><article tabindex="-1" style="outline:none" id=paper></article></main><nav id=dial></nav><footer id=notes>拨动刻度或使用 ← → 切换章节　·　所有场景及数据均为虚构示例</footer></section>
 <section id=lobby hidden><div id=sky></div><div id=floor></div><div id=hall></div><div id=dust></div><svg id=walker viewBox="0 0 100 120" aria-hidden="true"><ellipse cx="72" cy="114" rx="25" ry="4" fill="#04091499"/><path fill="#060e1c" d="M61 43Q52 57 43 98L63 96L62 113H69L74 93L80 113H89L81 93L94 87Q82 68 79 45Z"/><circle fill="#07101c" cx="70" cy="32" r="16"/><path d="M60 23Q49 12 47 31T36 51Q54 49 60 23" fill="#060e1c"/><path d="M59 45Q42 38 34 48T5 48Q20 69 37 55T62 52L81 51L82 43Z" fill="#ec805d"/><path d="M73 16Q88 23 85 36" stroke="#edcb92" fill="none"/></svg><div id=help>左右移动　·　靠近点亮　·　点击展品打开底片</div><div id=walk><button id=prev>◀</button><div id=rail></div><button id=next>▶</button></div></section>
