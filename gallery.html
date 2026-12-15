@@ -194,13 +194,42 @@ body.big #reader.photographic #art{cursor:zoom-out}
 #hall button .base{width:60%;left:20%;min-height:44px}
 #hall button:is(.on,:not(.on)) .base span{display:inline-flex;align-items:center;justify-content:center;min-height:40px;font-size:clamp(12px,1vw,15px);letter-spacing:.04em;padding:6px 14px;white-space:nowrap;background:#152234;color:#ffe3ad;border:1px solid #dab57988!important;border-radius:24px}
 #hall button:not(.on) .base span:after{content:none}
-#hall button.on .base span,#hall button .base:hover span,body:has(#reader[hidden]) header #back{background:linear-gradient(120deg,#ffe9be,#dcaf73);color:#211b19;text-shadow:none;box-shadow:0 0 20px #ffce7526}
+#hall button.on .base span,#hall button .base:hover span{background:linear-gradient(120deg,#ffe9be,#dcaf73);color:#211b19;text-shadow:none;box-shadow:0 0 20px #ffce7526}
 
 @media(max-height:540px){#hall button:is(.on,:not(.on)) .base span{min-height:30px;font-size:11px;padding:4px 8px}}
 #hall .model{filter:brightness(.86) saturate(.66)}
 #hall .on .model{filter:drop-shadow(0 7px 12px #02091888) saturate(.8)}
 #walker{left:calc(50% - var(--bay)*.31 - 83px);bottom:19.7%}
 @media(max-height:580px){#walker{width:76px!important;height:52px!important;left:calc(50% - var(--bay)*.31 - 58px)}}
+</style><style id="gallery-type">
+body{--title:Georgia,"Songti SC","Noto Serif CJK SC","Source Han Serif SC",serif;--plinth:clamp(76px,10dvh,96px)}
+#hall button .base{top:auto;bottom:20%;height:var(--plinth);padding-top:6px;min-height:0}
+#hall button:is(.on,:not(.on)) .base span{font:500 13px/1.25 var(--ui);letter-spacing:.045em;min-height:38px;padding:8px 16px}
+#hall button .model{bottom:calc(20% + var(--plinth) + 6px);height:min(23dvh,calc(38dvh - var(--plinth)))}
+#hall .label{bottom:60%}
+#hall .label small,#code,article small{font:500 11px/1.5 var(--ui);letter-spacing:.2em}
+#hall .label h2{font:500 clamp(18px,1.4vw,24px)/1.45 var(--title);letter-spacing:.045em;margin:10px auto 9px;text-wrap:balance}
+#hall .label span{font:400 13px/1.55 var(--ui);letter-spacing:.035em}
+header button,#tools button,#rail button,#dial button,#help,#tips,footer{font-family:var(--ui);letter-spacing:.035em}
+header button{font-size:14px}
+article h1{font:500 clamp(23px,2vw,34px)/1.45 var(--title);letter-spacing:.035em}
+article p{font:400 clamp(15px,1.06vw,18px)/1.9 var(--ui);letter-spacing:.015em}
+@media(max-width:780px){
+#hall .label h2{font-size:17px;margin:7px auto}
+#hall .label span,header button{font-size:12px}
+#hall .label small,#code,article small{font-size:10px}
+#hall button:is(.on,:not(.on)) .base span{font-size:12px;padding-inline:10px}
+article h1{font-size:21px}
+}
+@media(max-height:590px){
+body{--plinth:clamp(50px,12dvh,66px)}
+#hall .label{top:auto;bottom:59%}
+#hall .label h2{font-size:15px;margin:3px auto}
+#hall button:is(.on,:not(.on)) .base span{min-height:30px;padding:5px 9px;font-size:11px}
+header button{font-size:12px}
+article h1{font-size:19px}
+article p{font-size:14px;line-height:1.75}
+}
 </style><header><button id=back></button><strong id=brand></strong><div id=actions><button id=exit></button><button id=lang></button><button id=reset></button></div></header>
 <section id=reader><main><figure><div class="row plate"><small id=code></small><button id=zoom>⤢ 放大底片</button></div><div id=art></div><div id=tools></div></figure><article tabindex="-1" style="outline:none" id=paper></article></main><nav id=dial></nav><footer id=notes>拨动刻度或使用 ← → 切换章节　·　所有场景及数据均为虚构示例</footer></section>
 <section id=lobby hidden><div id=sky></div><div id=floor></div><div id=hall></div><div id=dust></div><svg id=walker viewBox="-65 -55 84 57" aria-hidden="true" style="overflow:visible;width:105px;height:71px;max-width:none;transform-origin:77% 96%"><ellipse rx="17" ry="2" fill="#02091999"/><g fill="#0b101d"><path stroke="#0b101d" stroke-width="3.1" stroke-linecap="round" d="M-2 -16V-1M2 -16V-1"/><path d="M-4.8 -38Q-5 -27 -12.1 -12Q0 -10 11.1 -12Q6 -26 4.8 -38Z"/><circle cx="1" cy="-45" r="5.1"/><path d="M-3 -47Q-14 -44 -16 -32Q-10 -36 -4 -43Z"/><path fill="#e86f58" d="M-2 -41C-19 -45 -26 -29 -43 -35Q-52 -40 -62 -34C-41 -38 -39 -19 -18 -31Q-8 -37 1 -35Z"/><ellipse cy="-38" rx="6.2" ry="3.1" fill="#e86f58"/><path d="M2 -50Q6 -49 6 -45M5 -34Q6 -25 10 -15" stroke="#f9cf9577" stroke-width=".65" fill="none"/></g></svg><div id=help>左右移动　·　靠近点亮　·　点展品互动 · 点底座打开底片</div><div id=walk><button id=prev>◀</button><div id=rail></div><button id=next>▶</button></div></section>
