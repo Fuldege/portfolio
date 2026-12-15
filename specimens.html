@@ -498,7 +498,18 @@
     .slide-title { font-size: 19px; }
   }
  .specimen-info{min-height:0;min-width:0}.plate-lightbox{z-index:95}@media(max-width:780px){.diorama-overlay{padding:12px;gap:10px;overflow:auto}.specimen-box{height:auto;max-height:none}.specimen-scroll-area{overflow:visible}} #aboutOverlay{background:radial-gradient(circle,#192b40ee,#060b16fa)}#aboutOverlay .about-core{width:100%;min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px;scrollbar-width:thin;scrollbar-color:#ac916866 transparent;pointer-events:auto}#aboutOverlay .astrolabe-stage{padding:36px 8px 10px;height:92dvh}#aboutClose{z-index:10}.anne-notes{text-align:left;margin:20px 0}.anne-notes details{border-top:1px solid #c9a57444}.anne-notes summary{cursor:pointer;color:#e9ca91;padding:14px 4px;letter-spacing:.1em}.anne-notes p{font-size:15px;line-height:2;color:#ece6db;margin:0 4px 18px}.anne-notes+.satellite-groups{display:none}</style>
-</head>
+<style>
+html{-webkit-text-size-adjust:100%}
+#aboutOverlay{--sans:-apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,sans-serif;--serif:"Songti SC","Noto Serif CJK SC",Georgia,serif;font-family:var(--sans)}
+#aboutOverlay .anne-notes details{border-color:rgba(241,210,161,.19)}
+#aboutClose{border-color:rgba(241,210,161,.34);background-color:rgba(11,19,32,.72);min-width:44px;min-height:44px}
+@media(max-width:680px){
+#aboutOverlay .astrolabe-stage{width:100%;height:96dvh;min-height:0;padding:50px 10px 12px}
+#aboutOverlay .about-core{padding:10px 16px 36px;overflow-wrap:anywhere;-webkit-overflow-scrolling:touch}
+#aboutOverlay .anne-notes p,#aboutOverlay .about-bio{font-size:15px;line-height:1.8}
+#aboutOverlay summary{min-height:44px}
+}
+</style></head>
 <body><div class="astrolabe-about-overlay" id="aboutOverlay">
     <button class="about-close-orb" id="aboutClose" aria-label="关闭">×</button>
     <div class="astrolabe-stage">
