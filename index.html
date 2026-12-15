@@ -1433,7 +1433,7 @@ article,#guide,.drawer-scroll{overscroll-behavior:contain;-webkit-overflow-scrol
     try { saved = localStorage.getItem('anne-world-language'); } catch {}
     let lang = (params.get('lang') || saved) === 'en' ? 'en' : 'zh';
     function galleryURL(project) {
-      return 'gallery.html?v=b4acbf45&p='+encodeURIComponent(project)+'&lang='+lang;
+      return 'gallery.html?v=a4b68efb&p='+encodeURIComponent(project)+'&lang='+lang;
     }
     function projectURL(id) {
       const project=id.split('/')[0];
@@ -2326,16 +2326,21 @@ article,#guide,.drawer-scroll{overscroll-behavior:contain;-webkit-overflow-scrol
       layers.forEach((layer, idx) => {
         ctx.beginPath();
         ctx.moveTo(-30, H);
-        for (let sx = -30; sx <= W + 40; sx += 22) {
+        for (let sx = -30; sx <= W + 40; sx += 5) {
           const wx = sx + camX * layer.parallax;
           const ry = H * layer.yRatio
             + Math.sin(wx * layer.freq + idx * 1.7) * layer.amp
             + Math.cos(wx * layer.freq * 2.1 - idx * 0.8) * (layer.amp * 0.35);
-          ctx.lineTo(sx, ry);
+          const folded= Math.sin(wx*.021+idx*4)*6+Math.cos(wx*.043+idx)*3.1+Math.sin(wx*.092)*1.6+Math.sin(wx*.193)*.7;
+          ctx.lineTo(sx,ry+folded*(.64+idx*.28));
         }
         ctx.lineTo(W + 40, H);
         ctx.closePath();
-        ctx.fillStyle = rgbStr(layer.rgb, layer.alpha);
+        const wash=ctx.createLinearGradient(0,H*layer.yRatio-layer.amp,0,H*layer.yRatio+layer.amp*1.7);
+        wash.addColorStop(0,rgbStr(layer.rgb,layer.alpha));
+        wash.addColorStop(.66,rgbStr(layer.rgb,layer.alpha*.82));
+        wash.addColorStop(1,rgbStr(atm.horizon,.24));
+        ctx.fillStyle=wash;
         ctx.fill();
 
         const hy = H * (layer.yRatio + 0.06);
@@ -2345,6 +2350,14 @@ article,#guide,.drawer-scroll{overscroll-behavior:contain;-webkit-overflow-scrol
         hGrad.addColorStop(1, rgbStr(atm.horizon, 0));
         ctx.fillStyle = hGrad;
         ctx.fillRect(0, hy - 28, W, 72);
+        ctx.save();ctx.clip();
+        for(let j=0;j<6;j++){
+          let x=((j*397-camX*layer.parallax*.8+idx*179)%(W+600)+W+600)%(W+600)-300;
+          ctx.save();ctx.translate(x,hy+32*Math.sin(j*7+idx));ctx.scale(1,.085+.015*(j%3));
+          let fog=ctx.createRadialGradient(0,0,0,0,0,310);
+          fog.addColorStop(0,rgbStr(atm.horizon,.18));fog.addColorStop(1,rgbStr(atm.horizon,0));
+          ctx.fillStyle=fog;ctx.fillRect(-310,-310,620,620);ctx.restore()
+        }ctx.restore();
       });
     }
 
@@ -2842,8 +2855,8 @@ article,#guide,.drawer-scroll{overscroll-behavior:contain;-webkit-overflow-scrol
       ctx.beginPath();
       ctx.moveTo(-4.8, -38);
       ctx.lineTo(4.8, -38);
-      ctx.lineTo(9.5 + flare, -12);
-      ctx.quadraticCurveTo(0, -10, -10.5 - flare, -12);
+      ctx.quadraticCurveTo(6, -26, 9.5 + flare, -12);
+      ctx.quadraticCurveTo(0, -10, -10.5 - flare, -12);ctx.quadraticCurveTo(-5,-27,-4.8,-38);
       ctx.closePath();
       ctx.fill();
 
@@ -2856,6 +2869,7 @@ article,#guide,.drawer-scroll{overscroll-behavior:contain;-webkit-overflow-scrol
       ctx.beginPath();
       ctx.arc(1, -45, 5.1, 0, TWO_PI);
       ctx.fill();
+      ctx.strokeStyle='#f9cf9577';ctx.lineWidth=.65;ctx.beginPath();ctx.moveTo(2,-50);ctx.quadraticCurveTo(6,-49,6,-45);ctx.moveTo(5,-34);ctx.quadraticCurveTo(6,-25,10,-15);ctx.stroke();
 
       const hairWave = Math.sin(t * 5.6) * 3.2 + (moving ? 5.5 : 1.2);
       ctx.beginPath();
@@ -3603,7 +3617,7 @@ article,#guide,.drawer-scroll{overscroll-behavior:contain;-webkit-overflow-scrol
 
     const guide = document.getElementById('guide');
     const guideButton = document.getElementById('guide-button');
-    guideButton.onclick = () => {exhibitFrame.title = lang==='zh'?'关于我':'About Anne';exhibitFrame.src='specimens.html?v=af492065&lang='+lang+'#about';exhibitReader.showModal();};
+    guideButton.onclick = () => {exhibitFrame.title = lang==='zh'?'关于我':'About Anne';exhibitFrame.src='specimens.html?v=110b529b&lang='+lang+'#about';exhibitReader.showModal();};
     window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===exhibitFrame.contentWindow&&e.data==='close-fog-exhibit'&&exhibitReader.open)exhibitReader.close()});
     function syncGuideLanguage() {
       document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
