@@ -2331,8 +2331,8 @@ article,#guide,.drawer-scroll{overscroll-behavior:contain;-webkit-overflow-scrol
           const ry = H * layer.yRatio
             + Math.sin(wx * layer.freq + idx * 1.7) * layer.amp
             + Math.cos(wx * layer.freq * 2.1 - idx * 0.8) * (layer.amp * 0.35);
-          const folded= Math.sin(wx*.021+idx*4)*6+Math.cos(wx*.043+idx)*3.1+Math.sin(wx*.092)*1.6+Math.sin(wx*.193)*.7;
-          ctx.lineTo(sx,ry+folded*(.64+idx*.28));
+          const undulation = Math.sin(wx * .009 + idx * 2) * (2 + idx);
+          ctx.lineTo(sx, ry + undulation);
         }
         ctx.lineTo(W + 40, H);
         ctx.closePath();
