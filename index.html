@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=auto" />
   <title>ANNE'S WORLD · 漫游者与雾海 (Wanderer Above the Sea of Fog)</title>
   <style>
     * {
@@ -490,7 +490,33 @@
     #guide dl+ a{font-size:14px}
   #exhibit-reader{width:min(1140px,96vw);border-color:#927a59;border-radius:5px;box-shadow:0 24px 120px #040912bb}#exhibit-reader::backdrop{background:#07101bc9;backdrop-filter:blur(5px)}#exhibit-reader>header{height:84px;padding:0 clamp(18px,4vw,48px);background:linear-gradient(110deg,#37404a,#152132 68%);border-bottom:1px solid #aa977155}.reader-heading{display:grid;gap:4px}.reader-heading small{font-size:11px;letter-spacing:.15em;color:#e1c49a}.reader-heading strong{font:500 clamp(18px,3vw,27px) Georgia,"Songti SC",serif}#exhibit-frame{height:calc(100% - 84px)}@media(max-width:660px){#exhibit-reader{width:100vw;height:96dvh;max-width:100vw;max-height:96dvh}}
 #exhibit-reader>header{height:46px;background:#16212e;border:0}#exhibit-frame{height:calc(100% - 46px)}#exhibit-title{display:none}#exhibit-reader{background:#16212e}#exhibit-reader .reader-heading small{color:#e0c8a3}#exhibit-reader{width:100vw;height:100dvh;max-width:none;max-height:none;background:transparent;border:0;box-shadow:none;border-radius:0}#exhibit-reader>header{display:none}#exhibit-frame{height:100%}</style>
-</head>
+<style>html{-webkit-text-size-adjust:100%;--ui:-apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,sans-serif;--title:"Songti SC","Noto Serif CJK SC",Georgia,serif;--edge:rgba(241,210,161,.34);--hair:rgba(241,210,161,.19);--glass:rgba(11,19,32,.72)}
+body,html body button,#guide{font-family:var(--ui)}
+h1,h2,.drawer-title{font-family:var(--title)}
+button{touch-action:manipulation}
+header button:not(.on):not(:hover),.pill-btn:not(:hover):not(.return-pill),.touch-btn:not(:active),.drawer-close,.discovery-badge,#guide button{border-color:var(--edge);background-color:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.station-drawer,#guide,#exhibit-reader,body main{border-color:var(--edge)}
+#guide-profile,#exhibit-reader>header,.interactive-box,.dimension-card,body nav{border-color:var(--hair)}
+article,#guide,.drawer-scroll{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+
+#world-canvas{height:100dvh;touch-action:pinch-zoom}
+.hud-top{top:max(18px,env(safe-area-inset-top));left:max(22px,env(safe-area-inset-left));right:max(22px,env(safe-area-inset-right))}
+.hud-bottom-left{bottom:max(20px,env(safe-area-inset-bottom));left:max(22px,env(safe-area-inset-left))}
+@media(max-width:680px) and (orientation:portrait){
+.hud-top{inset:calc(10px + env(safe-area-inset-top)) 14px auto;display:grid;grid-template-columns:1fr auto;gap:10px 5px}
+.hud-group:first-child{display:contents}.hud-top button{pointer-events:auto;min-height:40px;padding:7px 11px;font-size:12px;white-space:nowrap}
+.brand-title{grid-column:1/-1;font-size:11px;letter-spacing:.15em}
+.hud-top{grid-template-columns:auto auto 1fr}
+#top-right-controls{justify-content:flex-end;gap:4px}
+.hud-bottom-left{left:14px;bottom:calc(10px + env(safe-area-inset-bottom));gap:8px}
+.touch-btn,.drawer-close,#guide button{min-width:44px;min-height:44px}
+.discovery-badge{padding:5px 9px;font-size:11px}.badge-row{gap:6px}
+.station-drawer{bottom:calc(8px + env(safe-area-inset-bottom));max-height:51dvh;padding:17px;transform:translateY(calc(100% + 32px + env(safe-area-inset-bottom)))}
+#guide{padding:19px;max-height:82dvh;font-size:15px;line-height:1.75}
+#guide dl{font-size:13px;gap:8px}
+}
+@media(max-height:540px){.control-hint,.badge-row{display:none}.station-drawer{top:65px;bottom:10px;max-height:calc(100dvh - 75px);right:max(12px,env(safe-area-inset-right));left:auto;width:46vw;padding:12px}.brand-title{display:none}.hud-top{top:8px}.hud-bottom-left{bottom:max(10px,env(safe-area-inset-bottom))}}
+</style></head>
 <body>
   <canvas id="world-canvas" tabindex="0"></canvas>
 
@@ -602,7 +628,7 @@
       const h1 = Math.sin(theta * 1) * 52;
       const h2 = Math.cos(theta * 3 + 0.85) * 25;
       const h3 = Math.sin(theta * 2 - 0.5) * 36;
-      return base + h1 + h2 + h3;
+      return base + (h1+h2+h3)*Math.min(1,H/740);
     }
 
     function getSlopeAngle(wx) {
@@ -1407,7 +1433,7 @@
     try { saved = localStorage.getItem('anne-world-language'); } catch {}
     let lang = (params.get('lang') || saved) === 'en' ? 'en' : 'zh';
     function galleryURL(project) {
-      return 'gallery.html?p='+encodeURIComponent(project)+'&lang='+lang;
+      return 'gallery.html?v=dec15&p='+encodeURIComponent(project)+'&lang='+lang;
     }
     function projectURL(id) {
       const project=id.split('/')[0];
@@ -1766,7 +1792,7 @@
 
         portalSlotEl.innerHTML = `
           <button type="button" class="enter-portal-btn star-portal" id="enter-star-portal">
-            <span>✦ ${lang === 'zh' ? '仰望拉升 · 开启星盘观测原型' : 'Ascend · Open Astrolabe Observatory'}</span>
+            <span>✦ ${lang === 'zh' ? '仰望星空 · 进入星盘' : 'Ascend · Open Astrolabe Observatory'}</span>
             <span>↗</span>
           </button>
         `;
@@ -2671,7 +2697,7 @@
       ctx.fill();
 
       ctx.strokeStyle = rgbStr(atm.horizon, atm.rimAlpha);
-      ctx.lineWidth = 1.6;
+      ctx.lineWidth = .8;
       ctx.beginPath();
       for (let sx = -20; sx <= W + 20; sx += 10) {
         const wx = sx + camX - W * 0.42;
@@ -2681,30 +2707,24 @@
       }
       ctx.stroke();
 
-      ctx.strokeStyle = rgbStr(atm.groundBot);
-      ctx.lineWidth = 1.4;
-      const startCell = Math.floor((camX - W * 0.6) / 30);
-      const endCell = Math.ceil((camX + W * 0.8) / 30);
-      for (let cell = startCell; cell <= endCell; cell++) {
-        const wx = cell * 30 + Math.sin(cell * 11.3) * 8;
-        const sx = wx - camX + W * 0.42;
-        const sy = getSlopeY(wx);
-        const slope = getSlopeAngle(wx);
-        const wind = Math.sin(t * 2.5 + cell * 0.85) * 4.5;
-
-        for (let b = -1; b <= 1; b++) {
-          const bladeH = 9 + ((Math.abs(cell + b) * 7) % 8);
-          ctx.beginPath();
-          ctx.moveTo(sx + b * 2.8, sy + 2);
-          ctx.quadraticCurveTo(
-            sx + b * 3.8 + wind * 0.5,
-            sy - bladeH * 0.5,
-            sx + b * 5.4 + wind + Math.sin(slope) * 4,
-            sy - bladeH
-          );
-          ctx.stroke();
+      // Low, wind-swept contours anchored to terrain coordinates.
+      const origin = camX - W*.42;
+      ctx.save();
+      for(let layer=0;layer<2;layer++){
+        ctx.beginPath();
+        ctx.moveTo(-8,H+10);
+        for(let x=Math.floor(origin/3)*3-6;x<origin+W+9;x+=3){
+          const u=x+layer*127, patch=Math.max(0,Math.sin(u*.037)+.45*Math.cos(u*.083));
+          const ripple=Math.sin(u*.37+t*.8)+.65*Math.sin(u*.89);
+          const lift=patch*(3.2+ripple+Math.sin(u*.16+t*.55));
+          ctx.lineTo(x-origin,getSlopeY(x)+layer*(17+6*Math.sin(x*.018))-lift);
         }
+        ctx.lineTo(W+10,H+10);
+        ctx.closePath();
+        ctx.fillStyle=layer?rgbStr(atm.groundBot,.24):groundGrad;
+        ctx.fill();
       }
+      ctx.restore();
     }
 
     function drawClickRipples() {
@@ -3583,7 +3603,7 @@
 
     const guide = document.getElementById('guide');
     const guideButton = document.getElementById('guide-button');
-    guideButton.onclick = () => {exhibitFrame.title = lang==='zh'?'关于我':'About Anne';exhibitFrame.src='specimens.html?v=fe2d82f&lang='+lang+'#about';exhibitReader.showModal();};
+    guideButton.onclick = () => {exhibitFrame.title = lang==='zh'?'关于我':'About Anne';exhibitFrame.src='specimens.html?v=dec15&lang='+lang+'#about';exhibitReader.showModal();};
     window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===exhibitFrame.contentWindow&&e.data==='close-fog-exhibit'&&exhibitReader.open)exhibitReader.close()});
     function syncGuideLanguage() {
       document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
