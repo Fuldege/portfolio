@@ -903,8 +903,12 @@ function leave(){if(parent!==window)parent.postMessage('close-fog-exhibit',locat
 const el=id=>document.getElementById(id);
 el('aboutClose').onclick=leave;
 if(en){
- document.documentElement.lang='en';el('dioramaClose').textContent='× Close';document.querySelector('.dial-hint').textContent='Select a chapter · Scroll or use ← →';
- document.querySelector('.anne-notes').remove();document.querySelector('.about-bio').textContent='I drift between artsy and mainstream. Music, TV, travel, photography. I love beautiful things. Stupidity and ugliness get on my nerves.';
+ document.title='About Anne · Anne’s World';el('lightboxCaption').textContent='Click outside the plate to close';document.documentElement.lang='en';el('dioramaClose').textContent='× Close';document.querySelector('.dial-hint').textContent='Select a chapter · Scroll or use ← →';
+ document.querySelector('.about-bio').innerHTML="I oscillate between the artsy and the utterly mainstream.<br><br>I love beautiful things. My definition of beauty is, admittedly, wildly subjective. Beautiful people, buildings, landscapes, light and shadow, words, and just about any form of expression I find pleasing to look at.<br><br>Can’t stand stupidity. Or ugliness."
+ const notes=[["My corner of the world","I study Geography and Resource Management at the Chinese University of Hong Kong. I was born in Shanghai, came to Hong Kong for university and spent a little time living in Lund, Sweden.","I’ve always been curious about how cities come into being and how they change. Whenever I’m somewhere new, I wonder what the first people to settle there saw in that particular piece of land. What part did the rivers, mountains and coastline play in shaping it? And over the centuries, how did people’s changing needs, livelihoods and cultures give the city the shape it has today?","I love getting a feel for local customs. I also have one very specific travel preference. I like taking the local bus.","I like the window seat, watching the buildings, streets and people change. The bus follows a fixed route that happens to string together the daily lives of quite a few people who’ve never met.","Sometimes I wonder who I’d be if I’d been born here, gone to school here, spoken the language and grown up with an entirely different group of friends."],["Things I get attached to","Music, films, TV shows, photography and a succession of fairly intense passing interests take up a good deal of my everyday life.","I get very emotionally invested in the things I love. I can play a song on repeat, watch a scene I already know by heart over and over and have very real feelings about the course of a fictional person’s life.","Musically, I have a lot of love to go around. There are nearly four thousand songs on my playlist at the moment, and counting.","My all-time favourites<br>Lala Hsu, Ariana Grande, Sodagreen, IVE, Taylor Swift, G.E.M., Mao Buyi, Justin Bieber… plus a rotating cast whose membership depends on my recent state of mind.","The loves of my life<br>An Yujin and Esther Yu.<br>(In no particular order.)"],["About this place","I’ve always thought you lose an alarming amount of information when you try to fit twenty-odd years of somebody’s life onto a single sheet of A4.","So I built myself this little world.","I keep a few things here. Things I’ve made, thoughts I’ve had, things I’ve loved briefly or for a long time, and a few things I’ve figured out about myself that I haven’t quite found a place for yet.","I’m glad you happened to wander in."]]
+ document.querySelectorAll('.anne-notes details').forEach((d,i)=>{d.querySelector('summary').textContent=notes[i][0];d.querySelectorAll('p').forEach((p,j)=>p.innerHTML=notes[i][j+1])})
+ el('aboutClose').setAttribute('aria-label','Close')
+ document.querySelectorAll('.contact-chip').forEach(x=>x.textContent=x.textContent.replace('CUHK 邮箱','CUHK email').replace('微信','WeChat'))
  document.querySelectorAll('.astro-cap').forEach((x,i)=>x.textContent=['Libra','Sagittarius rising','Aquarius moon','INTP'][i]);
  document.querySelectorAll('.sat-label').forEach((x,i)=>x.textContent=['FREQUENCIES','MUSES'][i]);
  document.querySelectorAll('.sat-star').forEach((x,i)=>x.textContent=['Lala Hsu','Ariana Grande','Sodagreen','IVE','Taylor Swift','G.E.M., Mao Buyi, Justin Bieber','An Yujin','Esther Yu'][i]);
@@ -919,14 +923,14 @@ const root=el('aboutOverlay'),q=x=>root.querySelector(x),core=q('.about-core'),n
 nav.className='orbit';nav.setAttribute('aria-label',en?'About Anne':'关于我')
 core.before(nav);nav.append(q('.astrolabe-rings-svg'))
 const parts=[[q('.astro-capsules'),q('.about-bio')]],names=[name],short=[en?'Anne':'关于我']
-if(!en){
+{
 q('.anne-notes').querySelectorAll('details').forEach((d,i)=>{
-names.push(d.querySelector('summary').textContent);short.push(['世界','偏爱','这里'][i]);parts.push([...d.querySelectorAll('p')])})
-}else{names.push('Frequencies & muses');short.push('Favourites');parts.push([q('.satellite-groups')])}
+names.push(d.querySelector('summary').textContent);short.push((en?['World','Loves','Here']:['世界','偏爱','这里'])[i]);parts.push([...d.querySelectorAll('p')])})
+}
 names.push(en?'Get in touch':'联系我');short.push(en?'Contact':'联系')
 parts.push([q('.contact-constellation')])
 parts.flat().forEach(x=>core.append(x))
-q('.anne-notes')?.remove();if(!en)q('.satellite-groups')?.remove()
+q('.anne-notes')?.remove();q('.satellite-groups')?.remove()
 let selected=0
 function select(i){
 selected=i;head.textContent=names[i];q('.about-eyebrow').textContent=(en?'POCKET ASTROLABE':'旅人星盘')+'　 /　0'+(i+1)
