@@ -1433,7 +1433,7 @@ article,#guide,.drawer-scroll{overscroll-behavior:contain;-webkit-overflow-scrol
     try { saved = localStorage.getItem('anne-world-language'); } catch {}
     let lang = (params.get('lang') || saved) === 'en' ? 'en' : 'zh';
     function galleryURL(project) {
-      return 'gallery.html?v=dec15&p='+encodeURIComponent(project)+'&lang='+lang;
+      return 'gallery.html?v=b4acbf45&p='+encodeURIComponent(project)+'&lang='+lang;
     }
     function projectURL(id) {
       const project=id.split('/')[0];
@@ -3603,7 +3603,7 @@ article,#guide,.drawer-scroll{overscroll-behavior:contain;-webkit-overflow-scrol
 
     const guide = document.getElementById('guide');
     const guideButton = document.getElementById('guide-button');
-    guideButton.onclick = () => {exhibitFrame.title = lang==='zh'?'关于我':'About Anne';exhibitFrame.src='specimens.html?v=dec15&lang='+lang+'#about';exhibitReader.showModal();};
+    guideButton.onclick = () => {exhibitFrame.title = lang==='zh'?'关于我':'About Anne';exhibitFrame.src='specimens.html?v=af492065&lang='+lang+'#about';exhibitReader.showModal();};
     window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===exhibitFrame.contentWindow&&e.data==='close-fog-exhibit'&&exhibitReader.open)exhibitReader.close()});
     function syncGuideLanguage() {
       document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
